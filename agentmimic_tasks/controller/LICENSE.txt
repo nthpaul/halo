@@ -1,0 +1,10 @@
+# Attribution
+
+`g1_policy_weights.npz` holds the weights of Unitree's pretrained G1 walking policy (`deploy/pre_train/g1/motion.pt`)
+exported to numpy, and the control constants in `g1_interface.py` and `g1_sim.py` follow `deploy/deploy_mujoco/`,
+both from [unitree_rl_gym](https://github.com/unitreerobotics/unitree_rl_gym) at commit
+276801e46c5d433564f24658bac64f254b7d2d4b. The G1 MJCF used by `modal_g1.py` comes from the same repository.
+
+BSD 3-Clause License. Copyright (c) 2016-2023 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics").
+All rights reserved. Redistribution and use in source and binary forms, with or without modification, are
+permitted provided that the conditions of the BSD 3-Clause License are met; see the repository's LICENSE file.
