@@ -116,3 +116,37 @@ def main(
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text("".join(json.dumps(r) + "\n" for r in results))
     logger.info("wrote %d samples to %s", len(results), out)
+
+
+@app.local_entrypoint()
+def speed(
+    out: str,
+    prompts: str = "agentmimic_tasks/smoke_prompts.jsonl",
+    prompt_id: str = "pendulum",
+    batch_sizes: str = "8,32,64,128",
+    max_new_tokens: int = 256,
+) -> None:
+    """Time one prompt at each batch size in one container; pick a prompt that thinks past `max_new_tokens`."""
+    row = next(
+        json.loads(line) for line in Path(prompts).read_text().splitlines() if json.loads(line)["id"] == prompt_id
+    )
+    generator = Generator()
+    lines = []
+    for batch in (int(b) for b in batch_sizes.split(",")):
+        results = generator.generate.remote([row], batch, max_new_tokens, 1.0, 0)
+        tokens = sum(r["completion_tokens"] for r in results)
+        seconds = results[0]["batch_seconds"]
+        lines.append(
+            {
+                "batch": batch,
+                "max_new_tokens": max_new_tokens,
+                "tokens": tokens,
+                "finished_early": sum(r["stopped_on_eos"] for r in results),
+                "seconds": seconds,
+                "tok_per_s": round(tokens / seconds, 1),
+                "tok_per_s_per_answer": round(tokens / seconds / batch, 2),
+            }
+        )
+        logger.info("%s", lines[-1])
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    Path(out).write_text("".join(json.dumps(line) + "\n" for line in lines))
