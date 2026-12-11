@@ -1,13 +1,15 @@
-"""Score a served model on joint retargeting: generate items, ask an OpenAI-compatible endpoint, score each answer.
+"""Score a served model on an AgentMimic task: generate items, ask an OpenAI-compatible endpoint, score each answer.
 
-python eval.py --base_url http://localhost:8000/v1 --model <served name> --seed 0 --out <dir>
---item_seed picks the items (fresh seeds give fresh items); --seed seeds sampling. Needs only numpy.
+python eval.py --task retarget --base_url http://localhost:8000/v1 --model <served name> --seed 0 --out <dir>
+--task is retarget (joint maps) or surgery (controller weight edits); --item_seed picks the items (fresh seeds give
+fresh items); --seed seeds sampling. Needs only numpy.
 """
 
 import argparse
 import json
 import logging
 import statistics
+import sys
 import time
 import urllib.request
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -16,6 +18,21 @@ from pathlib import Path
 from harness import score_completion
 from items import Item, generate
 from prompt import render
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "surgery"))
+import surgery_harness  # noqa: E402
+import surgery_prompt  # noqa: E402
+import surgery_task  # noqa: E402
+
+TASKS = {
+    "retarget": (generate, Item.from_dict, render, score_completion),
+    "surgery": (
+        surgery_task.generate,
+        surgery_task.Item.from_dict,
+        surgery_prompt.render,
+        surgery_harness.score_completion,
+    ),
+}
 
 logger = logging.getLogger(__name__)
 
@@ -45,13 +62,15 @@ def _ask(base_url: str, model: str, prompt: str, args: argparse.Namespace, reque
     }
 
 
-def _score(job: tuple[str, dict]) -> dict:
-    content, item_dict = job
-    return score_completion(content, Item.from_dict(item_dict))
+def _score(job: tuple[str, str, dict]) -> dict:
+    task, content, item_dict = job
+    _, from_dict, _, score = TASKS[task]
+    return score(content, from_dict(item_dict))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--task", choices=sorted(TASKS), default="retarget")
     parser.add_argument("--base_url", default="http://localhost:8000/v1")
     parser.add_argument("--model", required=True)
     parser.add_argument("--api_key", default="EMPTY")
@@ -69,12 +88,13 @@ def main() -> None:
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
-    items = generate(args.item_seed, args.n_items)
+    generate_items, _, render_item, _ = TASKS[args.task]
+    items = generate_items(args.item_seed, args.n_items)
     jobs = [(item, s) for item in items for s in range(args.samples)]
     start = time.monotonic()
     with ThreadPoolExecutor(args.concurrency) as pool:
         futures = [
-            pool.submit(_ask, args.base_url, args.model, render(item), args, args.seed * 1_000_003 + i)
+            pool.submit(_ask, args.base_url, args.model, render_item(item), args, args.seed * 1_000_003 + i)
             for i, (item, _) in enumerate(jobs)
         ]
         answers = [future.result() for future in futures]
@@ -91,7 +111,10 @@ def main() -> None:
         return
     with ProcessPoolExecutor() as pool:
         scores = list(
-            pool.map(_score, [(a["content"], item.to_dict()) for a, (item, _) in zip(answers, jobs, strict=True)])
+            pool.map(
+                _score,
+                [(args.task, a["content"], item.to_dict()) for a, (item, _) in zip(answers, jobs, strict=True)],
+            )
         )
 
     rows = [
@@ -104,6 +127,7 @@ def main() -> None:
     for row in rows:
         by_recipe.setdefault(row["recipe"], []).append(row["score"])
     summary = {
+        "task": args.task,
         "model": args.model,
         "item_seed": args.item_seed,
         "seed": args.seed,
