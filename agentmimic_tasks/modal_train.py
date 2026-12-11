@@ -68,7 +68,12 @@ def train(config_yaml: str, data_jsonl: str, name: str) -> int:
 
 @app.function(image=image, cpu=8, memory=65536, volumes={"/mnt/halo": volume}, timeout=2 * 3600)
 def merge(name: str, adapter_subdir: str = "") -> int:
-    adapter_dir = RUNS / "checkpoints" / name / adapter_subdir
+    """Merge `adapter_subdir` of the run, or its last checkpoint-N when `adapter_subdir` is empty."""
+    run_dir = RUNS / "checkpoints" / name
+    if not adapter_subdir:
+        adapter_subdir = max((d.name for d in run_dir.glob("checkpoint-*")), key=lambda n: int(n.split("-")[1]))
+    adapter_dir = run_dir / adapter_subdir
+    logger.info("merging %s", adapter_dir)
     output_dir = RUNS / "checkpoints" / f"{name}-merged"
     command = [
         "python", "scripts/after_training/merge_peft_adapters.py",
