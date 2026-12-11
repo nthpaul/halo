@@ -201,8 +201,11 @@ def eval_main(out_dir: str, model_id: str = DEFAULT_MODEL, runs: str = "--seed 0
 
 
 @app.function(image=image, gpu="H200", volumes={"/mnt/halo": volume}, timeout=4 * 3600)
-def sample_answers(model: str, item_seed: int, n_items: int, samples: int, extra: list[str]) -> str:
-    """Serve `model` and answer generate(item_seed, n_items) `samples` times each; return the unscored answers JSONL."""
+def sample_answers(model: str, item_seed: int, n_items: int, samples: int, extra: list[str], save_as: str) -> str:
+    """Serve `model` and answer generate(item_seed, n_items) `samples` times each; return the unscored answers JSONL.
+
+    The answers are also committed to the volume at `save_as`, so a failure on another seed loses none of them.
+    """
     log_path = "/tmp/vllm.log"
     server = _start_server(model, log_path)
     try:
@@ -214,7 +217,11 @@ def sample_answers(model: str, item_seed: int, n_items: int, samples: int, extra
             "--seed", str(item_seed), *extra,
         ]  # fmt: skip
         subprocess.run(command, cwd="/opt/retarget", check=True)
-        return Path(out, "answers.jsonl").read_text()
+        text = Path(out, "answers.jsonl").read_text()
+        Path(save_as).parent.mkdir(parents=True, exist_ok=True)
+        Path(save_as).write_text(text)
+        volume.commit()
+        return text
     finally:
         server.terminate()
 
@@ -242,17 +249,33 @@ def data_main(
     task: str = "retarget",
     max_tokens: int = 12000,
     concurrency: int = 64,
+    item_ids: str = "",
 ) -> None:
-    """Sample `samples` answers per item for each seed in `item_seeds` (comma-separated), one H200 per seed, then score."""
+    """Sample `samples` answers per item for each seed in `item_seeds` (comma-separated), one H200 per seed, then score.
+
+    `item_ids` (comma-separated) keeps only those items. Each seed's answers are kept on the volume under
+    samples/<out_dir name>/, and a seed that fails is logged and skipped.
+    """
     seeds = [int(s) for s in item_seeds.split(",")]
-    extra = ["--effort", effort, "--task", task, "--max_tokens", str(max_tokens), "--concurrency", str(concurrency)]
+    extra = [
+        "--effort", effort, "--task", task, "--max_tokens", str(max_tokens), "--concurrency", str(concurrency),
+        "--request_timeout", "10800", "--item_ids", item_ids,
+    ]  # fmt: skip
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    answers = list(sample_answers.starmap([(model_id, seed, n_items, samples, extra) for seed in seeds]))
-    for seed, text in zip(seeds, answers, strict=True):
+    calls = [
+        (model_id, seed, n_items, samples, extra, f"/mnt/halo/samples/{out.name}/seed{seed}-answers.jsonl")
+        for seed in seeds
+    ]
+    answers = list(sample_answers.starmap(calls, return_exceptions=True))
+    failed = [(seed, text) for seed, text in zip(seeds, answers, strict=True) if not isinstance(text, str)]
+    for seed, error in failed:
+        logger.error("seed %d failed: %s", seed, error)
+    done = [(seed, text) for seed, text in zip(seeds, answers, strict=True) if isinstance(text, str)]
+    for seed, text in done:
         (out / f"seed{seed}-answers.jsonl").write_text(text)
-    scored = list(score_answers.starmap([(text, n_items, task) for text in answers]))
-    for seed, text in zip(seeds, scored, strict=True):
+    scored = list(score_answers.starmap([(text, n_items, task) for _, text in done]))
+    for (seed, _), text in zip(done, scored, strict=True):
         (out / f"seed{seed}-scored.jsonl").write_text(text)
         logger.info("seed %d: %d scored answers", seed, len(text.splitlines()))
 

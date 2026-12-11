@@ -87,6 +87,7 @@ def main() -> None:
     parser.add_argument("--api_key", default="EMPTY")
     parser.add_argument("--item_seed", type=int, default=1000)
     parser.add_argument("--n_items", type=int, default=60)
+    parser.add_argument("--item_ids", default="", help="answer only these generated items (comma-separated ids)")
     parser.add_argument("--samples", type=int, default=1)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--effort", default="medium")
@@ -101,6 +102,8 @@ def main() -> None:
 
     generate_items, _, render_item, _ = TASKS[args.task]
     items = generate_items(args.item_seed, args.n_items)
+    if args.item_ids:
+        items = [item for item in items if item.item_id in set(args.item_ids.split(","))]
     jobs = [(item, s) for item in items for s in range(args.samples)]
     start = time.monotonic()
     with ThreadPoolExecutor(args.concurrency) as pool:
