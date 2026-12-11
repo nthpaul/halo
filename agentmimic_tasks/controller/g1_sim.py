@@ -25,8 +25,12 @@ def rollout(
     seconds: float = 10.0,
     seed: int = 0,
     frames: list | None = None,
+    after_fall: float = 0.0,
 ) -> dict:
-    """Walk for `seconds`; returns distance (m, forward), fell_at (s or None), and the per-step policy actions."""
+    """Walk for `seconds`; returns distance (m, forward) and fell_at (s or None).
+
+    Stops `after_fall` seconds after a fall (default: at the fall), so recorded `frames` can show the robot land.
+    """
     data = mujoco.MjData(model)
     rng = np.random.default_rng(seed)
     data.qpos[7:] = DEFAULT + rng.normal(0, 0.02, ACT_DIM)
@@ -50,7 +54,8 @@ def rollout(
         target = targets(iface, action)
         if frames is not None:
             frames.append(data.qpos.copy())
-        if data.qpos[2] < FALL_HEIGHT:
+        if fell_at is None and data.qpos[2] < FALL_HEIGHT:
             fell_at = t
+        if fell_at is not None and t >= fell_at + after_fall:
             break
     return {"distance": float(data.qpos[0] - start[0]), "fell_at": fell_at, "seconds": seconds}
