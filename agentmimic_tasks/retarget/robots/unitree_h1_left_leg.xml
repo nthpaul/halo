@@ -1,0 +1,23 @@
+<!-- Left leg of unitree_h1/h1.xml from MuJoCo Menagerie commit 526cc497b73413ecd990200b926be9357c6e6b26. BSD-3-Clause, Unitree Robotics; see LICENSE.txt. -->
+<mujoco model="unitree_h1_left_leg">
+<compiler angle="radian"/>
+<worldbody>
+<body name="pelvis">
+ <body name="left_hip_yaw_link" pos="0 0.0875 -0.1742">
+  <joint name="left_hip_yaw" axis="0 0 1" range="-0.43 0.43"/>
+  <body name="left_hip_roll_link" pos="0.039468 0 0">
+   <joint name="left_hip_roll" axis="1 0 0" range="-0.43 0.43"/>
+   <body name="left_hip_pitch_link" pos="0 0.11536 0">
+    <joint name="left_hip_pitch" axis="0 1 0" range="-1.57 1.57"/>
+    <body name="left_knee_link" pos="0 0 -0.4">
+     <joint name="left_knee" axis="0 1 0" range="-0.26 2.05"/>
+     <body name="left_ankle_link" pos="0 0 -0.4">
+      <joint name="left_ankle" axis="0 1 0" range="-0.87 0.52"/>
+     </body>
+    </body>
+   </body>
+  </body>
+ </body>
+</body>
+</worldbody>
+</mujoco>

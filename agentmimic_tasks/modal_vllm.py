@@ -26,7 +26,10 @@ PORT = 8000
 app = modal.App("inkling-vllm")
 # Keep the image's PYTHONPATH: it loads Halo's vLLM patches (human-docs/modal.md, "Serving with vLLM").
 image = (
-    modal.Image.from_registry(VLLM_IMAGE).entrypoint([]).env({"HF_HOME": "/mnt/halo/hf", "VLLM_SERVER_DEV_MODE": "0"})
+    modal.Image.from_registry(VLLM_IMAGE)
+    .entrypoint([])
+    .env({"HF_HOME": "/mnt/halo/hf", "VLLM_SERVER_DEV_MODE": "0"})
+    .add_local_dir(Path(__file__).parent / "retarget", "/opt/retarget")
 )
 volume = modal.Volume.from_name("halo-runs", create_if_missing=True, version=2)
 
@@ -78,9 +81,8 @@ def _wait_healthy(server, log_path, deadline_s):
     raise RuntimeError(f"vllm serve not healthy after {deadline_s}s:\n{Path(log_path).read_text()[-6000:]}")
 
 
-@app.function(image=image, gpu="H200", volumes={"/mnt/halo": volume}, timeout=2700)
-def serve_and_measure(model: str, prompts: list[dict], concurrencies: list[int], long_batch: int) -> list[dict]:
-    log_path = "/tmp/vllm.log"
+def _start_server(model: str, log_path: str) -> subprocess.Popen:
+    """`vllm serve` with the flags `make up-vllm-inkling2` uses; output goes to `log_path`."""
     command = [
         "vllm", "serve", model,
         "--port", str(PORT),
@@ -92,7 +94,13 @@ def serve_and_measure(model: str, prompts: list[dict], concurrencies: list[int],
         "--enable-prefix-caching",
     ]  # fmt: skip
     with open(log_path, "w") as log:
-        server = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
+        return subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT)
+
+
+@app.function(image=image, gpu="H200", volumes={"/mnt/halo": volume}, timeout=2700)
+def serve_and_measure(model: str, prompts: list[dict], concurrencies: list[int], long_batch: int) -> list[dict]:
+    log_path = "/tmp/vllm.log"
+    server = _start_server(model, log_path)
     rows = []
     try:
         healthy_s = _wait_healthy(server, log_path, deadline_s=1500)
@@ -148,3 +156,40 @@ def main(
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text("".join(json.dumps(r) + "\n" for r in results))
     logger.info("wrote %d rows to %s", len(results), out)
+
+
+@app.function(image=image, gpu="H200", volumes={"/mnt/halo": volume}, timeout=3 * 3600)
+def evaluate(model: str, runs: list[list[str]]) -> list[dict]:
+    """Serve `model`, then run retarget/eval.py once per argument list in `runs`; return each run's summary."""
+    log_path = "/tmp/vllm.log"
+    server = _start_server(model, log_path)
+    summaries = []
+    try:
+        logger.info("server healthy after %.0fs", _wait_healthy(server, log_path, deadline_s=1500))
+        for i, extra in enumerate(runs):
+            out = f"/tmp/eval-{i}"
+            command = ["python3", "/opt/retarget/eval.py", "--model", model, "--out", out, *extra]
+            done = subprocess.run(command, cwd="/opt/retarget", capture_output=True, text=True)
+            if done.returncode != 0:
+                summaries.append({"args": extra, "error": done.stderr[-4000:]})
+                continue
+            summary = json.loads(Path(out, "summary.json").read_text())
+            answers = Path(out, "answers.jsonl").read_text()
+            summaries.append({"args": extra, "summary": summary, "answers": answers})
+            logger.info("%s", json.dumps(summary))
+    finally:
+        server.terminate()
+    return summaries
+
+
+@app.local_entrypoint()
+def eval_main(out_dir: str, model_id: str = DEFAULT_MODEL, runs: str = "--seed 0") -> None:
+    """`runs` holds argument strings for eval.py, separated by ';'."""
+    arg_lists = [r.split() for r in runs.split(";") if r.strip()]
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for i, result in enumerate(evaluate.remote(model_id, arg_lists)):
+        if "answers" in result:
+            (out / f"run{i}-answers.jsonl").write_text(result.pop("answers"))
+        (out / f"run{i}-summary.json").write_text(json.dumps(result, indent=1) + "\n")
+        logger.info("run %d %s: %s", i, " ".join(result["args"]), result.get("summary") or result.get("error"))

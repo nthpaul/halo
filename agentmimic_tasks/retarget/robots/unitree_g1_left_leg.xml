@@ -1,0 +1,26 @@
+<!-- Left leg of unitree_g1/g1.xml from MuJoCo Menagerie commit 526cc497b73413ecd990200b926be9357c6e6b26. BSD-3-Clause, Unitree Robotics; see LICENSE.txt. -->
+<mujoco model="unitree_g1_left_leg">
+<compiler angle="radian"/>
+<worldbody>
+<body name="pelvis">
+ <body name="left_hip_pitch_link" pos="0 0.064452 -0.1027">
+  <joint name="left_hip_pitch_joint" axis="0 1 0" range="-2.5307 2.8798"/>
+  <body name="left_hip_roll_link" pos="0 0.052 -0.030465" quat="0.996179 0 -0.0873386 0">
+   <joint name="left_hip_roll_joint" axis="1 0 0" range="-0.5236 2.9671"/>
+   <body name="left_hip_yaw_link" pos="0.025001 0 -0.12412">
+    <joint name="left_hip_yaw_joint" axis="0 0 1" range="-2.7576 2.7576"/>
+    <body name="left_knee_link" pos="-0.078273 0.0021489 -0.17734" quat="0.996179 0 0.0873386 0">
+     <joint name="left_knee_joint" axis="0 1 0" range="-0.087267 2.8798"/>
+     <body name="left_ankle_pitch_link" pos="0 -0.000094445 -0.30001">
+      <joint name="left_ankle_pitch_joint" axis="0 1 0" range="-0.87267 0.5236"/>
+      <body name="left_ankle_roll_link" pos="0 0 -0.017558">
+       <joint name="left_ankle_roll_joint" axis="1 0 0" range="-0.2618 0.2618"/>
+      </body>
+     </body>
+    </body>
+   </body>
+  </body>
+ </body>
+</body>
+</worldbody>
+</mujoco>
