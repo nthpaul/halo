@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 import numpy as np
-from surgery_task import Item, network_dims, build_network, score_weights
+from surgery_task import Item, build_network, network_dims, score_weights
 
 TIMEOUT_SECONDS = 60.0
 RUNNER_ENV = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}

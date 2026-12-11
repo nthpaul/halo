@@ -2,7 +2,7 @@
 
 import numpy as np
 import pytest
-from surgery_task import network_dims, build_network, generate, reference_edit, score_weights
+from surgery_task import build_network, generate, network_dims, reference_edit, score_weights
 
 ITEMS = generate(7, 60)
 

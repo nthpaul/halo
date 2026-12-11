@@ -1,7 +1,7 @@
 """Render one weight-surgery item as the model's user message."""
 
 import numpy as np
-from surgery_task import GAIT_PERIOD, STANCE, TOLERANCE, Item, Robot, network_dims, build_network
+from surgery_task import GAIT_PERIOD, STANCE, TOLERANCE, Item, Robot, build_network, network_dims
 
 TEMPLATE = """\
 A walking controller was built for robot A. Rewrite its weights so that, running on robot B, it commands exactly the \
