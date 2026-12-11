@@ -21,6 +21,8 @@ from prompt import render
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "surgery"))
 import surgery_harness  # noqa: E402
+import surgery_hw  # noqa: E402
+import surgery_hw_prompt  # noqa: E402
 import surgery_prompt  # noqa: E402
 import surgery_task  # noqa: E402
 
@@ -30,6 +32,12 @@ TASKS = {
         surgery_task.generate,
         surgery_task.Item.from_dict,
         surgery_prompt.render,
+        surgery_harness.score_completion,
+    ),
+    "surgery_hw": (
+        surgery_hw.generate,
+        surgery_hw.HwItem.from_dict,
+        surgery_hw_prompt.render,
         surgery_harness.score_completion,
     ),
 }

@@ -61,7 +61,7 @@ def _actor(weights: dict, prefix: str) -> str:
     return "\n".join(lines) + "\n  ELU(z) = z if z > 0 else exp(z) - 1"
 
 
-def _robot(robot: Robot) -> str:
+def robot_table(robot: Robot) -> str:
     lines = ["layout: " + ", ".join(f"{b}[{s.start}:{s.stop}]" for b, s in robot.slices().items())]
     lines.append("k | joint | sign | standing angle | default | pos_scale | vel_scale | action_scale")
     default = robot.default()
@@ -79,18 +79,21 @@ def _robot(robot: Robot) -> str:
     return "\n".join(lines)
 
 
-def render(item: Item) -> str:
-    weights = build_network(item.network, item.network_seed, *network_dims(item))
+def controller_text(weights: dict) -> tuple[str, str]:
+    """(shape list, forward-pass text) for a controller's weights."""
     shapes = "\n".join(f"  {k}: {tuple(v.shape)}" for k, v in weights.items())
     if "lstm.weight_ih_l0" in weights:
-        forward = LSTM_FORWARD.format(actor=_actor(weights, "actor"))
-    else:
-        forward = MLP_FORWARD.format(actor=_actor(weights, "mlp"))
+        return shapes, LSTM_FORWARD.format(actor=_actor(weights, "actor"))
+    return shapes, MLP_FORWARD.format(actor=_actor(weights, "mlp"))
+
+
+def render(item: Item) -> str:
+    shapes, forward = controller_text(build_network(item.network, item.network_seed, *network_dims(item)))
     return TEMPLATE.format(
         shapes=shapes,
         forward=forward,
         period=GAIT_PERIOD,
-        robot_a=_robot(item.source),
-        robot_b=_robot(item.target),
+        robot_a=robot_table(item.source),
+        robot_b=robot_table(item.target),
         tol=TOLERANCE,
     )

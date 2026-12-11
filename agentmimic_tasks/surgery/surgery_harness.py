@@ -7,7 +7,8 @@ import subprocess
 import sys
 
 import numpy as np
-from surgery_task import Item, build_network, network_dims, score_weights
+from surgery_hw import HwItem
+from surgery_task import Item
 
 TIMEOUT_SECONDS = 60.0
 RUNNER_ENV = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
@@ -51,12 +52,12 @@ def extract_code(completion: str) -> str | None:
     return blocks[-1] if blocks else None
 
 
-def score_completion(completion_text: str, item: Item, timeout: float = TIMEOUT_SECONDS) -> dict:
+def score_completion(completion_text: str, item: Item | HwItem, timeout: float = TIMEOUT_SECONDS) -> dict:
     """{"score": float in [0, 1], "error": str | None} for one completion on one item."""
     code = extract_code(completion_text)
     if code is None:
         return {"score": 0.0, "error": "no ```python code block"}
-    weights = build_network(item.network, item.network_seed, *network_dims(item))
+    weights = item.weights()
     payload = {"code": code, "weights": {k: v.tolist() for k, v in weights.items()}}
     try:
         proc = subprocess.run(
@@ -80,5 +81,5 @@ def score_completion(completion_text: str, item: Item, timeout: float = TIMEOUT_
         edited = {k: np.asarray(v, dtype=np.float64) for k, v in reply["weights"].items()}
     except ValueError as exc:
         return {"score": 0.0, "error": f"ragged array: {exc}"}
-    score, error = score_weights(item, edited)
+    score, error = item.score(edited)
     return {"score": score, "error": error}

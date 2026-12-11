@@ -118,6 +118,12 @@ class Item:
             "target": self.target.to_dict(),
         }
 
+    def weights(self) -> dict[str, np.ndarray]:
+        return build_network(self.network, self.network_seed, *network_dims(self))
+
+    def score(self, edited: dict) -> tuple[float, str | None]:
+        return score_weights(self, edited)
+
     @staticmethod
     def from_dict(d: dict) -> "Item":
         return Item(
