@@ -31,17 +31,23 @@ def main() -> None:
         default="rename,flip,offset",
         help="families that keep one answer per item (comma-separated)",
     )
+    parser.add_argument("--hard_rate", type=float, default=-1.0, help="items solved at most this often are hard")
+    parser.add_argument("--hard_per_item", type=int, default=1, help="answers kept per hard item")
     parser.add_argument("--effort", default="low")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
     by_item = collections.defaultdict(list)
+    attempts, solved = collections.Counter(), collections.Counter()
     for path in args.scored:
         for line in Path(path).read_text().splitlines():
             row = json.loads(line)
+            key = (row["item_seed"], row["item_id"])
+            attempts[key] += 1
+            solved[key] += row["score"] >= args.min_score and row["finish_reason"] == "stop"
             too_long = args.max_tokens and row["completion_tokens"] > args.max_tokens
             if row["score"] >= args.min_score and row["finish_reason"] == "stop" and row["reasoning"] and not too_long:
-                by_item[(row["item_seed"], row["item_id"])].append(row)
+                by_item[key].append(row)
     generate, _, render, _ = TASKS[args.task]
     if set(EVAL_SEEDS) & {seed for seed, _ in by_item}:
         raise SystemExit(f"answers come from eval item seeds {sorted(EVAL_SEEDS)}; train on other seeds")
@@ -58,6 +64,9 @@ def main() -> None:
     rows = []
     for key, answers in sorted(by_item.items()):
         keep = 1 if answers[0]["recipe"].split(":")[0] in easy else args.per_item
+        if solved[key] / attempts[key] <= args.hard_rate:
+            keep = max(keep, args.hard_per_item)
+            families["hard items"] += 1
         for answer in sorted(answers, key=lambda a: a["completion_tokens"])[:keep]:
             assistant = {"role": "assistant", "reasoning_content": answer["reasoning"], "content": answer["content"]}
             rows.append({
