@@ -247,3 +247,16 @@ def data_main(
     for seed, text in zip(seeds, scored, strict=True):
         (out / f"seed{seed}-scored.jsonl").write_text(text)
         logger.info("seed %d: %d scored answers", seed, len(text.splitlines()))
+
+
+@app.function(image=image, gpu="H200", volumes={"/mnt/halo": volume}, timeout=2 * 3600)
+def run_eval_script(model: str, seeds: str) -> list[dict]:
+    """Run retarget/run_eval.sh exactly as a judge would, and return each seed's summary."""
+    subprocess.run(["bash", "/opt/retarget/run_eval.sh", model, seeds, "/tmp/judge-eval"], check=True)
+    return [json.loads(Path(f"/tmp/judge-eval/seed{seed}/summary.json").read_text()) for seed in seeds.split()]
+
+
+@app.local_entrypoint()
+def judge_main(model_id: str = DEFAULT_MODEL, seeds: str = "0") -> None:
+    for summary in run_eval_script.remote(model_id, seeds):
+        logger.info("seed %s: mean %s, finished %s", summary["seed"], summary["mean_score"], summary["finished"])
