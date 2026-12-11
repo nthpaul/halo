@@ -1,0 +1,32 @@
+# Pipeline smoke test: 5 LoRA steps on Inkling-2-Mini, one H200. Settings follow
+# examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml; ${DATA} and ${OUT} are filled in by modal_train.py.
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+dataset:
+- ${DATA}
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+packing: true
+max_length: 4096
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-05
+lr_scheduler_type: constant
+max_steps: 5
+output_dir: ${OUT}
+save_strategy: steps
+save_steps: 5
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+report_to: none
+seed: 0
