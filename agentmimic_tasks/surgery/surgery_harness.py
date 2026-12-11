@@ -30,7 +30,10 @@ payload = json.loads(sys.stdin.read())
 out = sys.stdout
 sys.stdout = sys.stderr
 builtins.__import__ = guarded_import
-scope = {"__name__": "__candidate__", "__builtins__": builtins}
+import math
+# numpy and math are pre-bound so an annotation such as numpy.ndarray resolves on every Python version (3.14 defers
+# annotations, 3.12 and 3.13 evaluate them at def time).
+scope = {"__name__": "__candidate__", "__builtins__": builtins, "numpy": numpy, "math": math}
 try:
     exec(compile(payload["code"], "<completion>", "exec"), scope)
     fn = scope.get("edit")

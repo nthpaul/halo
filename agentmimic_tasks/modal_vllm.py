@@ -219,10 +219,10 @@ def sample_answers(model: str, item_seed: int, n_items: int, samples: int, extra
 
 
 @app.function(image=image, cpu=16, memory=32768, timeout=3 * 3600)
-def score_answers(answers_jsonl: str, n_items: int) -> str:
+def score_answers(answers_jsonl: str, n_items: int, task: str) -> str:
     """Score unscored answers (all from one item seed) with the harness; return them with score and error."""
     rows = [json.loads(line) for line in answers_jsonl.splitlines() if line.strip()]
-    command = ["python3", "/opt/retarget/score_rows.py", "--n_items", str(n_items)]
+    command = ["python3", "/opt/retarget/score_rows.py", "--n_items", str(n_items), "--task", task]
     done = subprocess.run(
         command, cwd="/opt/retarget", input=answers_jsonl, capture_output=True, text=True, check=True
     )
@@ -238,16 +238,18 @@ def data_main(
     samples: int = 8,
     model_id: str = DEFAULT_MODEL,
     effort: str = "low",
+    task: str = "retarget",
+    max_tokens: int = 12000,
 ) -> None:
     """Sample `samples` answers per item for each seed in `item_seeds` (comma-separated), one H200 per seed, then score."""
     seeds = [int(s) for s in item_seeds.split(",")]
-    extra = ["--effort", effort]
+    extra = ["--effort", effort, "--task", task, "--max_tokens", str(max_tokens)]
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     answers = list(sample_answers.starmap([(model_id, seed, n_items, samples, extra) for seed in seeds]))
     for seed, text in zip(seeds, answers, strict=True):
         (out / f"seed{seed}-answers.jsonl").write_text(text)
-    scored = list(score_answers.starmap([(text, n_items) for text in answers]))
+    scored = list(score_answers.starmap([(text, n_items, task) for text in answers]))
     for seed, text in zip(seeds, scored, strict=True):
         (out / f"seed{seed}-scored.jsonl").write_text(text)
         logger.info("seed %d: %d scored answers", seed, len(text.splitlines()))

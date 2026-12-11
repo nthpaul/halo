@@ -51,3 +51,9 @@ def test_refusals():
     assert "not allowed" in score_completion(forbidden, item)["error"]
     noop = score_completion("```python\ndef edit(w):\n    return w\n```", item)
     assert noop["error"] is None and noop["score"] < 0.2
+
+
+def test_numpy_annotation_without_numpy_import_runs():
+    item = ITEMS[0]
+    text = "```python\nimport numpy as np\ndef edit(weights: dict[str, numpy.ndarray]) -> dict[str, numpy.ndarray]:\n    return weights\n```"
+    assert score_completion(text, item)["error"] is None

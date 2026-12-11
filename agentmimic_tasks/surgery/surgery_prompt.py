@@ -39,7 +39,7 @@ largest difference between the two physical target angles over all steps; the sc
 exp(-gap / {tol}). An exact edit scores 1.
 
 Reason as needed, then end your answer with one ```python code block that defines \
-`edit(weights: dict[str, numpy.ndarray]) -> dict[str, numpy.ndarray]`, returning every key with its original shape. \
+`edit(weights: dict) -> dict` (weights maps each name to a numpy float64 array), returning every key with its original shape. \
 Import only math and numpy. edit must finish within 60 s on one CPU core, or the answer scores 0."""
 
 LSTM_FORWARD = """\

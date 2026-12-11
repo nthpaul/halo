@@ -10,8 +10,9 @@ import json
 import logging
 from pathlib import Path
 
-from items import generate
-from prompt import render
+from eval import TASKS
+
+EVAL_SEEDS = (1000, 1001, 1002)  # item seeds the evals use; no training item may repeat one
 
 logger = logging.getLogger(__name__)
 
@@ -20,7 +21,9 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scored", nargs="+", help="scored answer files")
+    parser.add_argument("--task", choices=sorted(TASKS), default="retarget")
     parser.add_argument("--n_items", type=int, required=True, help="items per seed, as sampled")
+    parser.add_argument("--max_tokens", type=int, default=0, help="drop answers longer than this (0: keep all)")
     parser.add_argument("--min_score", type=float, default=0.9)
     parser.add_argument("--per_item", type=int, default=1, help="answers kept per item")
     parser.add_argument(
@@ -36,11 +39,19 @@ def main() -> None:
     for path in args.scored:
         for line in Path(path).read_text().splitlines():
             row = json.loads(line)
-            if row["score"] >= args.min_score and row["finish_reason"] == "stop" and row["reasoning"]:
+            too_long = args.max_tokens and row["completion_tokens"] > args.max_tokens
+            if row["score"] >= args.min_score and row["finish_reason"] == "stop" and row["reasoning"] and not too_long:
                 by_item[(row["item_seed"], row["item_id"])].append(row)
+    generate, _, render, _ = TASKS[args.task]
+    if set(EVAL_SEEDS) & {seed for seed, _ in by_item}:
+        raise SystemExit(f"answers come from eval item seeds {sorted(EVAL_SEEDS)}; train on other seeds")
     items = {}
     for seed in {seed for seed, _ in by_item}:
         items |= {(seed, item.item_id): item for item in generate(seed, args.n_items)}
+    held_out = {item.content_hash for seed in EVAL_SEEDS for item in generate(seed, 60)}
+    overlap = [key for key, item in items.items() if item.content_hash in held_out]
+    if overlap:
+        raise SystemExit(f"{len(overlap)} training items repeat an eval item, e.g. {overlap[0]}")
 
     easy = set(args.easy_families.split(","))
     families = collections.Counter()

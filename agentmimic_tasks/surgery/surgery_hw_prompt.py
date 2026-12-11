@@ -39,7 +39,7 @@ the largest difference between the two physical target angles over all steps; th
 exp(-gap / {tol}). An exact edit scores 1.
 
 Reason as needed, then end your answer with one ```python code block that defines \
-`edit(weights: dict[str, numpy.ndarray]) -> dict[str, numpy.ndarray]`. Return the same keys; only the first layer's \
+`edit(weights: dict) -> dict` (weights maps each name to a numpy float64 array). Return the same keys; only the first layer's \
 input width changes, to robot B's observation length ({b_size}). Import only math and numpy. edit must finish within \
 60 s on one CPU core, or the answer scores 0."""
 
