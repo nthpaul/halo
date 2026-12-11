@@ -6,6 +6,7 @@ python harness.py --items items.jsonl --completions completions.jsonl --out scor
 import argparse
 import json
 import logging
+import os
 import re
 import subprocess
 import sys
@@ -18,7 +19,9 @@ from score import sample_poses, score_outputs
 
 logger = logging.getLogger(__name__)
 
-TIMEOUT_SECONDS = 10.0
+TIMEOUT_SECONDS = 60.0
+# One BLAS thread per answer, so its run time does not depend on how many answers are scored at once.
+RUNNER_ENV = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
 CODE_BLOCK = re.compile(r"```(?:python|py)[ \t]*\n(.*?)```", re.DOTALL)
 # Runs under `python3 -I`. The import allow-list only keeps honest answers honest; it is NOT a security sandbox
 # (Python offers none in-process). Untrusted completions belong in a container with no network and a memory cap.
@@ -93,6 +96,7 @@ def score_completion(
             capture_output=True,
             text=True,
             timeout=timeout,
+            env=RUNNER_ENV,
         )
     except subprocess.TimeoutExpired:
         return {"score": 0.0, "error": f"timed out after {timeout:g}s"}

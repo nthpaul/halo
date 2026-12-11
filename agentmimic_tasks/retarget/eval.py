@@ -65,6 +65,7 @@ def main() -> None:
     parser.add_argument("--concurrency", type=int, default=64)
     parser.add_argument("--request_timeout", type=float, default=1800)
     parser.add_argument("--out", required=True, help="directory for answers.jsonl and summary.json")
+    parser.add_argument("--skip_scoring", action="store_true", help="write the answers unscored (for training data)")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -78,13 +79,21 @@ def main() -> None:
         ]
         answers = [future.result() for future in futures]
     generate_seconds = time.monotonic() - start
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    if args.skip_scoring:
+        rows = [
+            {"item_id": item.item_id, "recipe": item.recipe, "item_seed": args.item_seed, "sample": s, **answer}
+            for (item, s), answer in zip(jobs, answers, strict=True)
+        ]
+        (out / "answers.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+        logger.info("wrote %d unscored answers in %.0fs", len(rows), generate_seconds)
+        return
     with ProcessPoolExecutor() as pool:
         scores = list(
             pool.map(_score, [(a["content"], item.to_dict()) for a, (item, _) in zip(answers, jobs, strict=True)])
         )
 
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
     rows = [
         {"item_id": item.item_id, "recipe": item.recipe, "sample": s, **answer, **score}
         for (item, s), answer, score in zip(jobs, answers, scores, strict=True)

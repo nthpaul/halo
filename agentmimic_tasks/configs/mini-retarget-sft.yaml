@@ -1,0 +1,36 @@
+# Rejection-sampling SFT of Inkling-2-Mini on joint retargeting, one H200: LoRA on the text tower's attention over
+# the frozen experts, as examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml. Rows are Mini's own best-scoring answers
+# (reasoning_content + content) rendered at effort "low", the level the eval uses. ${DATA} and ${OUT} are filled in
+# by modal_train.py.
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+dataset:
+- ${DATA}
+conversation_field: messages
+reasoning_effort_field: reasoning_effort
+assistant_message_template: "<|message_model|>"
+packing: true
+max_length: 16384
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+num_train_epochs: 2.0
+output_dir: ${OUT}
+save_strategy: epoch
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+log_decoded_samples: true
+report_to: none
+seed: 0

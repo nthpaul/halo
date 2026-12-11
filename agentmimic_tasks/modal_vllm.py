@@ -158,7 +158,7 @@ def main(
     logger.info("wrote %d rows to %s", len(results), out)
 
 
-@app.function(image=image, gpu="H200", volumes={"/mnt/halo": volume}, timeout=3 * 3600)
+@app.function(image=image, gpu="H200", cpu=16, volumes={"/mnt/halo": volume}, timeout=3 * 3600)
 def evaluate(model: str, runs: list[list[str]]) -> list[dict]:
     """Serve `model`, then run retarget/eval.py once per argument list in `runs`; return each run's summary."""
     log_path = "/tmp/vllm.log"
@@ -193,3 +193,57 @@ def eval_main(out_dir: str, model_id: str = DEFAULT_MODEL, runs: str = "--seed 0
             (out / f"run{i}-answers.jsonl").write_text(result.pop("answers"))
         (out / f"run{i}-summary.json").write_text(json.dumps(result, indent=1) + "\n")
         logger.info("run %d %s: %s", i, " ".join(result["args"]), result.get("summary") or result.get("error"))
+
+
+@app.function(image=image, gpu="H200", volumes={"/mnt/halo": volume}, timeout=4 * 3600)
+def sample_answers(model: str, item_seed: int, n_items: int, samples: int, extra: list[str]) -> str:
+    """Serve `model` and answer generate(item_seed, n_items) `samples` times each; return the unscored answers JSONL."""
+    log_path = "/tmp/vllm.log"
+    server = _start_server(model, log_path)
+    try:
+        logger.info("server healthy after %.0fs", _wait_healthy(server, log_path, deadline_s=1500))
+        out = f"/tmp/sample-{item_seed}"
+        command = [
+            "python3", "/opt/retarget/eval.py", "--model", model, "--out", out, "--skip_scoring",
+            "--item_seed", str(item_seed), "--n_items", str(n_items), "--samples", str(samples),
+            "--seed", str(item_seed), *extra,
+        ]  # fmt: skip
+        subprocess.run(command, cwd="/opt/retarget", check=True)
+        return Path(out, "answers.jsonl").read_text()
+    finally:
+        server.terminate()
+
+
+@app.function(image=image, cpu=16, memory=32768, timeout=3 * 3600)
+def score_answers(answers_jsonl: str, n_items: int) -> str:
+    """Score unscored answers (all from one item seed) with the harness; return them with score and error."""
+    rows = [json.loads(line) for line in answers_jsonl.splitlines() if line.strip()]
+    command = ["python3", "/opt/retarget/score_rows.py", "--n_items", str(n_items)]
+    done = subprocess.run(
+        command, cwd="/opt/retarget", input=answers_jsonl, capture_output=True, text=True, check=True
+    )
+    logger.info("scored %d answers", len(rows))
+    return done.stdout
+
+
+@app.local_entrypoint()
+def data_main(
+    out_dir: str,
+    item_seeds: str,
+    n_items: int = 100,
+    samples: int = 8,
+    model_id: str = DEFAULT_MODEL,
+    effort: str = "low",
+) -> None:
+    """Sample `samples` answers per item for each seed in `item_seeds` (comma-separated), one H200 per seed, then score."""
+    seeds = [int(s) for s in item_seeds.split(",")]
+    extra = ["--effort", effort]
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    answers = list(sample_answers.starmap([(model_id, seed, n_items, samples, extra) for seed in seeds]))
+    for seed, text in zip(seeds, answers, strict=True):
+        (out / f"seed{seed}-answers.jsonl").write_text(text)
+    scored = list(score_answers.starmap([(text, n_items) for text in answers]))
+    for seed, text in zip(seeds, scored, strict=True):
+        (out / f"seed{seed}-scored.jsonl").write_text(text)
+        logger.info("seed %d: %d scored answers", seed, len(text.splitlines()))

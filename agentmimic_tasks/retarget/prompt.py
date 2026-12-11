@@ -33,7 +33,8 @@ TARGET
 Reason as needed, then end your answer with one ```python code block that defines \
 `retarget(q_src: dict[str, float]) -> dict[str, float]`. q_src holds an angle for every source joint name; return a \
 float for every target joint name and no other key. Import only math and numpy. Target angles are clipped to the \
-target ranges for you."""
+target ranges for you. retarget is called once per pose on 256 poses, and all 256 calls together must finish within \
+60 s on one CPU core, or the answer scores 0."""
 
 
 def _chain_xml(chain: Chain) -> str:
