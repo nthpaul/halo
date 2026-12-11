@@ -240,10 +240,11 @@ def data_main(
     effort: str = "low",
     task: str = "retarget",
     max_tokens: int = 12000,
+    concurrency: int = 64,
 ) -> None:
     """Sample `samples` answers per item for each seed in `item_seeds` (comma-separated), one H200 per seed, then score."""
     seeds = [int(s) for s in item_seeds.split(",")]
-    extra = ["--effort", effort, "--task", task, "--max_tokens", str(max_tokens)]
+    extra = ["--effort", effort, "--task", task, "--max_tokens", str(max_tokens), "--concurrency", str(concurrency)]
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     answers = list(sample_answers.starmap([(model_id, seed, n_items, samples, extra) for seed in seeds]))
