@@ -24,7 +24,7 @@ gradient_checkpointing_kwargs:
   use_reentrant: true
 learning_rate: 1.0e-04
 lr_scheduler_type: cosine
-warmup_ratio: 0.1
+warmup_steps: 6
 num_train_epochs: 2.0
 output_dir: ${OUT}
 save_strategy: epoch
