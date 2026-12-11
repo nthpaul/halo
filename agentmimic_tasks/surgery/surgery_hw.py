@@ -266,6 +266,17 @@ def _observe(maps: dict, slices: dict, size: int, state: dict, last_action: np.n
     return obs
 
 
+def observe_hw(robot: HwRobot, state: dict, last_action: np.ndarray, extra: dict) -> np.ndarray:
+    """B's observation of a physical state {omega, gravity, cmd, q, dq (in `robot.joints` order), t}."""
+    return _observe(hw_maps(robot), robot.slices(), obs_size(robot), state, last_action, extra)
+
+
+def targets_hw(robot: HwRobot, action: np.ndarray) -> np.ndarray:
+    """Physical joint targets, in `robot.joints` order, that B's action commands."""
+    q, q0 = hw_maps(robot)["action"]
+    return q @ action + q0
+
+
 def joint_gaps(item: HwItem, weights: dict, edited: dict) -> np.ndarray:
     a_maps, b_maps = stock_maps(item.source), hw_maps(item.target)
     a_sl, b_sl = item.source.slices(), item.target.slices()

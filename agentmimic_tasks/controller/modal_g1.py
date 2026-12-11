@@ -5,15 +5,20 @@ Reads motion.pt and the G1 MJCF from a local unitree_rl_gym checkout (BSD-3), fo
 `probe_main` writes the exported weights next to this file (g1_policy_weights.npz) and logs the layer shapes, the
 torch-vs-numpy gap and the rollouts. `surgery_main` walks randomly changed G1s with the unedited and the edited
 weights. `render_main` films one changed G1 beside the stock one (MP4, GIF and PNG stills into --out).
+`render_edits_main` films robot B of a hardware-datasheet surgery item driven by edits a model wrote (npz files from
+running each answer's `edit` through surgery_harness.RUNNER), after checking the reference edit walks like robot A.
 
     UNITREE_RL_GYM=<path> modal run agentmimic_tasks/controller/modal_g1.py::probe_main
     UNITREE_RL_GYM=<path> modal run agentmimic_tasks/controller/modal_g1.py::render_main --out <folder>
+    UNITREE_RL_GYM=<path> modal run agentmimic_tasks/controller/modal_g1.py::render_edits_main --out <folder> \
+        --item-id surgery-hw-s1000-00022 --fail-npz <a.npz> --walk-npz <b.npz>
 """
 
 import io
 import json
 import logging
 import os
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -36,6 +41,7 @@ image = (
     .add_local_dir(UNITREE / "resources/robots/g1_description", "/opt/g1_description")
     .add_local_file(UNITREE / "deploy/pre_train/g1/motion.pt", "/opt/motion.pt")
     .add_local_dir(HERE, "/opt/controller", ignore=["__pycache__", "test_*.py"])
+    .add_local_dir(HERE.parent / "surgery", "/opt/surgery", ignore=["__pycache__", "test_*.py"])
 )
 
 with image.imports():
@@ -45,10 +51,11 @@ with image.imports():
     import torch
     from PIL import Image, ImageDraw, ImageFont
 
-    sys.path.insert(0, "/opt/controller")
+    sys.path[:0] = ["/opt/controller", "/opt/surgery"]
+    import surgery_hw
     from g1_interface import Interface
-    from g1_policy import OBS_DIM, forward, initial_state
-    from g1_sim import DECIMATION, SIM_DT, rollout
+    from g1_policy import JOINTS, OBS_DIM, forward, initial_state
+    from g1_sim import DECIMATION, SIM_DT, physical_state, rollout, rollout_controller
     from surgery import random_interface, reference_edit
 
 
@@ -114,8 +121,13 @@ FPS = 25  # every 2nd 50 Hz control step
 GIF_STEP = 2  # every 2nd video frame: 12.5 fps
 GIF_WIDTHS = (960, 840, 720, 600)
 GIF_MAX_BYTES = 8_000_000
+MP4_QUALITIES = (8, 7, 6)
+MP4_MAX_BYTES = 6_000_000
 STILLS = (0.5, 1.5, 6.0)
 LABELS = ("Stock G1", "Changed G1, original weights", "Changed G1, weights edited (0 gradient steps)")
+EDIT_GIF_WIDTHS = (1280, 1120, 960, 840)
+HW_EXTRA = {"foot_contact": [0.0, 0.0], "battery": [48.0]}  # sensors robot A never had, held constant
+SANITY_TOLERANCE = 1e-6  # m: robot A on the original weights vs robot B on the reference edit
 
 
 def _text(draw, xy: tuple[int, int], text: str, font, fill: tuple[int, int, int]) -> None:
@@ -154,9 +166,9 @@ def _frame(renderer, data, camera, runs: list[dict], t: float, fonts) -> "Image.
     return out
 
 
-def _gif(frames: list) -> bytes:
-    """The widest GIF in GIF_WIDTHS that fits under GIF_MAX_BYTES."""
-    for width in GIF_WIDTHS:
+def _gif(frames: list, widths: tuple[int, ...] = GIF_WIDTHS) -> bytes:
+    """The widest GIF in `widths` that fits under GIF_MAX_BYTES."""
+    for width in widths:
         height = round(frames[0].height * width / frames[0].width)
         small = [f.resize((width, height), Image.LANCZOS).quantize(128, dither=Image.Dither.NONE) for f in frames]
         buf = io.BytesIO()
@@ -167,6 +179,42 @@ def _gif(frames: list) -> bytes:
         if len(buf.getvalue()) <= GIF_MAX_BYTES:
             break
     return buf.getvalue()
+
+
+def _mp4(video: list) -> bytes:
+    """The best-quality MP4 in MP4_QUALITIES that fits under MP4_MAX_BYTES."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "g1.mp4"
+        frames = [np.asarray(f) for f in video]
+        for quality in MP4_QUALITIES:
+            imageio.mimwrite(path, frames, fps=FPS, codec="libx264", quality=quality, macro_block_size=8)
+            logger.info("mp4 quality %d: %.1f MB", quality, path.stat().st_size / 1e6)
+            if path.stat().st_size <= MP4_MAX_BYTES:
+                break
+        return path.read_bytes()
+
+
+def _film(model, runs: list[dict], seconds: float, gif_widths: tuple[int, ...] = GIF_WIDTHS) -> dict:
+    """MP4, GIF and STILLS PNGs of `runs` (each with label, frames, distance, fell_at) side by side."""
+    renderer = mujoco.Renderer(model, height=PANEL_H, width=PANEL_W)
+    data = mujoco.MjData(model)
+    camera = mujoco.MjvCamera()
+    camera.type = mujoco.mjtCamera.mjCAMERA_FREE
+    camera.azimuth, camera.elevation, camera.distance = 90.0, -10.0, 2.6
+    fonts = (ImageFont.load_default(size=17), ImageFont.load_default(size=15))
+
+    video = [_frame(renderer, data, camera, runs, (n + 1) / FPS, fonts) for n in range(round(seconds * FPS))]
+    stills = {}
+    for t in STILLS:
+        buf = io.BytesIO()
+        _frame(renderer, data, camera, runs, t, fonts).save(buf, format="PNG")
+        stills[t] = buf.getvalue()
+    return {
+        "runs": [{k: r[k] for k in ("label", "distance", "fell_at")} for r in runs],
+        "mp4": _mp4(video),
+        "gif": _gif(video[GIF_STEP - 1 :: GIF_STEP], gif_widths),
+        "stills": stills,
+    }
 
 
 @app.function(image=image, cpu=4, memory=4096, timeout=1800)
@@ -183,30 +231,66 @@ def render(robot_seed: int = 0, seed: int = 0, seconds: float = 10.0) -> dict:
         result = rollout(model, w, iface, seconds=seconds, seed=seed, frames=frames, after_fall=1.0)
         logger.info("%s: %s (%d frames)", label, result, len(frames))
         runs.append({"label": label, "frames": frames, **result})
+    return _film(model, runs, seconds)
 
-    renderer = mujoco.Renderer(model, height=PANEL_H, width=PANEL_W)
-    data = mujoco.MjData(model)
-    camera = mujoco.MjvCamera()
-    camera.type = mujoco.mjtCamera.mjCAMERA_FREE
-    camera.azimuth, camera.elevation, camera.distance = 90.0, -10.0, 2.6
-    fonts = (ImageFont.load_default(size=17), ImageFont.load_default(size=15))
 
-    video = [_frame(renderer, data, camera, runs, (n + 1) / FPS, fonts) for n in range(round(seconds * FPS))]
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "g1.mp4"
-        imageio.mimwrite(path, [np.asarray(f) for f in video], fps=FPS, codec="libx264", quality=8, macro_block_size=8)
-        mp4 = path.read_bytes()
-    stills = {}
-    for t in STILLS:
-        buf = io.BytesIO()
-        _frame(renderer, data, camera, runs, t, fonts).save(buf, format="PNG")
-        stills[t] = buf.getvalue()
-    return {
-        "runs": [{k: r[k] for k in ("label", "distance", "fell_at")} for r in runs],
-        "mp4": mp4,
-        "gif": _gif(video[GIF_STEP - 1 :: GIF_STEP]),
-        "stills": stills,
-    }
+def _hw_observe(robot, width: int | None = None):
+    """Robot B's observation of the sim; `width` truncates or zero-pads it to what an unedited network takes."""
+    extra = {k: np.array(v) for k, v in HW_EXTRA.items()}
+
+    def observe(data, action, t: float) -> np.ndarray:
+        obs = surgery_hw.observe_hw(robot, physical_state(data, t), action, extra)
+        return obs if width is None else np.pad(obs, (0, max(0, width - len(obs))))[:width]
+
+    return observe
+
+
+@app.function(image=image, cpu=4, memory=4096, timeout=1800)
+def render_edits(item_id: str, fail_npz: bytes, walk_npz: bytes, seed: int = 0, seconds: float = 10.0) -> dict:
+    """Film the stock G1, robot B on the original weights and robot B on two model-written edits of one hw item.
+
+    Raises before filming if robot B on the reference edit does not walk exactly as robot A on the original weights.
+    """
+    item_seed, index = map(int, re.fullmatch(r"surgery-hw-s(\d+)-(\d+)", item_id).groups())
+    item = surgery_hw.generate(item_seed, index + 1)[index]
+    robot = item.target
+    if robot.joints != JOINTS:
+        raise ValueError(f"{item_id} drives joints {robot.joints}, not the sim's G1 legs {JOINTS}")
+    weights = item.weights()
+    model = mujoco.MjModel.from_xml_path("/opt/g1_description/scene.xml")
+    model.opt.timestep = SIM_DT
+
+    def targets(action: np.ndarray) -> np.ndarray:
+        return surgery_hw.targets_hw(robot, action)
+
+    frames = []
+    stock = rollout(model, weights, Interface(), seconds=seconds, seed=seed, frames=frames, after_fall=1.0)
+    runs = [{"label": "Stock G1, original weights", "frames": frames, **stock}]
+    exact = rollout_controller(
+        model, surgery_hw.reference_edit(weights, item), _hw_observe(robot), targets, seconds, seed, after_fall=1.0
+    )
+    gap = abs(stock["distance"] - exact["distance"])
+    logger.info("sanity: robot A original %s | robot B reference edit %s | gap %.2e m", stock, exact, gap)
+    if gap > SANITY_TOLERANCE or stock["fell_at"] != exact["fell_at"]:
+        raise RuntimeError(f"robot B's observe/targets disagree with robot A: distance gap {gap:.2e} m")
+
+    edits = [dict(np.load(io.BytesIO(raw))) for raw in (fail_npz, walk_npz)]
+    scores = [item.score(e)[0] for e in edits]
+    size = surgery_hw.obs_size(robot)
+    fit = "truncated" if size > OBS_DIM else "zero-padded"
+    logger.info("robot B observation: %d values, %s to %d for the original weights", size, fit, OBS_DIM)
+    panels = [("Rewired G1 (datasheet), original weights", weights, _hw_observe(robot, OBS_DIM))]
+    panels += [
+        (f"Rewired G1, Inkling's edit (score {s:.2f})", e, _hw_observe(robot))
+        for s, e in zip(scores, edits, strict=True)
+    ]
+    for label, w, observe in panels:
+        frames = []
+        result = rollout_controller(model, w, observe, targets, seconds, seed, frames, after_fall=1.0)
+        logger.info("%s: %s (%d frames)", label, result, len(frames))
+        runs.append({"label": label, "frames": frames, **result})
+    film = _film(model, runs, seconds, EDIT_GIF_WIDTHS)
+    return {**film, "sanity": {"stock": stock, "reference": exact, "gap": gap}, "scores": scores, "obs_size": size}
 
 
 @app.local_entrypoint()
@@ -240,3 +324,19 @@ def render_main(out: str, robot_seed: int = 0, seed: int = 0):
         logger.info("wrote %s (%.2f MB)", folder / name, len(payload) / 1e6)
     for run in result["runs"]:
         logger.info("%-48s %.2f m, fell at %s", run["label"], run["distance"], run["fell_at"])
+
+
+@app.local_entrypoint()
+def render_edits_main(out: str, item_id: str, fail_npz: str, walk_npz: str, seed: int = 0):
+    result = render_edits.remote(item_id, Path(fail_npz).read_bytes(), Path(walk_npz).read_bytes(), seed)
+    folder = Path(out)
+    folder.mkdir(parents=True, exist_ok=True)
+    files = {"g1-inkling-edits.mp4": result["mp4"], "g1-inkling-edits.gif": result["gif"]}
+    files |= {f"g1-inkling-edits-still-{t:.1f}s.png": png for t, png in result["stills"].items()}
+    for name, payload in files.items():
+        (folder / name).write_bytes(payload)
+        logger.info("wrote %s (%.2f MB)", folder / name, len(payload) / 1e6)
+    logger.info("sanity: %s", json.dumps(result["sanity"]))
+    logger.info("scores: %s, robot B observation size %d", result["scores"], result["obs_size"])
+    for run in result["runs"]:
+        logger.info("%-48s %.6f m, fell at %s", run["label"], run["distance"], run["fell_at"])
