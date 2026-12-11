@@ -1,7 +1,7 @@
 """Score a served model on an AgentMimic task: generate items, ask an OpenAI-compatible endpoint, score each answer.
 
 python eval.py --task retarget --base_url http://localhost:8000/v1 --model <served name> --seed 0 --out <dir>
---task is retarget (joint maps) or surgery (controller weight edits); --item_seed picks the items (fresh seeds give
+--task is retarget (joint maps), surgery or surgery_hw (controller weight edits) or gsm8k (general-skills check); --item_seed picks the items (fresh seeds give
 fresh items); --seed seeds sampling. Needs only numpy.
 """
 
@@ -20,6 +20,8 @@ from items import Item, generate
 from prompt import render
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "surgery"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "general"))
+import gsm8k  # noqa: E402
 import surgery_harness  # noqa: E402
 import surgery_hw  # noqa: E402
 import surgery_hw_prompt  # noqa: E402
@@ -34,6 +36,7 @@ TASKS = {
         surgery_prompt.render,
         surgery_harness.score_completion,
     ),
+    "gsm8k": (gsm8k.generate, gsm8k.GsmItem.from_dict, gsm8k.render, gsm8k.score_completion),
     "surgery_hw": (
         surgery_hw.generate,
         surgery_hw.HwItem.from_dict,

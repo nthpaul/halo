@@ -31,6 +31,7 @@ image = (
     .env({"HF_HOME": "/mnt/halo/hf", "VLLM_SERVER_DEV_MODE": "0"})
     .add_local_dir(Path(__file__).parent / "retarget", "/opt/retarget", ignore=["__pycache__"])
     .add_local_dir(Path(__file__).parent / "surgery", "/opt/surgery", ignore=["__pycache__"])
+    .add_local_dir(Path(__file__).parent / "general", "/opt/general", ignore=["__pycache__"])
     .add_local_file(
         Path(__file__).parent / "controller" / "g1_policy_weights.npz", "/opt/controller/g1_policy_weights.npz"
     )
