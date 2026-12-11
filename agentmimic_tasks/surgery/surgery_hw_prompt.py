@@ -1,6 +1,6 @@
 """Render one hardware-datasheet weight-surgery item as the model's user message."""
 
-from surgery_hw import HwItem, HwRobot, obs_size
+from surgery_hw import HW_BLOCKS, HwItem, HwRobot, obs_size
 from surgery_prompt import controller_text, robot_table
 from surgery_task import GAIT_PERIOD, STANCE, TOLERANCE
 
@@ -46,9 +46,8 @@ input width changes, to robot B's observation length ({b_size}). Import only mat
 DATASHEET = """\
 Robot B reads motors, not joints. Each motor sits before a gearbox: motor shaft angle = gear * (the joint-side angle \
 it drives). A direct motor drives one joint: its joint-side angle = axis * (joint angle - home), where axis is +1 if \
-the motor's positive direction matches the joint's and -1 if it is reversed. The two motors of an ankle linkage drive \
-pitch and roll together: their joint-side angles = L @ ([pitch, roll] - [home_pitch, home_roll]), one row of L each. \
-home is the physical joint angle at which the motor's encoder reads 0.
+the motor's positive direction matches the joint's and -1 if it is reversed.{linkage} home is the physical joint angle \
+at which the motor's encoder reads 0.
 
 Motors, in robot B's order (k is the motor's index in every per-motor block):
 k | motor | drives | coefficients | gear | encoder counts per motor revolution
@@ -60,19 +59,23 @@ home (rad) and physical standing angle (rad) per joint:
 Observation blocks, concatenated in this order:
 {layout}
 - gyro (3): IMU gyroscope, deg/s, in the IMU frame, times {gyro_gain:g}
-- accel (3): IMU accelerometer in units of 9.81 m/s^2, in the IMU frame. It measures specific force, so a robot at \
-rest reads the opposite of gravity (+1 along the axis pointing up).
+- accel (3): IMU accelerometer in units of 9.81 m/s^2, in the IMU frame. It measures specific force; the robot's own \
+linear acceleration is negligible here, so it reads exactly the opposite of the unit gravity vector g.
 - command (3): (vx in km/h, vy in km/h, yaw rate in deg/s) * ({cmd_gain})
 - motor_pos (n): encoder counts of motor k (0 at home) * {pos_gain:g}
 - motor_vel (n): motor k's shaft speed in rpm * {vel_gain:g}
 - last_action (n): the controller's own previous output (zeros on the first step)
 - clock (2): [cos(2*pi*phi), sin(2*pi*phi)] with phi = (t/{period} + {phase_offset:g}) mod 1
-- foot_contact (2), battery (1): sensors robot A's controller never used
+{extras}
 IMU mounting: the IMU frame's orientation in the body frame is the unit quaternion (w, x, y, z) = ({quat}); a vector \
 given in the body frame reads R(q)^T @ v in the IMU frame.
 
 Action: motor k's target shaft angle = its shaft angle in the physical standing pose + action_k * deg_k degrees, \
 deg = [{action_deg}]."""
+
+
+LINKAGE = """ The two motors of an ankle linkage drive pitch and roll together: their joint-side angles \
+= L @ ([pitch, roll] - [home_pitch, home_roll]); the motor table gives each motor's row of L."""
 
 
 def _datasheet(robot: HwRobot) -> str:
@@ -92,7 +95,13 @@ def _datasheet(robot: HwRobot) -> str:
     for block in robot.layout:
         spans.append(f"{block}[{start}:{start + sizes[block]}]")
         start += sizes[block]
+    linkage = any(sum(1 for v in row if v) > 1 for row in robot.coupling)
+    extras = [
+        f"- {b} ({sizes[b]}): a sensor robot A's controller never used" for b in robot.layout if b not in HW_BLOCKS
+    ]
     return DATASHEET.format(
+        linkage=LINKAGE if linkage else "",
+        extras="\n".join(extras),
         motors="\n".join(rows),
         homes=homes,
         layout="layout: " + ", ".join(spans),

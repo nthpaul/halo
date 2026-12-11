@@ -93,7 +93,7 @@ def _start_server(model: str, log_path: str) -> subprocess.Popen:
         "--gpu-memory-utilization", "0.90",
         "--moe-backend", "triton",
         "--quantization", "inkling2",
-        "--max-model-len", "16384",
+        "--max-model-len", "40960",
         "--reasoning-parser", "inkling",
         "--enable-prefix-caching",
     ]  # fmt: skip
