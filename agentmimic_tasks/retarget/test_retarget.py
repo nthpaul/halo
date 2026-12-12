@@ -5,9 +5,11 @@ from dataclasses import replace
 
 import numpy as np
 import pytest
+from disjoint import map_signature, select
+from eval import EVAL_SEEDS, TRAIN_SEEDS
 from eval import main as eval_main
 from harness import score_completion
-from items import BASE_FILES, ROBOTS_DIR, Item, find_overlap, generate, load_base, tilt_hip_pitch
+from items import BASE_FILES, ROBOTS_DIR, Item, find_overlap, generate, load_base, rename, scale_links, tilt_hip_pitch
 from references import fit_least_squares, identity_code, identity_index, linear_map_code
 from score import score_map
 
@@ -145,3 +147,23 @@ def test_eval_refuses_a_training_seed(task, seed, monkeypatch, tmp_path, capsys)
     with pytest.raises(SystemExit):
         eval_main()
     assert "training seeds" in capsys.readouterr().err
+
+
+def test_map_signature_ignores_names_and_lengths_but_not_geometry(tilt_item):
+    renamed = replace(tilt_item, target=rename(tilt_item.target, np.random.default_rng(0)))
+    longer = replace(tilt_item, target=scale_links(tilt_item.target, [1.2] * (len(tilt_item.target.bodies) - 1)))
+    near = replace(tilt_item, target=tilt_hip_pitch(load_base("g1"), 30.4))
+    other = replace(tilt_item, target=tilt_hip_pitch(load_base("g1"), 33.0))
+    assert map_signature(renamed) == map_signature(longer) == map_signature(near) == map_signature(tilt_item)
+    assert map_signature(other) != map_signature(tilt_item)
+
+
+def test_disjoint_set_shares_no_map_with_training_or_earlier_evals():
+    picked = select(1100, 60, 600)
+    seen = {map_signature(it) for s in TRAIN_SEEDS["retarget"] for it in generate(s, 100)}
+    seen |= {map_signature(it) for s in EVAL_SEEDS for it in generate(s, 60)}
+    assert len(picked) == 60
+    assert not {map_signature(it) for it in picked} & seen
+    assert [it.item_id for it in picked] == [it.item_id for it in select(1100, 60, 600)]
+    with pytest.raises(SystemExit):
+        select(1000, 60, 600)
