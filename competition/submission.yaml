@@ -68,6 +68,8 @@ run:
 # submission before we score it. Measure the base commit and your commit in the same job, with the same seed
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
+# STALE (Dec 11, 11 PM ET): baseline/value below are round 2's pre-hardening numbers. They are replaced by the
+# same-job judge run (base then round 3, official and HELD_OUT=1 sets, seeds 0/1/2) before submission.
 result:
   metric: "joint retargeting score: mean over thigh, shank, foot and 256 poses of exp(-geodesic angle / 0.15)"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "score (0 to 1)"
