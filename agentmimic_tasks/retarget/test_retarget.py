@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import numpy as np
 import pytest
-from disjoint import map_signature, select
+from disjoint import MapIndex, select
 from eval import EVAL_SEEDS, TRAIN_SEEDS
 from eval import main as eval_main
 from harness import score_completion
@@ -149,21 +149,37 @@ def test_eval_refuses_a_training_seed(task, seed, monkeypatch, tmp_path, capsys)
     assert "training seeds" in capsys.readouterr().err
 
 
-def test_map_signature_ignores_names_and_lengths_but_not_geometry(tilt_item):
+def _near(a: Item, b: Item) -> bool:
+    index = MapIndex()
+    index.add(b)
+    return index.near(a)
+
+
+def test_near_ignores_names_and_lengths_but_not_geometry(tilt_item):
     renamed = replace(tilt_item, target=rename(tilt_item.target, np.random.default_rng(0)))
     longer = replace(tilt_item, target=scale_links(tilt_item.target, [1.2] * (len(tilt_item.target.bodies) - 1)))
     near = replace(tilt_item, target=tilt_hip_pitch(load_base("g1"), 30.4))
     other = replace(tilt_item, target=tilt_hip_pitch(load_base("g1"), 33.0))
-    assert map_signature(renamed) == map_signature(longer) == map_signature(near) == map_signature(tilt_item)
-    assert map_signature(other) != map_signature(tilt_item)
+    assert _near(renamed, tilt_item) and _near(longer, tilt_item) and _near(near, tilt_item)
+    assert not _near(other, tilt_item)
 
 
-def test_disjoint_set_shares_no_map_with_training_or_earlier_evals():
-    picked = select(1100, 60, 600)
-    seen = {map_signature(it) for s in TRAIN_SEEDS["retarget"] for it in generate(s, 100)}
-    seen |= {map_signature(it) for s in EVAL_SEEDS for it in generate(s, 60)}
+def test_near_catches_reviewed_neighbours():
+    # Same cross-robot flip at two link scales, and a 19.0 vs 19.3 degree tilt: rounding bins missed both.
+    assert _near(generate(1100, 179)[178], generate(1100, 89)[88])
+    assert _near(generate(1100, 128)[127], generate(2012, 38)[37])
+
+
+def test_disjoint_set_is_near_nothing_seen_and_no_other_pick():
+    picked = select(1100, 60, 1200)
+    seen = [it for s in TRAIN_SEEDS["retarget"] for it in generate(s, 100)]
+    seen += [it for s in EVAL_SEEDS for it in generate(s, 60)]
+    index = MapIndex()
+    for item in seen:
+        index.add(item)
     assert len(picked) == 60
-    assert not {map_signature(it) for it in picked} & seen
-    assert [it.item_id for it in picked] == [it.item_id for it in select(1100, 60, 600)]
+    assert not any(index.near(item) for item in picked)
+    assert not any(_near(a, b) for i, a in enumerate(picked) for b in picked[:i])
+    assert [it.item_id for it in picked] == [it.item_id for it in select(1100, 60, 1200)]
     with pytest.raises(SystemExit):
-        select(1000, 60, 600)
+        select(1000, 60, 1200)
