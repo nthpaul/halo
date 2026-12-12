@@ -161,6 +161,7 @@ def main() -> None:
         "by_recipe": {k: round(statistics.fmean(v), 4) for k, v in sorted(by_recipe.items())},
         "finished": sum(row["finish_reason"] == "stop" for row in rows),
         "no_code_block": sum(row["error"] == "no ```python code block" for row in rows),
+        "refused": sum((row["error"] or "").startswith("refused: ") for row in rows),
         "mean_completion_tokens": round(statistics.fmean(row["completion_tokens"] for row in rows)),
         "generate_seconds": round(generate_seconds, 1),
     }

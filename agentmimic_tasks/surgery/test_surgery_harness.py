@@ -154,7 +154,7 @@ def test_runner_writes_land_in_a_discarded_empty_dir():
 
 
 def test_runner_file_size_is_capped():
-    proc = _isolated("open('big', 'wb').write(b'x' * (2 << 20))\nout.write('wrote')")
+    proc = _isolated("open('big', 'wb').write(b'x' * (32 << 20))\nout.write('wrote')")
     assert proc.returncode != 0 and "wrote" not in proc.stdout
 
 
@@ -181,6 +181,11 @@ def test_timeout_does_not_wait_for_a_detached_grandchild():
     with pytest.raises(subprocess.TimeoutExpired):
         _isolated(spawn, timeout=1)
     assert time.monotonic() - start < 5
+
+
+def test_output_flood_is_capped():
+    proc = _isolated("import sys\nwhile True:\n    sys.stderr.write('x' * 65536)", timeout=20)
+    assert proc.returncode != 0 and len(proc.stderr) <= 16 << 20
 
 
 def test_grandchild_is_killed_on_timeout(tmp_path):

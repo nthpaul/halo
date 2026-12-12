@@ -136,7 +136,8 @@ RUNNER_ENV = {
     "MKL_NUM_THREADS": "1",
 }
 MEMORY_BYTES = 4 << 30
-FILE_BYTES = 1 << 20
+# Caps every file the answer writes, its stdout and stderr included (the largest weights reply is about 0.7 MB).
+FILE_BYTES = 16 << 20
 
 
 def _attribute_refusal(name: str) -> str | None:
@@ -224,24 +225,29 @@ def _kill_group(pid: int) -> None:
 
 def run_isolated(runner: str, stdin: str, timeout: float) -> subprocess.CompletedProcess:
     """Run `python -I -c RUNNER_PRELUDE + runner` fed `stdin`; raises subprocess.TimeoutExpired after `timeout` s."""
-    # Waiting for the pipes to close after a kill would wait on any grandchild that left the group and kept them, so
-    # the Popen context closes them and reaps the killed child instead.
-    with (
-        tempfile.TemporaryDirectory() as cwd,
-        subprocess.Popen(
-            [sys.executable, "-I", "-c", RUNNER_PRELUDE + runner],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            cwd=cwd,
-            env=RUNNER_ENV,
-            start_new_session=True,
-            preexec_fn=functools.partial(_limit_resources, timeout),
-        ) as proc,
-    ):
-        try:
-            stdout, stderr = proc.communicate(stdin, timeout=timeout)
-        finally:
-            _kill_group(proc.pid)
+    # Output goes to files, so RLIMIT_FSIZE caps it and a detached grandchild holds no pipe; the answer's working
+    # directory stays empty.
+    with tempfile.TemporaryDirectory() as cwd, tempfile.TemporaryDirectory() as logs:
+        out_path, err_path = os.path.join(logs, "stdout"), os.path.join(logs, "stderr")
+        with (
+            open(out_path, "w") as out,
+            open(err_path, "w") as err,
+            subprocess.Popen(
+                [sys.executable, "-I", "-c", RUNNER_PRELUDE + runner],
+                stdin=subprocess.PIPE,
+                stdout=out,
+                stderr=err,
+                text=True,
+                cwd=cwd,
+                env=RUNNER_ENV,
+                start_new_session=True,
+                preexec_fn=functools.partial(_limit_resources, timeout),
+            ) as proc,
+        ):
+            try:
+                proc.communicate(stdin, timeout=timeout)
+            finally:
+                _kill_group(proc.pid)
+        with open(out_path) as out, open(err_path) as err:
+            stdout, stderr = out.read(FILE_BYTES), err.read(FILE_BYTES)
     return subprocess.CompletedProcess(proc.args, proc.returncode, stdout, stderr)
