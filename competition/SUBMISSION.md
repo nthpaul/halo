@@ -20,14 +20,13 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-Robot controllers break when moved to a robot whose joints are ordered, signed, tilted or scaled differently, and
-AgentMimic fixed this by having frontier agents write a joint map. We trained the small open Inkling-2-Mini with Halo
-to write that map itself, as a numpy `retarget` function scored exactly by forward kinematics. The method is
-rejection-sampling SFT: the model samples answers to generated training problems, the shortest high-scoring ones
-become LoRA SFT data (Halo `sft.py`, LoRA on attention over the frozen experts, one H200), and the trained model
-samples again. `merge_peft_adapters.py --streaming` merges the adapter, and Halo's Inkling 2 vLLM image serves it.
-The new code lives in `agentmimic_tasks/`: problem generator, numpy scorer checked against MuJoCo, sandboxed answer
-harness, eval CLI, held-out set selector and Modal launchers.
+Two robot legs can need different joint angles to put their feet in the same orientation. We trained
+Inkling-2-Mini to write a NumPy `retarget` function and scored the resulting thigh, shank and foot orientations
+with forward kinematics. In each of three rounds we kept the shortest high-scoring answers and used Halo to
+train a fresh attention LoRA adapter from the base model on all examples retained so far. On one H200, Halo
+loads the frozen experts in bf16 for training. The streaming merge preserves the release's NVFP4 and MXFP8
+experts for vLLM. Claude Code implemented the evaluation in `agentmimic_tasks/` and Codex reviewed the
+selection of held-out problems and checked the paired scores.
 
 ## Result
 
@@ -50,8 +49,8 @@ pending the single-job run.
 
 ## Limits
 
-- The official and fresh evaluation problems share joint maps with training problems once link lengths and names
-  are ignored; a held-out set chosen to share none is the prospective check.
+- The earlier sets include joint maps similar to training examples. Excluding close matches changes the mix
+  of problems in the prospective set. The score measures link orientations. We did not test walking with these maps.
 - Training mostly reduces answers cut off by the token budget; a larger budget for the base model was not tested.
 - The adapter is trained over bf16-dequantized experts and served over the release's quantized experts; the effect
   of that difference was not measured.
