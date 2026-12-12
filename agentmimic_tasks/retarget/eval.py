@@ -45,6 +45,10 @@ TASKS = {
     ),
 }
 
+EVAL_SEEDS = (1000, 1001, 1002)  # item seeds the evals use; no training item may repeat one
+# Item seeds each task's training answers were sampled on; generate(seed, n) for one of them repeats training items.
+TRAIN_SEEDS = {"retarget": range(2001, 2013), "surgery": range(1, 9), "surgery_hw": range(1, 9), "gsm8k": range(0)}
+
 logger = logging.getLogger(__name__)
 
 
@@ -99,6 +103,12 @@ def main() -> None:
     parser.add_argument("--skip_scoring", action="store_true", help="write the answers unscored (for training data)")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    train_seeds = TRAIN_SEEDS[args.task]
+    if args.item_seed in train_seeds and not args.skip_scoring:
+        parser.error(
+            f"--item_seed {args.item_seed} is one of {args.task}'s training seeds "
+            f"({train_seeds.start}-{train_seeds.stop - 1}); evaluate on a seed outside them, such as {EVAL_SEEDS}"
+        )
 
     generate_items, _, render_item, _ = TASKS[args.task]
     items = generate_items(args.item_seed, args.n_items)

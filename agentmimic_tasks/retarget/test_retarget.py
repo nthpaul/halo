@@ -1,11 +1,13 @@
 """Tests for the retargeting task: scorer, harness, references and the item generator."""
 
+import sys
 from dataclasses import replace
 
 import numpy as np
 import pytest
+from eval import main as eval_main
 from harness import score_completion
-from items import Item, find_overlap, generate, load_base, tilt_hip_pitch
+from items import BASE_FILES, ROBOTS_DIR, Item, find_overlap, generate, load_base, tilt_hip_pitch
 from references import fit_least_squares, identity_code, identity_index, linear_map_code
 from score import score_map
 
@@ -105,3 +107,41 @@ def test_overlap_check_catches_a_duplicate():
     copied = replace(train[7], item_id="fresh-id")
     assert find_overlap(train, [*held_out, copied]) == [(train[7].item_id, "fresh-id")]
     assert find_overlap(train, [train[2]]) == [(train[2].item_id, train[2].item_id)]
+
+
+ESCAPES = {
+    "scorer import": BODY + "    score = __import__('references', {})\n    return {}",
+    "env secret": BODY + "    raise RuntimeError(__import__('os', {}).environ['AUDIT_SECRET'])",
+    "robot file overwrite": f"{BODY}    open({str(ROBOTS_DIR / BASE_FILES['g1'])!r}, 'w').write('')\n    return {{}}",
+    "grandchild": BODY
+    + "    __import__('subprocess', {}).Popen(['sleep', '30'], start_new_session=True)\n    return {}",
+    "numpy to os": "import numpy as np\n" + BODY + "    np.f2py.os.remove('x')\n    return {}",
+    "match class pattern": "import numpy as np\n"
+    + BODY
+    + "    match np:\n        case object(f2py=m):\n            pass\n    match m:\n        case object(subprocess=sp):\n"
+    "            pass\n    sp.run(['true'])\n    return {}",
+}
+
+
+@pytest.mark.parametrize("code", ESCAPES.values(), ids=ESCAPES.keys())
+def test_escapes_are_refused(rename_item, code, monkeypatch):
+    monkeypatch.setenv("AUDIT_SECRET", "hf_audit_secret")
+    robot_before = (ROBOTS_DIR / BASE_FILES["g1"]).read_bytes()
+    result = score_completion(f"```python\n{code}\n```", rename_item)
+    assert result["score"] == 0.0 and result["error"].startswith("refused: "), result
+    assert (ROBOTS_DIR / BASE_FILES["g1"]).read_bytes() == robot_before
+
+
+def test_shadowed_builtin_is_missing_at_run_time(rename_item):
+    code = "def unused():\n    open = None\n\n" + BODY + "    open('x', 'w')\n    return {}"
+    result = score_completion(f"```python\n{code}\n```", rename_item)
+    assert result["score"] == 0.0 and "NameError: name 'open' is not defined" in result["error"]
+
+
+@pytest.mark.parametrize(("task", "seed"), [("retarget", 2001), ("retarget", 2012), ("surgery_hw", 1), ("surgery", 8)])
+def test_eval_refuses_a_training_seed(task, seed, monkeypatch, tmp_path, capsys):
+    argv = ["eval.py", "--task", task, "--model", "m", "--item_seed", str(seed), "--out", str(tmp_path)]
+    monkeypatch.setattr(sys, "argv", argv)
+    with pytest.raises(SystemExit):
+        eval_main()
+    assert "training seeds" in capsys.readouterr().err

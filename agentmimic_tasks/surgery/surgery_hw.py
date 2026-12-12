@@ -144,8 +144,8 @@ class HwItem:
         sizes = self.source.block_sizes()
         return build_network(self.network, self.network_seed, sum(sizes.values()), len(self.source.joints))
 
-    def score(self, edited: dict) -> tuple[float, str | None]:
-        return score_weights(self, edited)
+    def score(self, edited: dict, weights: dict) -> tuple[float, str | None]:
+        return score_weights(self, edited, weights)
 
 
 # --- affine maps: sensor blocks over x = [omega, gravity, cmd, q, dq] ----------------------------------------------
@@ -299,9 +299,9 @@ def joint_gaps(item: HwItem, weights: dict, edited: dict) -> np.ndarray:
     return worst
 
 
-def score_weights(item: HwItem, edited: dict) -> tuple[float, str | None]:
-    """Mean over physical joints of exp(-gap / TOLERANCE); 0 with a reason when keys or shapes differ."""
-    weights = item.weights()
+def score_weights(item: HwItem, edited: dict, weights: dict) -> tuple[float, str | None]:
+    """Mean over physical joints of exp(-gap / TOLERANCE) for `edited` against the unedited `weights`; 0 with a reason
+    when keys or shapes differ."""
     b_size = obs_size(item.target)
     expected = dict(weights)
     w_in = input_key(weights)

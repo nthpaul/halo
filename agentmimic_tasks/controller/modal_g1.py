@@ -275,7 +275,7 @@ def render_edits(item_id: str, fail_npz: bytes, walk_npz: bytes, seed: int = 0, 
         raise RuntimeError(f"robot B's observe/targets disagree with robot A: distance gap {gap:.2e} m")
 
     edits = [dict(np.load(io.BytesIO(raw))) for raw in (fail_npz, walk_npz)]
-    scores = [item.score(e)[0] for e in edits]
+    scores = [item.score(e, weights)[0] for e in edits]
     size = surgery_hw.obs_size(robot)
     fit = "truncated" if size > OBS_DIM else "zero-padded"
     logger.info("robot B observation: %d values, %s to %d for the original weights", size, fit, OBS_DIM)

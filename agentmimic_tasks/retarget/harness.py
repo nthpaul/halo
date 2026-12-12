@@ -6,7 +6,6 @@ python harness.py --items items.jsonl --completions completions.jsonl --out scor
 import argparse
 import json
 import logging
-import os
 import re
 import subprocess
 import sys
@@ -17,31 +16,19 @@ import numpy as np
 from items import Item, load_jsonl
 from score import sample_poses, score_outputs
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "surgery"))
+from answer_sandbox import refusal, run_isolated  # noqa: E402
+
 logger = logging.getLogger(__name__)
 
 TIMEOUT_SECONDS = 60.0
-# One BLAS thread per answer, so its run time does not depend on how many answers are scored at once.
-RUNNER_ENV = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
 CODE_BLOCK = re.compile(r"```(?:python|py)[ \t]*\n(.*?)```", re.DOTALL)
-# Runs under `python3 -I`. The import allow-list only keeps honest answers honest; it is NOT a security sandbox
-# (Python offers none in-process). Untrusted completions belong in a container with no network and a memory cap.
+# Runs after answer_sandbox.RUNNER_PRELUDE, which imports json, math, numpy and sys and defines CANDIDATE_BUILTINS.
 RUNNER = r"""
-import builtins, json, math, sys
-import numpy
-
-ALLOWED = {"math", "numpy"}
-real_import = builtins.__import__
-
-def guarded_import(name, globals=None, locals=None, fromlist=(), level=0):
-    if (globals or {}).get("__name__") == "__candidate__" and (level or name.split(".")[0] not in ALLOWED):
-        raise ImportError(f"import of {name!r} is not allowed; use only math and numpy")
-    return real_import(name, globals, locals, fromlist, level)
-
 payload = json.loads(sys.stdin.read())
 out = sys.stdout
 sys.stdout = sys.stderr
-builtins.__import__ = guarded_import
-scope = {"__name__": "__candidate__", "__builtins__": builtins}
+scope = {"__name__": "__candidate__", "__builtins__": CANDIDATE_BUILTINS}
 try:
     exec(compile(payload["code"], "<completion>", "exec"), scope)
 except BaseException as exc:
@@ -86,18 +73,13 @@ def score_completion(
     code = extract_code(completion_text)
     if code is None:
         return {"score": 0.0, "error": "no ```python code block"}
+    if reason := refusal(code):
+        return {"score": 0.0, "error": f"refused: {reason}"}
     q_src = sample_poses(item, n_poses, seed)
     names = item.source.joint_names
     poses = [dict(zip(names, map(float, row), strict=True)) for row in q_src]
     try:
-        proc = subprocess.run(
-            [sys.executable, "-I", "-c", RUNNER],
-            input=json.dumps({"code": code, "poses": poses}),
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            env=RUNNER_ENV,
-        )
+        proc = run_isolated(RUNNER, json.dumps({"code": code, "poses": poses}), timeout)
     except subprocess.TimeoutExpired:
         return {"score": 0.0, "error": f"timed out after {timeout:g}s"}
     try:

@@ -2,6 +2,8 @@
 
 Reads *-scored.jsonl files (rows with item_id, item_seed, content, reasoning, score) and writes Halo chat rows:
 {"messages": [user prompt, assistant with reasoning_content and content], "reasoning_effort": <level>}.
+Answers come from the task's TRAIN_SEEDS (eval.py), so eval.py refuses those seeds when scoring; eval seeds are refused
+here, and so is any training item whose prompt repeats an eval item's.
 """
 
 import argparse
@@ -10,9 +12,9 @@ import json
 import logging
 from pathlib import Path
 
-from eval import TASKS
+from eval import EVAL_SEEDS, TASKS
 
-EVAL_SEEDS = (1000, 1001, 1002)  # item seeds the evals use; no training item may repeat one
+EVAL_ITEMS = 60  # the largest eval size; generate(seed, n) is a prefix of generate(seed, EVAL_ITEMS)
 
 logger = logging.getLogger(__name__)
 
@@ -54,8 +56,8 @@ def main() -> None:
     items = {}
     for seed in {seed for seed, _ in by_item}:
         items |= {(seed, item.item_id): item for item in generate(seed, args.n_items)}
-    held_out = {item.content_hash for seed in EVAL_SEEDS for item in generate(seed, 60)}
-    overlap = [key for key, item in items.items() if item.content_hash in held_out]
+    held_out = {render(item) for seed in EVAL_SEEDS for item in generate(seed, EVAL_ITEMS)}
+    overlap = [key for key, item in items.items() if render(item) in held_out]
     if overlap:
         raise SystemExit(f"{len(overlap)} training items repeat an eval item, e.g. {overlap[0]}")
 

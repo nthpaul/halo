@@ -12,7 +12,8 @@ ITEMS = generate(3, 40)
 
 @pytest.mark.parametrize("item", ITEMS, ids=lambda i: f"{i.item_id}-{i.recipe}")
 def test_reference_edit_scores_one(item):
-    score, error = score_weights(item, reference_edit(item.weights(), item))
+    weights = item.weights()
+    score, error = score_weights(item, reference_edit(weights, item), weights)
     assert error is None and score > 0.999
 
 
@@ -24,13 +25,13 @@ def test_padded_unedited_weights_score_low():
         width = min(obs_size(item.target), weights[key].shape[1])
         padded = np.zeros((weights[key].shape[0], obs_size(item.target)))
         padded[:, :width] = weights[key][:, :width]
-        scores.append(score_weights(item, {**weights, key: padded})[0])
+        scores.append(score_weights(item, {**weights, key: padded}, weights)[0])
     assert np.mean(scores) < 0.1
 
 
 def test_wrong_input_width_scores_zero():
     item = next(i for i in ITEMS if obs_size(i.target) != i.weights()[input_key(i.weights())].shape[1])
-    score, error = score_weights(item, item.weights())
+    score, error = score_weights(item, item.weights(), item.weights())
     assert score == 0.0 and "shape" in error
 
 

@@ -8,6 +8,7 @@ random physical trajectories and compares their physical joint targets joint by 
 """
 
 import hashlib
+import io
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -46,6 +47,7 @@ LEGS = {
 BLOCKS = ("ang_vel", "gravity", "command", "joint_pos", "joint_vel", "last_action", "phase")
 GAIT_PERIOD = 0.8
 G1_WEIGHTS = Path(__file__).resolve().parent.parent / "controller" / "g1_policy_weights.npz"
+G1_WEIGHTS_SHA256 = "105075f0bd08313309c743e260a054cd910cdb4f0039c26b9c6bf76c5be52da2"
 TOLERANCE = 0.01  # rad: a joint whose worst target gap is this large scores exp(-1)
 
 
@@ -121,8 +123,8 @@ class Item:
     def weights(self) -> dict[str, np.ndarray]:
         return build_network(self.network, self.network_seed, *network_dims(self))
 
-    def score(self, edited: dict) -> tuple[float, str | None]:
-        return score_weights(self, edited)
+    def score(self, edited: dict, weights: dict) -> tuple[float, str | None]:
+        return score_weights(self, edited, weights)
 
     @staticmethod
     def from_dict(d: dict) -> "Item":
@@ -153,7 +155,10 @@ def output_prefix(weights: dict) -> str:
 
 def build_network(network: str, seed: int, obs_dim: int, act_dim: int) -> dict[str, np.ndarray]:
     if network == "g1":
-        return {k: v.astype(np.float64) for k, v in np.load(G1_WEIGHTS).items()}
+        raw = G1_WEIGHTS.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != G1_WEIGHTS_SHA256:
+            raise ValueError(f"{G1_WEIGHTS.name} does not match G1_WEIGHTS_SHA256; restore the committed file")
+        return {k: v.astype(np.float64) for k, v in np.load(io.BytesIO(raw)).items()}
     rng = np.random.default_rng(seed)
     kind, *sizes = network.split("-")
 
@@ -323,9 +328,9 @@ def joint_gaps(item: Item, weights: dict, edited: dict) -> np.ndarray:
     return worst
 
 
-def score_weights(item: Item, edited: dict) -> tuple[float, str | None]:
-    """Mean over joints of exp(-gap / TOLERANCE); 0 with a reason when keys or shapes differ."""
-    weights = build_network(item.network, item.network_seed, *network_dims(item))
+def score_weights(item: Item, edited: dict, weights: dict) -> tuple[float, str | None]:
+    """Mean over joints of exp(-gap / TOLERANCE) for `edited` against the unedited `weights`; 0 with a reason when keys
+    or shapes differ."""
     if set(edited) != set(weights):
         return (
             0.0,
