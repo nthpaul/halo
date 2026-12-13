@@ -211,12 +211,14 @@ One layer name explains most of the final variant's failures. All 32 answers wro
 
 ## Platforms used
 
-[Modal application report](modal.json), retrieved 2026-12-13T07:44:26+00:00. Figures in US dollars before credits. The H200 column is part of the total. The training and evaluation subtotals overlap with the project total. The report includes previous pilots and debugging. Metering can arrive late. It excludes local CPU time and other software subscriptions.
+[Modal application report](modal.json), retrieved 2026-12-13T08:39:12+00:00. The 55 named project applications used $232.18 before credits, including $216.32 for H200 time. Application totals include pilots and debugging. Groups overlap. Metering can lag, and the workspace bill changes with credits and other usage.
+
+We used H200 memory for training and vLLM inference, with cached weights on Modal volumes for isolated evaluation. Modal CPUs merged the weights, checked generated programs and repeated a walking check under Linux. The simulations and recordings in the article ran locally.
 
 | Application group | All resources, USD | H200, USD |
 | --- | ---: | ---: |
 | additional evaluations | 18.26439290 | 15.76302277 |
-| all project apps | 232.04654997 | 216.31500304 |
+| all project apps | 232.18185432 | 216.31500304 |
 | balanced comparison | 3.67786957 | 3.17355646 |
 | balanced repeat | 3.60989148 | 3.11453187 |
 | formats on name lookup fit | 1.15728827 | 0.99893020 |
@@ -244,10 +246,12 @@ This recounts the outcomes from [primary](primary.jsonl), [replay](replay.jsonl)
 
 ## Sources
 
+A related [AI-authored calibration study](https://aixiv.science/abs/aixiv.261105.000003) uses paired sensor readings and motor probes to compute an edit. We found it during a later literature check. Our experiment asks how a model reads a written specification when the row order changes.
+
 - We used [Halo 1.3.1](https://github.com/whitecircle/halo/tree/f46dfdbb0bd1217101ed308fd449485d0602d01e) for training, [Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/5703cc202c340ac1bfcaa761345d5fd4cfc1d21c) for the model and tokenizer, and the Halo vLLM 0.34.0rc1.dev1133 image for sampling.
 - [AgentMimic](https://arxiv.org/abs/2612.12289) motivated the transfer experiments. [EDIT](https://arxiv.org/abs/2612.14417) already studies online edits and faults including reversed commands. We make no priority or performance claim over either paper.
 - The walking tests use [Unitree's G1 policy, configuration and scene](https://github.com/unitreerobotics/unitree_rl_gym/tree/276801e46c5d433564f24658bac64f254b7d2d4b), [MuJoCo 3.3.7](https://github.com/google-deepmind/mujoco/releases/tag/3.3.7) and [NumPy 2.4.6](https://numpy.org/). The leg pilot used [Google DeepMind's MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie/tree/526cc497b73413ecd990200b926be9357c6e6b26) for the G1 and H1 geometry. The original notices accompany the [policy](../../agentmimic_tasks/controller/LICENSE.txt) and [geometry](../../agentmimic_tasks/retarget/robots/LICENSE.txt).
 - [De Luca and Mattone](https://www.diag.uniroma1.it/~labrob/pub/papers/IROS05_FDI.pdf) describe actuator diagnosis from prediction errors. [Page](https://doi.org/10.1093/biomet/41.1-2.100) describes cumulative sums for detecting change. The fault monitor combines these ideas with a learned response to each joint target.
 - The retention checks use the first 200 test problems in [GSM8K main](https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866) and the first 100 test questions in [ARC-Challenge](https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453). See the [response revisions](secondary/sources.json). The third check uses 60 synthetic structured-output prompts.
 - The subsequent math check covers indices 200 through 1318 of that same GSM8K split. [Zhou et al.](https://arxiv.org/abs/2311.07911) provided [IFEval and its strict checker](https://github.com/google-research/google-research/tree/4f8b1d34ffe4f6440b4ed5a14af16b22699e8546/instruction_following_eval). We used the named source files with NLTK, Punkt, immutabledict, absl-py and langdetect.
-- The interactive article uses [Newsreader](https://github.com/productiontype/Newsreader) under the SIL Open Font License. Claude Code (Opus 5.5) and Codex (GPT-6) assisted the project. Early feasibility discussions used Claude.ai, whose exact model version is unknown. The training data for this checkpoint came from a deterministic generator.
+- The interactive article uses [Newsreader](https://github.com/productiontype/Newsreader) under the SIL Open Font License. Claude Code (Opus 5.5) and Codex (GPT-6) assisted the project. Early feasibility discussions used Claude.ai, whose exact model version is unknown. Gemini 4 Neon in Google Antigravity reviewed the evaluation after the runs and flagged the IMU rounding issue. The training data for this checkpoint came from a deterministic generator.

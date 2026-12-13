@@ -1,10 +1,10 @@
 # Rewire by Name measurements
 
-The [earlier model](../README.md) used the wrong order when the named rows moved. We tested whether changing the examples could help. This page compares the selected follow-up fit with the unmodified public Inkling-2-Mini. [Method and reproduction](../../BY_NAME.md) · [Primary record](primary.json) · [360 attempts](primary.jsonl) · [Walking outcomes](walking/summary.json).
+At 4,096 tokens, reversing the angle rows took our [first table-trained fine-tune](../README.md) from 140 successful walks to zero out of 180. Rewire by Name (V6) walked 155 times on those reversed tables. We tested whether changing the examples could help. This page compares the selected follow-up fit with the unmodified public Inkling-2-Mini. [Method and reproduction](../../BY_NAME.md) · [Primary record](primary.json) · [360 attempts](primary.jsonl) · [Walking outcomes](walking/summary.json).
 
 ## First complete comparison on draw 32106
 
-Command passes changed from **114/180** to **160/180**. The difference was +25.6 percentage points. The 95% interval runs from +14.4 to +36.7. Counting passes across the three sampling seeds, the trained model did better on 32 manuals, worse on 10 and tied on 18. Failure to load a controller counts against both command accuracy and walking.
+Command passes changed from **114/180** to **160/180**. Mean completion length fell 90.9%. A [rounding check](#how-much-did-rounding-matter) accounts for 14 of the 46 extra command passes. The difference was +25.6 percentage points. The 95% interval runs from +14.4 to +36.7. Counting passes across the three sampling seeds, the trained model did better on 32 manuals, worse on 10 and tied on 18. Failure to load a controller counts against both command accuracy and walking.
 
 | Outcome | Original | Lookup |
 | --- | ---: | ---: |
@@ -19,6 +19,25 @@ Command passes changed from **114/180** to **160/180**. The difference was +25.6
 | No launch | 18 | 18 |
 
 The [ten-second trial](walking/trials.jsonl) is a separate measurement. The paired walking change was +11.7 points, with a 95% interval from +2.2 to +20.6. The original model produced 25 attempts that walked despite failing the command test. Lookup did that 0 times. The unmodified policy on its original interface walked 180/180 times. Transplanted without conversion it walked 0/180 times. The exact conversion walked 180/180 times.
+
+## How much did rounding matter?
+
+The manual calls the inertial sensor orientation a unit quaternion, a list of four numbers with length one. Printing six decimal places leaves 39 of 60 lists slightly off, by at most 8.10e-07. The scorer and all 630 V6 teaching programs rescale the four numbers to length one. Using them as printed can change the score even when the robot walks the same distance to a fraction of a millimeter.
+
+For each joint we find its worst absolute command gap in radians, compute `exp(−gap / 0.01)`, then **average over joints**. A cutoff on this mean puts no single fixed limit on every joint's error. We kept the original rule, score strictly above 0.999. After seeing the results, we also recounted the same answers above 0.99 and above 0.9. These two exploratory cutoffs gave identical counts and paired intervals.
+
+| Run | Analysis | Score | Original /180 | V6 /180 | Gain in points [95% interval] |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First | Primary | > 0.999 | 114 | 160 | +25.56 [+14.44, +36.67] |
+| Repeat | Primary | > 0.999 | 118 | 160 | +23.33 [+12.78, +34.44] |
+| First | Post hoc | > 0.99 | 128 | 160 | +17.78 [+7.22, +27.78] |
+| Repeat | Post hoc | > 0.99 | 133 | 160 | +15.00 [+6.67, +23.89] |
+
+Each interval uses 10,000 paired bootstrap draws of 60 whole manuals with replacement, keeping both models and all three seeds together. The repeat used the same manuals. At 0.99 the two-sided sign-flip probabilities were 0.002192 and 0.002120, flipping each manual's net gain as a unit. These exploratory probabilities do not adjust for the choice of cutoff.
+
+Only original-model attempts scored above 0.99 and at most 0.999. In the first run 13 matched the printed values directly. One (manual `00021`, seed 1) matched the inverse transpose of the rotation matrix from those values. All 15 in the repeat matched direct use. All 29 walked within 0.068 mm of the stock controller's distance from the same start. These numerical matches give no evidence of a deliberate shortcut.
+
+Rounding thus accounts for 14 of the 46 extra strict passes in the first run and 15 of 42 in the repeat. The walking test is independent of the cutoff. Successful walks increased from 139 to 160 and from 140 to 161, out of 180 in each run. See the [first run](precision/primary.jsonl), [repeat](precision/replay.jsonl) and [recount](precision/summary.json).
 
 ## Same allowance and prompt for both models
 
@@ -65,7 +84,11 @@ We compared each saved array with two calculations, one that looks up each joint
 | field | base | 4 | 17 | 0 | 0 | 24 |
 | field | trained | 1 | 43 | 0 | 0 | 1 |
 
-The 15 standard manuals list joints in controller order, so those two calculations coincide. On the 45 other manuals the original model matched the complete name-based prediction 50 times out of 135 attempts, and the lookup model matched it 121 times. The groups contain different manuals. See the [full results](order/summary.json) and the [recomputed scores and array hashes](order/records.jsonl).
+The 15 standard manuals list joints in controller order, so those two calculations coincide. On the 45 other manuals the original model matched the complete normalized name-based prediction 50 times out of 135 attempts, and the lookup model matched it 121 times. The groups contain different manuals. See the [full results](order/summary.json) and the [recomputed scores and array hashes](order/records.jsonl).
+
+**Exploratory weight check.** Across all 180 original-model attempts in the first run, 114 passed the strict score. Among those, 65 matched the normalized reference, another 40 matched the direct calculation and 8 matched the inverse transpose. One matched none of the three. We test the normalized reference first because the predictions can coincide.
+
+Looking instead at **all 135 attempts with moved rows**, including failures, 50 matched the normalized prediction, 39 more matched direct use and 8 more matched the inverse transpose. That makes 97/135 in the broader family. V6 matched the normalized prediction 121/135 times. We keep the original table above and the [separate comparison of recovered coordinate maps](../../PORTS.md) unchanged.
 
 Of the two lookup programs that ran but failed the score, [one matched an edit with unit gear ratios and one a fixed standing angle](order/two-errors.jsonl). Both led to falls. The comparison tests the numerical edits.
 
@@ -129,7 +152,7 @@ We reused identical original-model responses to the same prompts and seeds from 
 | Strict IFEval | 1465/1623 | 1351/1623 | -7.02 [-9.24, -4.87] |
 | After-alert diagnosis | 168/216 | 90/216 | -36.11 [-44.91, -27.78] |
 
-The strict instruction test requires all constraints on a prompt. Of 2,502 individual constraints the original met 2,324 and lookup met 2,194. Requiring normal stops as well as full prompt compliance leaves 1,465 and 1,351 successes respectively. The JSON task checks operation and argument selection only. The alert task asks which signal changed after an externally supplied warning. Neither task is part of training. These probes cannot rule out difficulties elsewhere.
+The strict instruction test requires all constraints on a prompt. Of 2,502 individual constraints the original met 2,324 and lookup met 2,194. Requiring normal stops as well as full prompt compliance leaves 1,465 and 1,351 successes respectively. The JSON task checks operation and argument selection only. The alert task asks which signal changed after an externally supplied warning. Neither task is part of training. The regressions are measured. Whether shorter reasoning caused them remains untested.
 
 In the alert task, the lookup model correctly diagnosed 90/216. Applying its decisions changed successful walks from 174 to 161. The decisions prevented 15 falls and caused 36, including 25 falls on healthy systems. See [the separate diagnosis experiment](../../DIAGNOSIS.md).
 
@@ -156,7 +179,7 @@ We checked whether running out of tokens explained the lost prompts. In the 1,59
 
 ## What changed when we reversed only the rows?
 
-Here each of the 60 manuals appears in every condition with three seeds per condition, so we can compare presentations on the same wiring. The two checkpoints ran separately on H200s with the same request seeds and 4,096-token allowance. The last two columns count all-layer matches to the correct and reversed transformations within tolerance. Some usable edits match neither.
+Here each of the 60 manuals appears in every condition with three seeds per condition, so we can compare presentations on the same wiring. The first table-trained fine-tune and V6 ran separately on H200s with the same request seeds and 4,096-token allowance. The last two columns count all-layer matches to the correct and reversed transformations within tolerance. Some usable edits match neither.
 
 | Description | Fit | Passed | Walked | Fell | Short | No launch | Correct weights | Reversed weights |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -202,9 +225,12 @@ python3 "$kit/layout_screen.py" --recount "$out/development/screen.jsonl"
 python3 agentmimic_tasks/diagnosis/port_stats.py "$out/ports"
 python3 agentmimic_tasks/diagnosis/port_timing_stats.py "$out/ports"
 python3 "$kit/layout_effects.py" balanced "$out/primary.jsonl"
+python3 "$kit/imu_audit.py" "$out"
 python3 agentmimic_tasks/controller/retry_walking.py --verify-mixed --logs "$out/primary.jsonl" --out "$out/retry"
 python3 "$kit/layout_effects.py" interaction competition/results/format/trials.jsonl "$out/format/trials.jsonl"
 python3 "$kit/joint_labels.py" --recount "$out/labels/trials.jsonl"
 ```
+
+The [IMU recount](../../../agentmimic_tasks/surgery/imu_audit.py) joins both score logs to the walking and array records. It uses the saved classification for each archive. With the original numeric archives, add `--arrays PRIMARY_ROOT REPEAT_ROOT --out NEW_DIRECTORY` to recompute classifications as well. Each root holds `items.jsonl` and `weights/{base,trained}/seed{0,1,2}/<item_id>.npz`. The public measurements contain hashes, distances and classifications, without generated programs. Gemini 4 Neon in Google Antigravity flagged the rounding issue in an independent review.
 
 For supplementary comparisons, each [group of measurements](other-comparisons.json) lists its own conditions. See the [Modal application report](../modal.json) for both experiments and the [project-wide index](../README.md) for the earlier pilots, diagnosis and retry studies.

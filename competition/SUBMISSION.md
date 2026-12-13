@@ -10,17 +10,19 @@
 
 ## What changed and why
 
-We trained Inkling on small synthetic controllers. When we reversed the labeled angle rows in the manual, all 134 runnable edits from the first fit led to a fall in simulation. We trained again from the public release, this time shuffling calibration rows, varying the motor descriptions and teaching the program to match joints by name. A comparison on 32 development manuals shown three ways selected the [second fit](BY_NAME.md).
+Reversing labeled rows took our first table-trained fine-tune from 140 simulated walks to zero out of 180. We retrained public Inkling with shuffled examples and lookup by joint name. [Rewire by Name (V6)](BY_NAME.md) walked 155/180 on the reversed tables. Both had 4,096 tokens.
 
 ## Result
 
-We compared **unmodified Inkling with the new fit** on 60 fresh manuals, 15 per layout. Passing edits went from 114/180 to 160/180, a gain of 46 (paired 95% interval +14.4 to +36.7 percentage points). Successful ten-second walks went from 139/180 to 160/180. Mean generated tokens changed from 22,225 to 2,021. We counted all missing and incorrect answers.
+Against unmodified Inkling on 60 fresh manuals, V6 raised strict passes from 114/180 to 160/180 (+25.56 percentage points, paired 95% interval +14.4 to +36.7). Ten-second walks rose from 139/180 to 160/180. Mean completion length fell 90.9%. The separate repeat gave 118 to 160 passes and 140 to 161 walks on the same manuals.
 
-Both models used the same H200, manuals and seeds 0, 1 and 2, low effort, temperature 1, 32,000 generated tokens, 40,960 context and up to 64 concurrent requests. [Joint-command score](TRANSFER.md#measurement) must exceed 0.999. We resampled whole manuals. [Measured outcomes](results/balanced/README.md) include the earlier experiment separately.
+Both models shared one H200, 15 manuals per layout, seeds 0–2, low effort, temperature 1 and 32,000 tokens. The [mean joint score](TRANSFER.md#measurement) must exceed 0.999. Missing answers failed. We resampled whole manuals.
+
+**Rounding accounts for 14 of 46 extra passes in the first run.** Printing six decimals changed the length of 39 of 60 unit IMU quaternions. The scorer and all 630 V6 teaching answers normalize them. Across both runs, all 29 original edits in (0.99, 0.999] walked within 0.068 mm of stock. [Counting scores above 0.99 after inspection](results/balanced/README.md#how-much-did-rounding-matter) gives 128 to 160 and 133 to 160. Each run gained 21 walks.
 
 ## How to reproduce
 
-Follow the [offline setup](BY_NAME.md#reproduce-the-balanced-comparison). The paired command took 37.5 minutes on one H200 with both checkpoints cached. Run in isolation because the evaluator executes model-written Python.
+Training used `public.ecr.aws/whitecircle/halo:hopper-1.3.1`. For evaluation use Halo's Inkling-2 vLLM image `public.ecr.aws/whitecircle/halo:vllm-0.34.0rc1.dev1133-1.3.1`. [Isolate the model-written code](BY_NAME.md#reproduce-the-balanced-comparison). With weights and evaluator cached, the command took 37.5 minutes on one H200.
 
 ```bash
 bash -eo pipefail -c 'export HF_HUB_DISABLE_IMPLICIT_TOKEN=1; z=$(python3 -c "from huggingface_hub import hf_hub_download; import sys; print(hf_hub_download(sys.argv[1],sys.argv[2],repo_type=sys.argv[3],revision=sys.argv[4],token=False))" nthpaul/inkling-2-mini-rewire-by-name evaluation.zip dataset 8103d59bdd2ec2965b9a289fb6cd4029ef4aef1d); echo "b7e8a942550d56c5eeb747afd4a3da51e6c84f9705a78fd02382025fdbcbd0ed  $z" | sha256sum -c -; d=$(mktemp -d); python3 -m zipfile -e "$z" "$d"; python3 "$d/agentmimic_tasks/surgery/transfer_eval.py" nthpaul/Inkling-2-Mini-Rewire-By-Name --model-revision 9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb --baseline thinkingmachines/Inkling-2-Mini --item-seed 32106 --variant mixed --prompts-sha256 638f249229a1346aac4c3cdef32ba19a0a7d0e8cb9f11283db653b7de3b9086d'
@@ -28,11 +30,11 @@ bash -eo pipefail -c 'export HF_HUB_DISABLE_IMPLICIT_TOKEN=1; z=$(python3 -c "fr
 
 ## What it builds on
 
-[AgentMimic](https://arxiv.org/abs/2612.12289) inspired the policy edit. [EDIT](https://arxiv.org/abs/2612.14417) motivated a separate fault experiment. We used [Halo](https://github.com/whitecircle/halo), [Inkling](https://huggingface.co/thinkingmachines/Inkling-2-Mini), [Unitree's G1](https://github.com/unitreerobotics/unitree_rl_gym), MuJoCo, NumPy, vLLM and Modal. [Sources and credits](results/README.md#sources) include the early geometry, numerical monitor, evaluation datasets and article font. See [the manifest](submission.yaml) for pins and agents.
+[AgentMimic](https://arxiv.org/abs/2612.12289) inspired the edit and [EDIT](https://arxiv.org/abs/2612.14417) the fault study. [Credits](results/README.md#sources) cover Halo, Inkling, Unitree G1, MuJoCo, Modal, vLLM, data and tools. Gemini 4 Neon reviewed the evaluation.
 
 ## Limits
 
-One simulated body, familiar controller and shared task structure. A hand-written reader solves the supported formats. [Other comparisons](results/balanced/other-comparisons.json) include tests run in separate jobs. Check the [general skills](results/balanced/README.md) before reuse. Strict instruction passes changed from 1465 to 1351 out of 1,623. The model's [alert diagnoses](DIAGNOSIS.md) fell from 168/216 to 90/216. The separate [numerical detector](PORTS.md) can cause falls.
+One simulated body. A fixed reader solves these formats. [Strict instruction passes](results/balanced/README.md#other-skills) fell from 1,465 to 1,351 of 1,623. Whether shorter reasoning caused this remains untested. The separate [numerical detector](PORTS.md) can cause falls.
 
 ## Acknowledgment
 

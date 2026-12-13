@@ -1,6 +1,6 @@
 # What happens if the joint names matter?
 
-Imagine looking up the left ankle in a wiring manual. In all 630 examples used to train our [first checkpoint](TRANSFER.md), the angles happened to be listed in the order the controller expected. Copying the list worked. When we reversed just the angle rows at test time, [all 134 runnable edits led to a fall](results/format/walking/summary.json). We started again with the original Inkling-2-Mini to test a different way to teach the same problem.
+Imagine looking up the left ankle in a wiring manual. In all 630 examples used to train our [first checkpoint](TRANSFER.md), the angles happened to be listed in the order the controller expected. Copying the list worked. At 4,096 tokens, reversing the angle rows took that first table-trained fine-tune from 140 successful walks to zero out of 180. [All 134 runnable edits led to a fall](results/format/walking/summary.json). We trained Rewire by Name (V6) from the original Inkling-2-Mini with shuffled examples. It [walked 155 times](results/balanced/format/walking/summary.json) on the reversed tables at the same allowance.
 
 ## What happened on fresh wiring?
 
@@ -8,7 +8,7 @@ We gave unmodified Inkling and the new fit the same 60 unfamiliar G1 manuals. We
 
 | Outcome over 180 attempts | Unmodified Inkling | New fit |
 | --- | ---: | ---: |
-| Matched the reference joint commands | 114 | 160 |
+| Passed the strict command test | 114 | 160 |
 | Ran but missed that standard | 48 | 2 |
 | Could not run | 18 | 18 |
 | Walked successfully for ten seconds | 139 | 160 |
@@ -17,9 +17,17 @@ We gave unmodified Inkling and the new fit the same 60 unfamiliar G1 manuals. We
 | Manuals passing the command test on all three attempts | 23 of 60 | 43 of 60 |
 | Generated tokens per attempt, including reasoning | 22,225.38 | 2,021.44 |
 
-The gain was 46 more accurate edits and 21 more successful walks. The paired 95% intervals for the two gains were 14.44 to 36.67 and 2.22 to 20.56 percentage points. We drew 60 manuals with replacement 10,000 times, keeping their three attempts and both models together. The intervals describe these two checkpoints and this generator. They do not include variation from retraining.
+We counted 46 additional strict command passes and 21 more successful walks. Mean completion length fell 90.9%. The paired 95% intervals for the two gains were 14.44 to 36.67 and 2.22 to 20.56 percentage points. We drew 60 manuals with replacement 10,000 times, keeping their three attempts and both models together. The intervals describe these two checkpoints and this generator. They do not include variation from retraining.
 
 Both checkpoints used the same prompt for each attempt, low reasoning effort, temperature one and a 32,000-token limit. Each group contained 15 different manuals. Command passes increased from 29 to 39 on ordered tables, 31 to 37 on shuffled tables, 25 to 41 on notes and 29 to 43 on labeled fields, each out of 45. See the [attempts and intervals](results/balanced/README.md), [command score](TRANSFER.md#measurement) and [walking rule](WALKING.md#what-a-walk-means).
+
+### How much of the gain comes from rounding?
+
+The manual calls the inertial sensor orientation a unit quaternion. Its four numbers should have length one. Printing them to six decimal places leaves 39 of the 60 lengths slightly off, by at most 8.10 × 10⁻⁷. The scorer and all 630 V6 teaching programs normalize the numbers first. We score each joint by applying `exp(−gap / 0.01)` to its worst command gap in radians, then average across joints. A cutoff applies to that average.
+
+In the first run, 14 original-model attempts scored above 0.99 and at most 0.999. Of these, 13 matched using the numbers as printed and one matched the inverse transpose of the resulting rotation matrix. In the repeat, all 15 in that range matched direct use. All 29 walked within 0.068 mm of the stock distance. The saved weights show no evidence of intent.
+
+The primary cutoff stays strictly above 0.999. It gives 114 to 160 passes in the first run and 118 to 160 in the repeat. In a [post-hoc check](results/balanced/README.md#how-much-did-rounding-matter), using either >0.99 or >0.9 leaves **32 extra passes** in the first run (128 to 160, +17.78 points, paired 95% interval 7.22 to 27.78) and **27** in the repeat (133 to 160, +15.00 points, 6.67 to 23.89). Both compare 180 attempts per model on the same 60 manuals. Rounding accounts for 14 of the original 46 extra passes. The walking results stay 139 to 160 and 140 to 161.
 
 ### The two failures that passed installation
 
@@ -29,9 +37,13 @@ We also tried [retrying only programs that could not load](RETRIES.md). Taking s
 
 ### What the improvement cost
 
-On [other tasks](results/balanced/README.md#other-skills), strict instruction following dropped from 1,465 to 1,351 of 1,623 and math answers from 3,835 to 3,784 of 3,957. A new problem asking the language model to [diagnose a robot after an alert](DIAGNOSIS.md#did-learning-the-wiring-also-teach-diagnosis) dropped from 168 to 90 of 216. These comparisons reuse original answers on the same prompts and seeds from earlier jobs. Use the resulting checkpoint for the narrow rewiring task.
+On [other tasks](results/balanced/README.md#other-skills), strict instruction following dropped from 1,465 to 1,351 of 1,623 and math answers from 3,835 to 3,784 of 3,957. A new problem asking the language model to [diagnose a robot after an alert](DIAGNOSIS.md#did-learning-the-wiring-also-teach-diagnosis) dropped from 168 to 90 of 216. These comparisons reuse original answers on the same prompts and seeds from earlier jobs. Whether shorter reasoning caused these regressions remains untested. Use this checkpoint for the narrow rewiring task.
 
 A separate mathematical [monitor](MONITOR.md) with access to joint measurements increased successful five-second walks from 401 to 479 across [540 disturbances and controls](results/balanced/diagnosis/combined.json) with these edits. It prevented 62 falls and caused one. We also asked whether [the controller files could substitute for those measurements](PORTS.md). Neither method asks the language model to choose the correction.
+
+## Where this fits
+
+[AgentMimic](https://arxiv.org/abs/2612.12289) already used controller edits and joint names to transfer between humanoids. An AI-authored [calibration study](https://aixiv.science/abs/aixiv.261105.000003) also put sensor and actuator corrections into policy weights, using paired readings and motor probes. Here the model gets one manual and one attempt, with no simulation feedback. We hold the body fixed, move the labeled rows and measure whether the edited recurrent controller keeps walking.
 
 ## An edit that looks up a joint
 

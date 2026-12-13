@@ -13,10 +13,10 @@
       "metered_usd": "0.07511695"
     },
     "halo-private-stage": {
-      "CPU": "0.01828303",
-      "Memory": "0.01235408",
-      "Network Egress": "1.46735009",
-      "metered_usd": "1.49798720"
+      "CPU": "0.01988453",
+      "Memory": "0.01343756",
+      "Network Egress": "1.46983698",
+      "metered_usd": "1.50315907"
     },
     "inkling-generate": {
       "CPU": "0.02009132",
@@ -139,6 +139,12 @@
       "Memory": "0.01758793",
       "metered_usd": "2.73689552"
     },
+    "transfer-final-qa": {
+      "CPU": "0.05409508",
+      "Memory": "0.04878890",
+      "Network Egress": "9.7E-7",
+      "metered_usd": "0.10288495"
+    },
     "transfer-format-01": {
       "CPU": "0.15479702",
       "H200": "1.02066218",
@@ -167,6 +173,12 @@
       "H200": "0.77017370",
       "Memory": "0.00492331",
       "metered_usd": "0.89190412"
+    },
+    "transfer-linux-physics-check": {
+      "CPU": "0.01604844",
+      "Memory": "0.01062619",
+      "Network Egress": "0.00000196",
+      "metered_usd": "0.02667659"
     },
     "transfer-logic-v4": {
       "CPU": "0.05612309",
@@ -218,10 +230,15 @@
       "metered_usd": "3.64544927"
     },
     "transfer-private-receipts": {
-      "CPU": "0.00019077",
-      "Memory": "0.00004560",
-      "Network Egress": "0.00000713",
-      "metered_usd": "0.00024350"
+      "CPU": "0.00057944",
+      "Memory": "0.00014421",
+      "Network Egress": "0.00003319",
+      "metered_usd": "0.00075684"
+    },
+    "transfer-private-template": {
+      "CPU": "0.00004927",
+      "Memory": "0.00000833",
+      "metered_usd": "0.00005760"
     },
     "transfer-qa": {
       "CPU": "0.21829695",
@@ -310,7 +327,7 @@
       "metered_usd": "0.00038757"
     }
   },
-  "retrieved_utc": "2026-12-13T07:44:26+00:00",
+  "retrieved_utc": "2026-12-13T08:39:12+00:00",
   "scope": "Selected Halo project applications in the Modal usage report from 2026-12-11 UTC. Charges before credits. Metering can lag. Subtotals overlap.",
   "summary": {
     "additional_evaluations": {
@@ -320,11 +337,11 @@
       "metered_usd": "18.26439290"
     },
     "all_project_apps": {
-      "CPU": "12.20564979",
+      "CPU": "12.27783275",
       "H200": "216.31500304",
-      "Memory": "1.98349627",
-      "Network Egress": "1.54240087",
-      "metered_usd": "232.04654997"
+      "Memory": "2.04410178",
+      "Network Egress": "1.54491675",
+      "metered_usd": "232.18185432"
     },
     "balanced_evaluation": {
       "CPU": "0.48131213",

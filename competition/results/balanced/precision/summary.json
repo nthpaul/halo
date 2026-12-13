@@ -1,0 +1,204 @@
+{
+  "manuals": 60,
+  "nonunit": 39,
+  "max_norm_deviation": 8.098073278617335e-07,
+  "primary_threshold": 0.999,
+  "post_hoc_thresholds": [
+    0.99,
+    0.9
+  ],
+  "array_atol_and_rtol": 1e-10,
+  "primary": {
+    "commands": {
+      "0.999": {
+        "base": 114,
+        "trained": 160,
+        "paired": {
+          "delta": 0.25555555555555554,
+          "interval_95": [
+            0.14444444444444443,
+            0.36666666666666664
+          ],
+          "problems_up": 32,
+          "problems_down": 10,
+          "problems_tied": 18
+        },
+        "two_sided_sign_flip": 9.022067160913139e-05
+      },
+      "0.99": {
+        "base": 128,
+        "trained": 160,
+        "paired": {
+          "delta": 0.17777777777777776,
+          "interval_95": [
+            0.07222222222222222,
+            0.2777777777777778
+          ],
+          "problems_up": 26,
+          "problems_down": 10,
+          "problems_tied": 24
+        },
+        "two_sided_sign_flip": 0.00219216279219836
+      },
+      "0.9": {
+        "base": 128,
+        "trained": 160,
+        "paired": {
+          "delta": 0.17777777777777776,
+          "interval_95": [
+            0.07222222222222222,
+            0.2777777777777778
+          ],
+          "problems_up": 26,
+          "problems_down": 10,
+          "problems_tied": 24
+        },
+        "two_sided_sign_flip": 0.00219216279219836
+      }
+    },
+    "base": {
+      "walks": 139,
+      "all": {
+        "missing": 18,
+        "raw": 53,
+        "normalized": 65,
+        "other": 35,
+        "inverse_transpose": 9
+      },
+      "moved": {
+        "raw": 39,
+        "missing": 14,
+        "normalized": 50,
+        "other": 24,
+        "inverse_transpose": 8
+      },
+      "strict": {
+        "raw": 40,
+        "normalized": 65,
+        "inverse_transpose": 8,
+        "other": 1
+      },
+      "borderline": {
+        "raw": 13,
+        "inverse_transpose": 1
+      },
+      "borderline_walks": 14,
+      "max_abs_distance_gap_mm": 0.0647587501108049
+    },
+    "trained": {
+      "walks": 160,
+      "all": {
+        "normalized": 160,
+        "missing": 18,
+        "other": 2
+      },
+      "moved": {
+        "normalized": 121,
+        "missing": 12,
+        "other": 2
+      },
+      "strict": {
+        "normalized": 160
+      },
+      "borderline": {},
+      "borderline_walks": 0,
+      "max_abs_distance_gap_mm": null
+    }
+  },
+  "replay": {
+    "commands": {
+      "0.999": {
+        "base": 118,
+        "trained": 160,
+        "paired": {
+          "delta": 0.23333333333333336,
+          "interval_95": [
+            0.12777777777777777,
+            0.3444444444444444
+          ],
+          "problems_up": 32,
+          "problems_down": 9,
+          "problems_tied": 19
+        },
+        "two_sided_sign_flip": 0.0001142870241892524
+      },
+      "0.99": {
+        "base": 133,
+        "trained": 160,
+        "paired": {
+          "delta": 0.15,
+          "interval_95": [
+            0.06666666666666664,
+            0.2388888888888889
+          ],
+          "problems_up": 29,
+          "problems_down": 9,
+          "problems_tied": 22
+        },
+        "two_sided_sign_flip": 0.0021196502057136968
+      },
+      "0.9": {
+        "base": 133,
+        "trained": 160,
+        "paired": {
+          "delta": 0.15,
+          "interval_95": [
+            0.06666666666666664,
+            0.2388888888888889
+          ],
+          "problems_up": 29,
+          "problems_down": 9,
+          "problems_tied": 22
+        },
+        "two_sided_sign_flip": 0.0021196502057136968
+      }
+    },
+    "base": {
+      "walks": 140,
+      "all": {
+        "missing": 17,
+        "raw": 62,
+        "other": 31,
+        "normalized": 66,
+        "inverse_transpose": 4
+      },
+      "moved": {
+        "raw": 47,
+        "other": 25,
+        "missing": 12,
+        "normalized": 47,
+        "inverse_transpose": 4
+      },
+      "strict": {
+        "raw": 47,
+        "normalized": 66,
+        "inverse_transpose": 4,
+        "other": 1
+      },
+      "borderline": {
+        "raw": 15
+      },
+      "borderline_walks": 15,
+      "max_abs_distance_gap_mm": 0.06735708676153251
+    },
+    "trained": {
+      "walks": 161,
+      "all": {
+        "normalized": 160,
+        "missing": 18,
+        "other": 2
+      },
+      "moved": {
+        "normalized": 120,
+        "missing": 13,
+        "other": 2
+      },
+      "strict": {
+        "normalized": 160
+      },
+      "borderline": {},
+      "borderline_walks": 0,
+      "max_abs_distance_gap_mm": null
+    }
+  }
+}

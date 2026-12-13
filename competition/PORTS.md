@@ -14,6 +14,10 @@ The [reader](../agentmimic_tasks/diagnosis/port_reader.py) solves both systems b
 
 We checked the four inferred arrays against the true conversion after recording the decisions. They [matched](results/balanced/ports/coordinates.jsonl) within absolute and relative tolerances of 10⁻¹⁰ on 160 of the 162 runnable lookup edits and 66 of 162 runnable original edits. An equivalent implementation can fail this strict check. Two original edits had singular output maps. We counted their missing diagnoses as failures.
 
+These are recovered coordinate maps. A [separate check of all controller weights](results/balanced/README.md#what-did-each-program-actually-change) compares 180 attempts per model. The manual prints a unit IMU quaternion to six decimals. On 39 of 60 manuals its length differs slightly from one. The scorer normalizes it. Among 114 strict original-model passes, 65 matched the normalized reference, another 40 matched direct use of the printed numbers and 8 matched the inverse transpose of that rotation matrix. One matched none of these.
+
+On all 135 attempts with moved rows, including failures, the normalized counts were 50 for unmodified Inkling and 121 for V6. Adding 39 direct and 8 inverse-transpose matches brings the original to 97 in an exploratory comparison. We keep the map test above separate. The numerical detector makes the fault decisions.
+
 The files tell us how to translate measurements. They cannot tell us which connection has gone wrong since installation. To do that, we need motion.
 
 1. Fit the [same one-step velocity predictor](MONITOR.md#why-watch-the-whole-leg) on 32 healthy stock G1 walks. It uses 7,968 consecutive pairs of readings. Each stock walk includes small independent command perturbations. The predictor never sees the rewired hardware during calibration.
