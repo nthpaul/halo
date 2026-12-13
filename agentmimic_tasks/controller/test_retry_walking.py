@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 import retry_walking as rw
+from prompt_variants import question
 
 
 def test_pack_matches_the_archive_layout_without_copying_answer_text(tmp_path):
@@ -48,6 +49,7 @@ def test_separate_answer_seed_from_fresh_start_schedule():
         assert rw.starts(group, 59) == [1842177, 1842178, 1842179]
     assert rw.starts("budget", 0) == [1843000, 1843001, 1843002]
     assert rw.starts("budget", 59) == [1843177, 1843178, 1843179]
+    assert [s for i in range(60) for s in rw.starts("mixed", i)] == list(range(1844000, 1844180))
 
 
 def test_selection_does_not_look_at_grades():
@@ -177,4 +179,72 @@ def test_records_only_recount_and_matched_long_example(tmp_path, monkeypatch):
     broken["starts"][0] += 1
     source.write_text(json.dumps(broken))
     with pytest.raises(ValueError, match="start order"):
+        rw.main()
+
+
+def test_mixed_replays_only_the_first_runnable_edit_and_recounts_from_compact_data(tmp_path, monkeypatch):
+    walking = pytest.importorskip("walking")
+    if not (root := os.getenv("UNITREE_RL_GYM")):
+        pytest.skip("set UNITREE_RL_GYM to run the physics test")
+    item = walking.surgery_hw.generate(1000, 3)[2]
+    monkeypatch.setattr(rw, "locked_items", lambda: [item])
+    monkeypatch.setattr("prompt_variants.presentation", lambda _: "field")
+    exact = walking.surgery_hw.reference_edit(item.weights(), item)
+    wrong = {k: np.zeros_like(v) for k, v in exact.items()}
+    (tmp_path / "items.jsonl").write_bytes(rw.encode([item.to_dict()]))
+    log, out = tmp_path / "primary.jsonl", tmp_path / "retry"
+    rows = []
+    for arm, candidates in [("base", [wrong, exact, None]), ("trained", [None, None, exact])]:
+        for seed, edit in enumerate(candidates):
+            if edit is not None:
+                folder = tmp_path / "weights" / arm / f"seed{seed}"
+                folder.mkdir(parents=True)
+                np.savez(folder / f"{item.item_id}.npz", **edit)
+            rows.append(
+                {
+                    "arm": arm,
+                    "seed": seed,
+                    "request_seed": seed * 1_000_003,
+                    "item_id": item.item_id,
+                    "recipe": item.recipe,
+                    "prompt_sha256": hashlib.sha256(question(item, "mixed").encode()).hexdigest(),
+                    "answer_sha256": "1" * 64,
+                    "finish_reason": "stop",
+                    "completion_tokens": 10 + seed,
+                    "error": None if edit else "failed",
+                    "score": item.score(edit, item.weights())[0] if edit else 0,
+                }
+            )
+    log.write_bytes(rw.encode(rows))
+    scene = Path(root) / "resources/robots/g1_description/scene.xml"
+    args = ["--logs", str(log), "--out", str(out)]
+    monkeypatch.setattr(
+        sys, "argv", ["retry_walking", "--mixed", "--source", str(tmp_path), "--scene", str(scene), *args]
+    )
+    extra = tmp_path / "weights/extra.npz"
+    extra.touch()
+    with pytest.raises(ValueError, match="archives"):
+        rw.main()
+    extra.unlink()
+    rw.main()
+    report = json.loads((out / "summary.json").read_text())
+    commands = report["commands"]["arms"]
+    assert commands["base"]["retry"]["wrong_edits"] == 1
+    assert commands["base"]["retry"]["tokens"] == 10
+    assert commands["trained"]["retry"]["tokens"] == 33
+    assert report["commands"]["trained_minus_base"]["retry"]["delta"] == 1
+    assert report["arms"]["trained"]["first"]["status"]["missing"] == 3
+    assert report["arms"]["trained"]["retry"]["all_three"] == 1
+    assert report["arms"]["base"]["retry"]["status"]["fell"] == 3
+    assert report["retry_minus_first"]["base"]["delta_pp"] == 0
+    assert report["retry_minus_first"]["trained"]["all_three"]["interval_95_pp"] == [100.0, 100.0]
+    (tmp_path / "weights").rename(tmp_path / "hidden")
+    monkeypatch.setitem(sys.modules, "walking", None)
+    monkeypatch.setattr(sys, "argv", ["retry_walking", "--verify-mixed", *args])
+    rw.main()
+    path = out / "records.jsonl"
+    row = json.loads(path.read_text())
+    row["arms"]["base"]["structural_ok"][1] = False
+    path.write_bytes(rw.encode([row]))
+    with pytest.raises(ValueError, match="compact"):
         rw.main()

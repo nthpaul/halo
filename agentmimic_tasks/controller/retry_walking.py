@@ -16,9 +16,10 @@ from zipfile import BadZipFile
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "surgery"))
+import retry  # noqa: E402
 from compare_runs import checked_runs  # noqa: E402
+from layout_challenge import locked_items  # noqa: E402
 from read_results import analyze, compact  # noqa: E402
-from retry import choose  # noqa: E402
 from transfer import RUN_SEEDS, THRESHOLD, encode, paired, problems, read_rows  # noqa: E402
 
 ARMS = {
@@ -42,7 +43,7 @@ logger = logging.getLogger(__name__)
 
 
 def starts(group, i):
-    first = 1_843_000 if group == "budget" else 1_842_000
+    first = {"budget": 1_843_000, "mixed": 1_844_000}.get(group, 1_842_000)
     return [first + 3 * i + k for k in range(3)]
 
 
@@ -50,7 +51,7 @@ def select(rows, n):
     """Input is in seed-major order. Fix every decision before joining scores or loading archives."""
     if len(rows) != n * len(RUN_SEEDS):
         raise ValueError("incomplete structural flags")
-    return [choose([r["error"] for r in rows[i::n]]) for i in range(n)]
+    return [retry.choose([r["error"] for r in rows[i::n]]) for i in range(n)]
 
 
 def answer_dir(source, group, arm, seed):
@@ -221,39 +222,40 @@ def effect(delta):
     }
 
 
+def walk_change(left, right, before, after):
+    def indicators(cases, policy):
+        return (np.array([statuses(c, policy) for c in cases]) == "walked").astype(int).T
+
+    a, b = indicators(left, before), indicators(right, after)
+    return {
+        **effect(b - a),
+        "all_three": effect(b.min(axis=0, keepdims=True) - a.min(axis=0, keepdims=True)),
+    }
+
+
 def compare(left, right):
     """Right minus left, resampling whole manuals with all three starts kept together."""
     if len(left) != len(right):
         raise ValueError("unmatched arms")
-
-    def indicators(cases, policy):
-        return (np.array([statuses(c, policy) for c in cases]) == "walked").astype(int).T
-
-    results = {}
-    for policy in POLICIES:
-        a, b = indicators(left, policy), indicators(right, policy)
-        results[policy] = {
-            **effect(b - a),
-            "all_three": effect(b.min(axis=0, keepdims=True) - a.min(axis=0, keepdims=True)),
-        }
-    return results
+    return {policy: walk_change(left, right, policy, policy) for policy in POLICIES}
 
 
 def summarize(group, rows, items):
+    names = ARMS["primary" if group == "mixed" else group]
     for i, (row, item) in enumerate(zip(rows, items, strict=True)):
         if (row["item_id"], row["content_hash"], row["starts"]) != (item.item_id, item.content_hash, starts(group, i)):
             raise ValueError("wrong manual or start order")
-        if row["arms"].keys() != set(ARMS[group]):
+        if row["arms"].keys() != set(names):
             raise ValueError("unexpected arms")
         for arm in row["arms"].values():
-            pick = choose([None if ok else "failed" for ok in arm["structural_ok"]])
+            pick = retry.choose([None if ok else "failed" for ok in arm["structural_ok"]])
             if pick != arm["accepted_seed"] or (pick is None) != (arm["npz_sha256"] is None):
                 raise ValueError("incorrect retry choice")
             if any((r["status"] == "missing") != (pick is None) for r in arm["runs"]):
                 raise ValueError("missing outcome disagrees with choice")
             if arm["measured_score"] is not None:
                 check_score(arm["score"], arm["measured_score"])
-    runs = {a: [r["arms"][a] for r in rows] for a in ARMS[group]}
+    runs = {a: [r["arms"][a] for r in rows] for a in names}
     controls = {k: measure([{"accepted_seed": 0, "runs": r["controls"][k]} for r in rows], "first") for k in CONTROLS}
     arms = {a: {p: measure(cases, p) for p in POLICIES} for a, cases in runs.items()}
     contrasts = {
@@ -290,8 +292,14 @@ def simulate(group, source, logs, scene, out):
     if list(manifest.values()) != items:
         raise ValueError("different manuals than the registered comparison")
     inputs = inputs_for(source, logs, group, items)
+    rows = simulate_records(group, items, inputs, scene, out / group)
+    return summarize(group, rows, items)
+
+
+def simulate_records(group, items, inputs, scene, dest):
+    import walking  # noqa: PLC0415 - simulation only
+
     model = walking.load_scene(scene)
-    dest = out / group
     dest.mkdir(parents=True, exist_ok=False)
     rows = []
     with (dest / "records.jsonl").open("x") as f:
@@ -302,7 +310,53 @@ def simulate(group, source, logs, scene, out):
             if (i + 1) % 10 == 0:
                 f.flush()
                 logger.info("%s: %s manuals complete", group, i + 1)
-    return summarize(group, rows, items)
+    return rows
+
+
+def mixed(log, out, source=None, scene=None):
+    """Draw 32106. Rebuild the choices and costs from the compact primary log even on recount."""
+    items, trials = locked_items(), read_rows(log)
+    analyze(trials, items, ARMS["primary"], variant="mixed")
+    batches = {a: [r for r in trials if r["arm"] == a] for a in ARMS["primary"]}
+    commands = {a: retry.evaluate(batch) for a, batch in batches.items()}
+    inputs = [{} for _ in items]
+    expected = set()
+    for arm, batch in batches.items():
+        for i, pick in enumerate(commands[arm]["accepted_seed"]):
+            samples = batch[i :: len(items)]
+            valid = [r["error"] is None for r in samples]
+            path = None
+            score = None if pick is None else samples[pick]["score"]
+            if source is not None:
+                paths = [source / "weights" / arm / f"seed{s}" / f"{items[i].item_id}.npz" for s in RUN_SEEDS]
+                expected.update(p for p, ok in zip(paths, valid, strict=True) if ok)
+                path = None if pick is None else paths[pick]
+            inputs[i][arm] = valid, pick, path, score
+    records = out / "records.jsonl"
+    if source is not None:
+        if (source / "items.jsonl").read_bytes() != encode([item.to_dict() for item in items]):
+            raise ValueError("different manuals than the balanced draw")
+        if expected != set((source / "weights").rglob("*.npz")):
+            raise ValueError("archives disagree with compact log")
+        rows = simulate_records("mixed", items, inputs, scene, out)
+    else:
+        rows = read_rows(records)
+    for row, choices in zip(rows, inputs, strict=True):
+        for name, (valid, pick, _, score) in choices.items():
+            arm = row["arms"][name]
+            if (arm["structural_ok"], arm["accepted_seed"], arm["score"]) != (valid, pick, score):
+                raise ValueError("replay choice disagrees with compact log")
+            if (pick is None) != (arm["measured_score"] is None):
+                raise ValueError("selected archive must have a measured score")
+    report = summarize("mixed", rows, items)
+    report["retry_minus_first"] = {}
+    for name in commands:
+        cases = [row["arms"][name] for row in rows]
+        report["retry_minus_first"][name] = walk_change(cases, cases, "first", "retry")
+    report["commands"] = {"arms": commands, "trained_minus_base": retry.compare(commands["base"], commands["trained"])}
+    report["primary_sha256"] = hashlib.sha256(log.read_bytes()).hexdigest()
+    report["records_sha256"] = hashlib.sha256(records.read_bytes()).hexdigest()
+    return report
 
 
 def main():
@@ -311,6 +365,12 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--comparison", choices=ARMS)
     mode.add_argument("--recount", action="store_true")
+    mode.add_argument(
+        "--mixed", action="store_true", help="replay draw 32106 with --logs primary.jsonl --source final"
+    )
+    mode.add_argument(
+        "--verify-mixed", action="store_true", help="verify draw 32106 using only --logs primary.jsonl and --out"
+    )
     mode.add_argument("--pack", action="store_true", help="extract compact scores from five new inference runs")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--source", type=Path)
@@ -322,7 +382,17 @@ def main():
             parser.error("--pack needs --source")
         pack(args.source, args.out)
         return
-    if args.recount:
+    if args.mixed or args.verify_mixed:
+        if args.logs is None or args.mixed and None in (args.source, args.scene):
+            parser.error("balanced runs need --logs primary.jsonl, plus --source and --scene for simulation")
+        path = args.out / "summary.json"
+        if args.verify_mixed:
+            if mixed(args.logs, args.out) != json.loads(path.read_text()):
+                raise ValueError("balanced recount disagrees with summary")
+            logger.info("Verified the balanced retry report")
+            return
+        result = mixed(args.logs, args.out, args.source, args.scene)
+    elif args.recount:
         result = recount(args.out)
         path = args.out / "combined.json"
         if path.exists():
