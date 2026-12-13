@@ -32,10 +32,14 @@ def compact(arm, row):
 
 
 def analyze(rows, items, arms, variant="standard"):
+    return analyze_prompts(rows, items, arms, [question(it, variant) for it in items], MAX_TOKENS)
+
+
+def analyze_prompts(rows, items, arms, prompts, max_tokens):
     n = len(items) * len(RUN_SEEDS)
-    if not n or len(rows) != n * len(arms):
+    if not n or len(rows) != n * len(arms) or len(prompts) != len(items):
         raise ValueError("expected every case once per seed and arm")
-    hashes = [hashlib.sha256(question(it, variant).encode()).hexdigest() for it in items]
+    hashes = [hashlib.sha256(text.encode()).hexdigest() for text in prompts]
     report, flags = {}, {}
     for a, arm in enumerate(arms):
         batch = rows[a * n : (a + 1) * n]
@@ -53,7 +57,7 @@ def analyze(rows, items, arms, variant="standard"):
                 or not re.fullmatch("[0-9a-f]{64}", row["answer_sha256"])
                 or row["finish_reason"] not in ("stop", "length")
                 or type(row["completion_tokens"]) is not int
-                or not 0 <= row["completion_tokens"] <= MAX_TOKENS
+                or not 0 <= row["completion_tokens"] <= max_tokens
                 or not 0 <= row["score"] <= 1
                 or (row["error"] is not None and row["score"] != 0)
             ):
@@ -71,6 +75,7 @@ def analyze(rows, items, arms, variant="standard"):
                     for row in batch
                 )
                 for limit in (2048, 4096, 8192, 16384, MAX_TOKENS)
+                if limit <= max_tokens
             },
         }
     if len(arms) == 2:
