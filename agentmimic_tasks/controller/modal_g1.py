@@ -55,8 +55,9 @@ with image.imports():
     import surgery_hw
     from g1_interface import Interface
     from g1_policy import JOINTS, OBS_DIM, forward, initial_state
-    from g1_sim import DECIMATION, SIM_DT, physical_state, rollout, rollout_controller
+    from g1_sim import DECIMATION, SIM_DT, rollout, rollout_controller
     from surgery import random_interface, reference_edit
+    from walking import SANITY_TOLERANCE, hardware_observer
 
 
 def _export(policy) -> dict:
@@ -126,8 +127,6 @@ MP4_MAX_BYTES = 6_000_000
 STILLS = (0.5, 1.5, 6.0)
 LABELS = ("Stock G1", "Changed G1, original weights", "Changed G1, weights edited (0 gradient steps)")
 EDIT_GIF_WIDTHS = (1280, 1120, 960, 840)
-HW_EXTRA = {"foot_contact": [0.0, 0.0], "battery": [48.0]}  # sensors robot A never had, held constant
-SANITY_TOLERANCE = 1e-6  # m: robot A on the original weights vs robot B on the reference edit
 
 
 def _text(draw, xy: tuple[int, int], text: str, font, fill: tuple[int, int, int]) -> None:
@@ -234,17 +233,6 @@ def render(robot_seed: int = 0, seed: int = 0, seconds: float = 10.0) -> dict:
     return _film(model, runs, seconds)
 
 
-def _hw_observe(robot, width: int | None = None):
-    """Robot B's observation of the sim; `width` truncates or zero-pads it to what an unedited network takes."""
-    extra = {k: np.array(v) for k, v in HW_EXTRA.items()}
-
-    def observe(data, action, t: float) -> np.ndarray:
-        obs = surgery_hw.observe_hw(robot, physical_state(data, t), action, extra)
-        return obs if width is None else np.pad(obs, (0, max(0, width - len(obs))))[:width]
-
-    return observe
-
-
 @app.function(image=image, cpu=4, memory=4096, timeout=1800)
 def render_edits(item_id: str, fail_npz: bytes, walk_npz: bytes, seed: int = 0, seconds: float = 10.0) -> dict:
     """Film the stock G1, robot B on the original weights and robot B on two model-written edits of one hw item.
@@ -267,7 +255,13 @@ def render_edits(item_id: str, fail_npz: bytes, walk_npz: bytes, seed: int = 0, 
     stock = rollout(model, weights, Interface(), seconds=seconds, seed=seed, frames=frames, after_fall=1.0)
     runs = [{"label": "Stock G1, original weights", "frames": frames, **stock}]
     exact = rollout_controller(
-        model, surgery_hw.reference_edit(weights, item), _hw_observe(robot), targets, seconds, seed, after_fall=1.0
+        model,
+        surgery_hw.reference_edit(weights, item),
+        hardware_observer(robot),
+        targets,
+        seconds,
+        seed,
+        after_fall=1.0,
     )
     gap = abs(stock["distance"] - exact["distance"])
     logger.info("sanity: robot A original %s | robot B reference edit %s | gap %.2e m", stock, exact, gap)
@@ -279,9 +273,9 @@ def render_edits(item_id: str, fail_npz: bytes, walk_npz: bytes, seed: int = 0, 
     size = surgery_hw.obs_size(robot)
     fit = "truncated" if size > OBS_DIM else "zero-padded"
     logger.info("robot B observation: %d values, %s to %d for the original weights", size, fit, OBS_DIM)
-    panels = [("Rewired G1 (datasheet), original weights", weights, _hw_observe(robot, OBS_DIM))]
+    panels = [("Rewired G1 (datasheet), original weights", weights, hardware_observer(robot, OBS_DIM))]
     panels += [
-        (f"Rewired G1, Inkling's edit (score {s:.2f})", e, _hw_observe(robot))
+        (f"Rewired G1, Inkling's edit (score {s:.2f})", e, hardware_observer(robot))
         for s, e in zip(scores, edits, strict=True)
     ]
     for label, w, observe in panels:

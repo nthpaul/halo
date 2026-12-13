@@ -66,9 +66,14 @@ def rollout_controller(
         if (k + 1) % DECIMATION:
             continue
         t = (k + 1) * SIM_DT
+        # MuJoCo can reset an invalid state and continue. Such a restart cannot count as a walk.
+        if data.warning.number[mujoco.mjtWarning.mjWARN_BADQPOS :].any():
+            raise FloatingPointError(f"unstable MuJoCo state at {t:.2f} s")
         out, state = forward(weights, observe_fn(data, action, t)[None], state)
         action = out[0]
         target = targets_fn(action)
+        if not np.all(np.abs(target) * KPS < mujoco.mjMAXVAL):
+            raise FloatingPointError(f"invalid controller target at {t:.2f} s")
         if frames is not None:
             frames.append(data.qpos.copy())
         if fell_at is None and data.qpos[2] < FALL_HEIGHT:
