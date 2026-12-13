@@ -55,6 +55,30 @@ Yes. We left the detector frozen and tested 120 fresh starts at each of three co
 
 The three rows reuse the same starting states. One event cannot establish that slower walking increases risk. It does show the cost of applying a permanent correction on a single decision.
 
+## Should the robot double-check?
+
+We tried moving the suspect joint briefly to see which way it responded. In 90 earlier simulations this test missed one rescue. Holding the command steady for a test also changed a moving controller's request by as much as 0.405 radians, even though the test pulses were only 0.03 radians. We dropped that approach.
+
+Instead, after a motor alarm, watch four fresh transitions. If the evidence still favors reversal, act. Otherwise discard the alarm, reset the scores and keep watching. A proposal at tick `p` uses observations from `p+1` through `p+5` for this check. Sum the four changes in cost for that joint, subtract 0.1 per transition and require a positive total. The correction at `p+6` adds 100 ms to the original delay. A waiting control adds the same delay and always accepts the first alarm. All three rules still act immediately on velocity alarms.
+
+We fixed these rules before testing 1,800 new healthy starts at each of three speeds for five seconds. Each speed uses the same starts. The first 360 at each speed also get a separate trial with a motor target reversal, 30 per joint. Those trials share onsets from 0.02 through 2.40 seconds across speeds. These tests have no added measurement noise.
+
+| Speed | Rule | Healthy interventions / 1,800 | Healthy falls | Falls with a fault / 360 | Correct repairs / 360 | Walks passed with a fault / 360 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 0.25 m/s | Immediate | 8 | 5 | 2 | 358 | 358 |
+| | Wait | 8 | 7 | 2 | 358 | 355 |
+| | Confirm | 0 | 0 | 0 | 360 | 357 |
+| 0.50 m/s | Immediate | 2 | 0 | 0 | 360 | 360 |
+| | Wait | 2 | 0 | 0 | 360 | 358 |
+| | Confirm | 0 | 0 | 0 | 360 | 358 |
+| 0.75 m/s | Immediate | 0 | 0 | 0 | 354 | 360 |
+| | Wait | 0 | 0 | 1 | 354 | 357 |
+| | Confirm | 0 | 0 | 2 | 320 | 356 |
+
+All untouched healthy controls walked. With a fault and no intervention, 120, 145 and 161 fell in order of increasing speed. A correct repair means the monitor identified the right joint and type after the reversal could affect measurements and applied compensation. A robot can still fall if a correct repair comes too late.
+
+Confirmation avoided every healthy intervention here. The 95% Wilson upper bound on a false call is 0.213% per five-second walk at each speed. The extra time had a cost. At the fastest speed, seed 1025204 fell with either delay. On seed 1025117, confirmation rejected a correct diagnosis and eventually made it again. It corrected the hip at 2.22 seconds, 0.44 seconds after the immediate rule. The robot fell at 3.14 seconds. The experiment gives no single best rule for every speed.
+
 ## Two repairs in the same walk
 
 A separate experiment takes each saved controller edit from the [walking test](WALKING.md) and adds a motor error, a velocity error or neither. Each triplet has the same starting state. The monitor needs a separate stream of joint measurements and requested physical offsets on the body side of the new interface. Missing and invalid edits always fail. Each system has 540 opportunities. Uncertainty estimates resample all nine trials for each hardware manual together.
@@ -63,7 +87,7 @@ Even with the exact algebraic conversion, the monitor made a consequential mista
 
 ## Rerun
 
-Use the [pinned Unitree scene and simulator versions](DIAGNOSIS.md#reproduce-the-simulation). Set `G1_XML` to the scene and `DATA` to the paired evaluation directory. Each command requires a fresh output directory. The first three regenerate their own schedules. The last one reads the model scores and arrays.
+Use the [pinned Unitree scene and simulator versions](DIAGNOSIS.md#reproduce-the-simulation). Set `G1_XML` to the scene and `DATA` to the paired evaluation directory. Each command requires a fresh output directory. Only the last command reads the model scores and arrays.
 
 ```bash
 set -euo pipefail
@@ -73,6 +97,7 @@ out=$(mktemp -d)
 python3 "$task/monitor_eval.py" --scene "$G1_XML" --out "$out/direction"
 python3 "$task/response_eval.py" --scene "$G1_XML" --out "$out/response"
 python3 "$task/endurance.py" --scene "$G1_XML" --out "$out/endurance"
+python3 "$task/confirmation.py" --scene "$G1_XML" --out "$out/confirmation"
 python3 "$task/combined.py" --scene "$G1_XML" --trial "$DATA" --out "$out/combined"
 echo "$out"
 ```
