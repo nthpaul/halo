@@ -100,6 +100,12 @@ python3 agentmimic_tasks/surgery/budget_eval.py nthpaul/Inkling-2-Mini-Rewire \
   --model-revision "$REWIRE_SHA" --out "$SHORT_RUN"
 ```
 
+## Which failures could an engineer catch before walking?
+
+Of 180 attempts per model, the original returned 11 unusable programs and another 50 edits that loaded but failed the command test. The trained model returned 42 unusable programs and just one edit that loaded but failed. That distinction suggested an extra analysis after we saw the main result. An installer knows if the program returned the right set of arrays. It has no answer key for the joint commands.
+
+The [retry analysis](RETRIES.md) keeps the first usable answer, even if a later one would have done better. It uses the existing samples and charges for every attempt it would need. All original one-answer scores stand.
+
 ## Recreate the training data
 
 Use the Halo training image `public.ecr.aws/whitecircle/halo:hopper-1.3.1`. The three variants below use exactly the same ordered user messages. The first writes tables inside the answer before the calculation. The second places the calculation in a function above the tables. The third also identifies the input layer and output network from the training manual, so the program can omit a branch for a different controller. All three compute the last layer number from the supplied weights. Each answer must contain the entire solution. Run the program checks in a disposable environment too.

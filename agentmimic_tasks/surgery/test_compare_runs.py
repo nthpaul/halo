@@ -3,7 +3,7 @@
 import hashlib
 
 import pytest
-from compare_runs import agreement, difference, efficiency, walking
+from compare_runs import agreement, difference, efficiency, sensitivity, walking
 
 
 def fixtures():
@@ -27,6 +27,21 @@ def test_completion_cost_includes_all_failures_and_zero_success():
     assert stats["tokens_per_success"] == 37.5
     assert stats["passes"] == 4
     assert efficiency([{**r, "score": 0.999} for r in rows])["tokens_per_success"] is None
+
+
+def test_sensitivity_keeps_the_original_denominator_and_strict_threshold():
+    before = fixtures()
+    after = fixtures()
+    before[0]["score"] = 0.999
+    after[1]["error"] = "failed"
+    after[3]["score"] = 0.95
+    table = sensitivity(before, after)
+    assert list(table) == ["0.9", "0.99", "0.999", "0.9999", "0.99999"]
+    assert table["0.9"]["base"] == 4 and table["0.9"]["trained"] == 4
+    assert table["0.99"]["trained"] == 3
+    assert table["0.99"]["paired"]["delta"] == pytest.approx(-1 / 6)
+    assert table["0.999"]["base"] == 3
+    assert table["0.999"]["paired"] == difference(before, after)
 
 
 def test_manual_not_request_is_unit():

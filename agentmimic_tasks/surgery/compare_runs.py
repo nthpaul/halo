@@ -64,6 +64,22 @@ def difference(left, right, measure=lambda r: r["score"] > THRESHOLD):
     return paired(np.asarray(deltas).reshape(len(RUN_SEEDS), -1))
 
 
+def sensitivity(base, trained):
+    """Descriptive only. Keep every attempt, including missing edits with score zero."""
+    table = {}
+    for cutoff in (0.9, 0.99, 0.999, 0.9999, 0.99999):
+
+        def passes(row, limit=cutoff):
+            return row["score"] > limit
+
+        table[str(cutoff)] = {
+            "base": sum(map(passes, base)),
+            "trained": sum(map(passes, trained)),
+            "paired": difference(base, trained, passes),
+        }
+    return table
+
+
 def walking(arms, trials):
     mapping = {identity(t): t["runs"] for t in trials}
     if len(mapping) != len(trials):
@@ -102,7 +118,7 @@ def walking(arms, trials):
     return outcome
 
 
-def recount(folder):
+def checked_runs(folder):
     primary = problems(ITEM_SEED)
     short = problems(32104)
     records = {}
@@ -124,6 +140,11 @@ def recount(folder):
                 raise ValueError("over the short limit")
             group[arm] = rows
         records[name] = group
+    return records
+
+
+def recount(folder):
+    records = checked_runs(folder)
     reference = records["primary"]
     comparisons = {}
     for key in ("primary", "replay", "notes", "budget"):
@@ -138,6 +159,9 @@ def recount(folder):
         comparisons["primary_" + label] = difference(*groups)
     return {
         "walking": walking(reference, read_rows(folder / "walking/trials.jsonl")),
+        "sensitivity": {
+            name: sensitivity(group["base"], group["trained"]) for name, group in records.items() if "trained" in group
+        },
         "agreement": {arm: agreement(reference[arm], records["replay"][arm]) for arm in reference},
         "pass_rate_changes": comparisons,
         "completion_cost": {k: {a: efficiency(rows) for a, rows in v.items()} for k, v in records.items()},
