@@ -1,0 +1,93 @@
+# What can a small controller teach a model about a larger one?
+
+A pair of motors controls the angle of a robot's foot. One motor now turns both the pitch and roll joints. The other motor also turns both, but with a different ratio. The controller expects two independent angles. Can a model read the new manual and write the change that makes the original controller work again?
+
+We trained [Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/5703cc202c340ac1bfcaa761345d5fd4cfc1d21c) to write a NumPy function called `edit(weights)`. It gets one user message with the two interfaces, the network shapes, the equations for a forward pass and the scoring rule. It gets no simulator calls, manual parser, execution feedback or retries. The program runs once. The edited controller walks without the language model.
+
+[AgentMimic](https://arxiv.org/abs/2612.12289) uses several agents to adapt a tracking policy to other humanoids. [EDIT](https://arxiv.org/abs/2612.14417) studies online edits, including unannounced faults. We ask a narrower question about post-training. Does a model taught a conversion on smaller, synthetic networks apply it to a pretrained controller with both ankles coupled? The body stays the same. Only the interface changes. This does not compare performance against either paper.
+
+## What the program has to get right
+
+The new electronics measure motor positions in counts, speeds in revolutions per minute and gyro readings in degrees per second. The model must recover joint angles from the gear ratios and linkage, rotate the inertial signals, handle a shifted clock and place each number in the right column. Some manuals add foot contact or battery readings.
+
+A known conversion gives an exact solution. Suppose `x_old = T x_new + c` and `a_new = A a_old`. Replace the first layer's weight with `W_in T` and its bias with `b_in + W_in c`. Replace the last layer's weight and bias with `A W_out` and `A b_out`. The hidden layers can stay as they are. The manuals share a physical standing pose, so a zero action remains zero.
+
+The subtle part is the previous action. The controller reads it on the next tick. The input conversion must undo the output conversion there, or a correct first step can conceal a broken walk. In a [controlled test](WALKING.md#why-a-single-command-can-mislead), removing just that conversion turned 180 successful walks into 180 falls.
+
+The [analytical converter](../agentmimic_tasks/surgery/surgery_hw.py) has access to the structured specification. An engineer with that information can already solve this family directly. The [training generator](../agentmimic_tasks/surgery/teach_edits.py) writes standalone worked programs that implement the same mathematics using arrays of constants from each manual. A model can learn this pattern and copy numbers into it without discovering the underlying physics.
+
+## Which examples were held out?
+
+| Split | Controllers | Manuals | Purpose |
+| --- | --- | ---: | --- |
+| Training | Random feed-forward and recurrent networks, 6 to 10 joints | 630 | Demonstrate a complete edit |
+| Development | Unitree G1 policy, 12 joints | 32 | Compare training recipes and inspect mistakes |
+| Test | Same G1 policy, new 12-joint interfaces | 60 | Measure the selected recipe |
+
+The 150 smaller original examples come from generator seeds 1 through 4. Another 480 vary the number of joints and which leg has a complete ankle. No training example has two paired pitch and roll linkages. The controller's source conventions, joint vocabulary and instructions recur. Separate, earlier pilot models saw G1 examples. Each transfer run starts again from the original Inkling release.
+
+We generated 400 problems with seed 32101 and took the first 32 G1 manuals for development. For the test we generated 800 problems with seed 32103 and kept the first 60 G1 manuals in order. Seventeen use independent motors. In the other 43, both ankles are coupled. We used the same G1 architecture in development, so this tests transfer to new specifications on a familiar controller.
+
+The [overlap check](../agentmimic_tasks/surgery/split_audit.py) compares the actual wiring even if the motor labels and port order change. A match requires the same joint names, directions, gear and encoder resolution. It ignores the exact linkage coefficients, offsets and gains. Of 12 motor rows, the best match to any one training manual was two rows for 44 test cases and three for 16. This checks wiring similarity. Many sentences in the task descriptions are identical.
+
+## Measurement
+
+For each manual and each sampling seed (0, 1, 2), give both models the same request seed, `1,000,003 × seed + index`, counting the first manual as zero. Use temperature 1, low reasoning effort, 32,000 completion tokens including reasoning, 40,960 context and at most 64 concurrent requests. Run both checkpoints sequentially on one H200. Every attempt counts. Report the original run and the clean upstream replay separately.
+
+1. Run four synthetic sequences of 30 states. Each controller receives its own previous output. For each joint take the largest absolute difference in requested physical angle over all 120 states, in radians.
+2. Compute `exp(−difference / 0.01)` for each joint and average over joints. A pass requires a score strictly above 0.999. A missing, refused, timed-out or invalid program scores zero. A length-limited response remains in the denominator and the same scorer checks any complete code in it.
+3. Compare pass rates across all 180 attempts per model. For uncertainty, average the paired differences over the three seeds for each manual. Draw 10,000 sets of 60 whole manuals with replacement using NumPy seed 0. Use the 2.5th and 97.5th percentiles of the mean difference. These intervals describe variation across manuals, conditional on the fitted model and observed samples.
+4. Feed the resulting numerical arrays to the [walking test](WALKING.md). Failed programs remain failures. The [fault monitor](MONITOR.md) is a separate algorithm that runs during the walk.
+
+### Controls fixed before the comparison
+
+- Change the manual's layout into per-port prose and reverse the order of the named home angles. Keep the same hardware and sample both models.
+- Give the original model a full worked six-joint example before each question. The example is the first coupled six-joint synthetic case of seed 1. This compares prompting with training.
+- Apply each saved edit to the next manual of the same input width, wrapping around at the end. A missing edit still fails. This checks whether the program depends on the particular wiring.
+- Report the 20 manuals with no additional channels separately. Their unmodified controllers need no truncation or padding.
+- Count answers that stopped normally and passed by selected token lengths. These are retrospective counts from the 32,000-token run. A shorter generation limit could change the answers.
+
+## Reproduce the comparison
+
+Use a disposable H200 environment with the Halo image `public.ecr.aws/whitecircle/halo:vllm-0.34.0rc1.dev1133-1.3.1`. The [manifest](submission.yaml) gives the paired command under `run.command` and the single-model command under `finetune.eval_command`. The paired command downloads a pinned, checksum-verified copy of the scorer so it also works on the original Halo checkout. To inspect that copy, rebuild it with `python3 agentmimic_tasks/surgery/bundle.py /tmp/evaluation.zip` and compare its SHA-256 to the one in the command.
+
+The scorer executes untrusted model-written Python. Prefetch the two model revisions, tokenizer files and evaluator, mount the cache read-only and run with `HF_HUB_OFFLINE=1`, no credentials and networking disabled. Static checks and subprocess limits alone cannot isolate Python. Use a dedicated, empty output volume and keep port 8000 free. The paired evaluator prints its output path. Set `DATA` to that directory for the remaining checks.
+
+To try another problem sample, choose a new `--item-seed` and omit the original prompt digest. The one-model command scores an arbitrary model ID. To compare two releases with no changes to the prompts or sampling settings, use the paired command. With `REWIRE_SHA` set to the trained revision in the manifest, the following commands reproduce the two prompt controls and the numerical mismatch test.
+
+```bash
+set -euo pipefail
+kit=agentmimic_tasks/surgery
+base=thinkingmachines/Inkling-2-Mini
+model=nthpaul/Inkling-2-Mini-Rewire
+python3 "$kit/transfer_eval.py" "$model" --model-revision "$REWIRE_SHA" --baseline "$base" \
+  --variant notes --prompts-sha256 745d94c79e38c8c3fb31f013f674233fd071066bdd987e0a012765fdb761e25e
+python3 "$kit/transfer_eval.py" "$base" --variant example \
+  --prompts-sha256 81ec44ff82c0d8293e4d87288d787eacf95a3cc5ac5bdf599ab7b024f4e7d14a
+python3 "$kit/mismatch.py" "$DATA"
+```
+
+## Recreate the training data
+
+Use the Halo training image `public.ecr.aws/whitecircle/halo:hopper-1.3.1`. The two generators below use exactly the same ordered user messages. The first writes tables inside the answer before the calculation. The second places the calculation in a function above the tables. Each answer must contain the entire solution. Run the program checks in a disposable environment too.
+
+```bash
+set -euo pipefail
+kit=agentmimic_tasks/surgery
+out=$(mktemp -d)
+python3 "$kit/teach_edits.py" "$out/tables" --extended
+python3 "$kit/logic_first.py" "$out/function"
+cmp "$out/tables/provenance.jsonl" "$out/function/provenance.jsonl"
+sha256sum "$out"/{tables,function}/train.jsonl
+python3 "$kit/verify_transfer.py" "$out/tables" --rows 630
+python3 "$kit/verify_transfer.py" "$out/function" --rows 630
+python3 "$kit/split_audit.py" --extended
+```
+
+The [training recipe](../agentmimic_tasks/configs/mini-transfer-sft.yaml) uses rank 32 attention adapters with alpha 64, no dropout and a cosine schedule with a peak learning rate of 0.0001. Halo packs the examples into 8,192-token sequences, accumulates four packs per step and trains for three passes with seed 0. The model trains with unpacked experts in bfloat16. The streaming merge updates only the attention tensors and preserves the release's packed experts for inference.
+
+The original runs resolved `main` to `5703cc202c340ac1bfcaa761345d5fd4cfc1d21c`. To guard against a future change to that branch, prepend the following line to a copy of the recipe before retraining. The [Modal launcher](../agentmimic_tasks/modal_train.py) fills in the data and output paths, calls Halo's SFT script and then merges the final checkpoint. Use a new run name every time. Training incurs compute charges.
+
+```yaml
+model_revision: 5703cc202c340ac1bfcaa761345d5fd4cfc1d21c
+```
