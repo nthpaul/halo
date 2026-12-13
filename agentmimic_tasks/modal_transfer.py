@@ -43,7 +43,9 @@ results = modal.Volume.from_name("halo-transfer-results", create_if_missing=True
     block_network=True,
     timeout=6600,
 )
-def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes], revision: str) -> str:
+def evaluate(
+    model: str, name: str, mode: str, input_data: dict[str, bytes], revision: str, incumbent: str = ""
+) -> str:
     out = Path("/results") / name
     out.mkdir()
     for file, data in input_data.items():
@@ -63,6 +65,9 @@ def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes], rev
         summary = out / "paired.json"
     elif mode == "format":
         command = ["python3", str(SCRIPTS / "surgery/format_eval.py"), model]
+        summary = out / "summary.json"
+    elif mode == "screen":
+        command = ["python3", str(SCRIPTS / "surgery/layout_screen.py"), incumbent, model]
         summary = out / "summary.json"
     else:
         command = ["python3", str(SCRIPTS / "surgery/secondary.py"), model, "--baseline", BASE, "--inputs", "/tmp"]
@@ -84,7 +89,9 @@ def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes], rev
 
 
 @app.local_entrypoint()
-def main(model: str, name: str, mode: str = "primary", inputs: str = "", revision: str = "") -> None:
+def main(
+    model: str, name: str, mode: str = "primary", inputs: str = "", revision: str = "", incumbent: str = ""
+) -> None:
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", name):
         raise ValueError("invalid run name")
     if mode not in {
@@ -97,10 +104,13 @@ def main(model: str, name: str, mode: str = "primary", inputs: str = "", revisio
         "math",
         "instructions",
         "format",
+        "screen",
     }:
         raise ValueError(f"unknown evaluation mode: {mode}")
     if mode in {"budget", "math", "instructions", "format"} and not revision:
         raise ValueError(f"the {mode} comparison requires a pinned trained model")
+    if (mode == "screen") != bool(incumbent) or (mode == "screen" and revision):
+        raise ValueError("screen uses --incumbent and --model with two local checkpoint paths")
     if revision and (mode == "development" or model == BASE or not re.fullmatch("[a-f0-9]{40}", revision)):
         raise ValueError("expected a trained Hub model and commit for evaluation")
     data = {}
@@ -108,4 +118,4 @@ def main(model: str, name: str, mode: str = "primary", inputs: str = "", revisio
         for stem in ("diagnosis", "math", "science", "tools") if mode == "secondary" else (mode,):
             file = Path(inputs, f"{stem}.jsonl")
             data[file.name] = file.read_bytes()
-    logger.info("%s", evaluate.remote(model, name, mode, data, revision))
+    logger.info("%s", evaluate.remote(model, name, mode, data, revision, incumbent))

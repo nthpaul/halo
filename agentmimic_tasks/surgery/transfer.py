@@ -11,39 +11,22 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
+from layout_challenge import encode, problems
 from prompt_variants import VARIANTS, question
 from surgery_harness import score_completion
-from surgery_hw import HwItem, generate
-from surgery_hw_prompt import render
+from surgery_hw import HwItem
 
 logger = logging.getLogger(__name__)
 ITEM_SEED = 32103
-COUNT = 60
 RUN_SEEDS = (0, 1, 2)
 THRESHOLD = 0.999
 MAX_TOKENS = 32000
-
-
-def problems(seed: int, count: int = COUNT) -> list[HwItem]:
-    if seed < 0 or seed in {*range(1, 9), 1000, 1001, 1002, 32101, 32102}:
-        raise ValueError("choose a fresh item seed outside training and development")
-    if count <= 0:
-        raise ValueError("count must be positive")
-    pool = generate(seed, max(800, 10 * count))
-    items = [item for item in pool if item.network == "g1"][:count]
-    if len(items) != count or len({render(item) for item in items}) != count:
-        raise ValueError("not enough distinct full G1 prompts")
-    return items
 
 
 def prompt_digest(items: list[HwItem], variant: str = "standard") -> str:
     return hashlib.sha256(
         encode([{"item_id": item.item_id, "prompt": question(item, variant)} for item in items])
     ).hexdigest()
-
-
-def encode(rows: list[dict]) -> bytes:
-    return b"".join(json.dumps(row, allow_nan=False).encode() + b"\n" for row in rows)
 
 
 def read_rows(path: Path) -> list[dict]:

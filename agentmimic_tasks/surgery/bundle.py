@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MODULES = (
     "answer_sandbox",
     "inkling_client",
+    "layout_challenge",
     "prompt_variants",
     "surgery_harness",
     "surgery_hw",

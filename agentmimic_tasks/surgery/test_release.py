@@ -40,6 +40,9 @@ def test_minimal_bundle_reproducible_and_standalone(tmp_path):
     command = "from transfer import problems,prompt_digest; print(prompt_digest(problems(32103)))"
     digest = subprocess.check_output([sys.executable, "-B", "-c", command], env=env, cwd=script.parent, text=True)
     assert digest.strip() == prompt_digest(problems(ITEM_SEED))
+    command = "from transfer import problems,prompt_digest; print(prompt_digest(problems(32106),'mixed'))"
+    mixed = subprocess.check_output([sys.executable, "-B", "-c", command], env=env, cwd=script.parent, text=True)
+    assert mixed.strip() == prompt_digest(problems(32106), "mixed")
 
 
 def test_request_seeds_and_no_private_content_in_transfer_rows(monkeypatch):

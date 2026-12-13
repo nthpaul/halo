@@ -1,41 +1,13 @@
-"""Two explicit controls for the original question. Neither changes what is scored."""
+"""Different presentations of the same controller problem. They keep the same scorer."""
 
 from functools import cache
 
+from layout_challenge import as_notes, manual, presentation
 from surgery_hw import HwItem, generate
 from surgery_hw_prompt import render
 from teach_edits import worked_example
 
-VARIANTS = ("standard", "example", "notes")
-
-
-def as_notes(prompt: str) -> str:
-    """Keep motor indices in order, change the presentation and reverse the named zero-position rows."""
-    start, separator, rest = prompt.partition("Motors, in robot B's order")
-    if not separator:
-        raise ValueError("no motor section")
-    table, rest = rest.split("\n\n", 1)
-    notes = []
-    for idx, row in enumerate(table.splitlines()[2:]):
-        number, motor, joint, coefficients, gear, counts = row.split(" | ")
-        if int(number) != idx:
-            raise ValueError("unexpected motor index")
-        notes.append(f"Port {number} ({motor}): {counts} counts/rev, gear {gear}. Drives {joint}, {coefficients}.")
-    homes, rest = rest.split("\n\n", 1)
-    header, *values = homes.splitlines()
-    if len(values) != len(notes):
-        raise ValueError("expected a named zero for each joint")
-    return (
-        start
-        + "Robot B's motor ports. Use the listed port order for every per-motor array.\n"
-        + "\n".join(notes)
-        + "\n\n"
-        + header
-        + "\n"
-        + "\n".join(reversed(values))
-        + "\n\n"
-        + rest
-    )
+VARIANTS = ("standard", "example", "notes", "mixed")
 
 
 @cache
@@ -52,6 +24,8 @@ def example() -> str:
 
 
 def question(item: HwItem, variant: str = "standard") -> str:
+    if variant == "mixed":
+        return manual(item, presentation(item.item_id))
     original = render(item)
     if variant == "standard":
         return original
