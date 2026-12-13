@@ -16,6 +16,10 @@ The subtle part is the previous action. The controller reads it on the next tick
 
 The [analytical converter](../agentmimic_tasks/surgery/surgery_hw.py) has access to the structured specification. An engineer with that information can already solve this family directly. The [training generator](../agentmimic_tasks/surgery/teach_edits.py) writes standalone worked programs that implement the same mathematics using arrays of constants from each manual. A model can learn this pattern and copy numbers into it without discovering the underlying physics.
 
+There is also a simpler option when the two manual formats are fixed. A [hand-written reader](../agentmimic_tasks/surgery/manual_reader.py) takes the same text and weights as the model. It knows the G1 source conventions and both formats. It extracts the motor table, the joint offsets, the units and the sensor layout, then prints the manual again. It requires an exact match before applying the analytical conversion. It passed all 60 test manuals, all 60 versions with different wording and all 60 new short-budget manuals. That is 120 distinct interfaces. Use a parser for a fixed format like this. The test of Inkling is whether it can learn a reliable edit from smaller examples.
+
+Recount this deterministic control on CPU with `python3 agentmimic_tasks/surgery/manual_reader.py --out /tmp/manual-scores.jsonl`. Use a new output path for each run.
+
 ## Which examples were held out?
 
 | Split | Controllers | Manuals | Purpose |
