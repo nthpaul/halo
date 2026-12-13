@@ -4,6 +4,7 @@ from functools import cache
 
 from surgery_hw import HwItem, generate
 from surgery_hw_prompt import render
+from teach_edits import worked_example
 
 VARIANTS = ("standard", "example", "notes")
 
@@ -40,8 +41,6 @@ def as_notes(prompt: str) -> str:
 @cache
 def example() -> str:
     """First single-ankle linkage example from training seed 1, fixed independently of test outcomes."""
-    from teach_edits import worked_example  # noqa: PLC0415 - only the example condition loads the teacher
-
     item = next(it for it in generate(1, 100) if it.recipe == "synthetic:linkage" and len(it.source.joints) == 6)
     return (
         "Here is one solved example on a different, smaller controller.\n\n"

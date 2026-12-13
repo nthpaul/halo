@@ -45,7 +45,6 @@ def run(out: Path, inputs: Path, base: str, trained: str) -> dict:
                     for item, row in zip(items, batch, strict=True):
                         if row["item_id"] != item["item_id"] or row["finish_reason"] not in ("stop", "length"):
                             raise ValueError("inconsistent response")
-                        row.pop("reasoning", None)
                         if task != "diagnosis":
                             row["correct"] = row["finish_reason"] == "stop" and matches(task, item, row["content"])
                     (directory / f"seed{seed}.jsonl").write_bytes(encode(batch))

@@ -11,7 +11,6 @@ import logging
 import statistics
 import sys
 import time
-import urllib.request
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
@@ -27,6 +26,7 @@ import surgery_hw  # noqa: E402
 import surgery_hw_prompt  # noqa: E402
 import surgery_prompt  # noqa: E402
 import surgery_task  # noqa: E402
+from inkling_client import ask  # noqa: E402
 
 TASKS = {
     "retarget": (generate, Item.from_dict, render, score_completion),
@@ -50,31 +50,6 @@ EVAL_SEEDS = (1000, 1001, 1002)  # item seeds the evals use; no training item ma
 TRAIN_SEEDS = {"retarget": range(2001, 2013), "surgery": range(1, 9), "surgery_hw": range(1, 9), "gsm8k": range(0)}
 
 logger = logging.getLogger(__name__)
-
-
-def _ask(base_url: str, model: str, prompt: str, args: argparse.Namespace, request_seed: int) -> dict:
-    body = {
-        "model": model,
-        "messages": [{"role": "user", "content": prompt}],
-        "max_tokens": args.max_tokens,
-        "temperature": args.temperature,
-        "seed": request_seed,
-        "chat_template_kwargs": {"reasoning_effort": args.effort},
-    }
-    request = urllib.request.Request(
-        f"{base_url.rstrip('/')}/chat/completions",
-        data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {args.api_key}"},
-    )
-    with urllib.request.urlopen(request, timeout=args.request_timeout) as response:
-        data = json.load(response)
-    choice = data["choices"][0]
-    return {
-        "content": choice["message"].get("content") or "",
-        "reasoning": choice["message"].get("reasoning_content") or choice["message"].get("reasoning") or "",
-        "finish_reason": choice["finish_reason"],
-        "completion_tokens": data["usage"]["completion_tokens"],
-    }
 
 
 def _score(job: tuple[str, str, dict]) -> dict:
@@ -118,7 +93,15 @@ def main() -> None:
     start = time.monotonic()
     with ThreadPoolExecutor(args.concurrency) as pool:
         futures = [
-            pool.submit(_ask, args.base_url, args.model, render_item(item), args, args.seed * 1_000_003 + i)
+            pool.submit(
+                ask,
+                args.base_url,
+                args.model,
+                render_item(item),
+                args,
+                args.seed * 1_000_003 + i,
+                include_reasoning=True,
+            )
             for i, (item, _) in enumerate(jobs)
         ]
         answers = [future.result() for future in futures]

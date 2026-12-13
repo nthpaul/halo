@@ -12,7 +12,6 @@ import logging
 import os
 import signal
 import subprocess
-import sys
 import tempfile
 import time
 import urllib.error
@@ -21,11 +20,9 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 
+from inkling_client import ask
 from prompt_variants import VARIANTS, question
 from transfer import ITEM_SEED, MAX_TOKENS, RUN_SEEDS, compare, encode, problems, prompt_digest, score_batch, summarize
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "retarget"))
-from eval import _ask  # noqa: E402
 
 logger = logging.getLogger(__name__)
 URL = "http://127.0.0.1:8000/v1"
@@ -81,7 +78,7 @@ def sample(model: str, prompts: list[dict], seed: int, max_tokens: int, effort: 
     )
     with ThreadPoolExecutor(64) as pool:
         futures = [
-            pool.submit(_ask, URL, model, p["prompt"], args, seed * 1_000_003 + i) for i, p in enumerate(prompts)
+            pool.submit(ask, URL, model, p["prompt"], args, seed * 1_000_003 + i) for i, p in enumerate(prompts)
         ]
         return [
             {
