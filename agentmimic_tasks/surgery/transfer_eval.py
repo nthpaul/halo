@@ -10,6 +10,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import signal
 import subprocess
 import tempfile
@@ -31,7 +32,7 @@ BASE_REVISION = "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
 
 
 @contextmanager
-def serve(model: str, logfile: Path):
+def serve(model: str, logfile: Path, revision: str | None = None):
     """Start an isolated process group and verify which checkpoint answers on port 8000."""
     command = [
         "vllm", "serve", model, "--host", "127.0.0.1", "--port", "8000",
@@ -39,7 +40,9 @@ def serve(model: str, logfile: Path):
         "--max-model-len", "40960", "--reasoning-parser", "inkling", "--enable-prefix-caching",
     ]  # fmt: skip
     if model == BASE_MODEL:
-        command.extend(["--revision", BASE_REVISION, "--tokenizer-revision", BASE_REVISION])
+        revision = BASE_REVISION
+    if revision is not None:
+        command.extend(["--revision", revision, "--tokenizer-revision", revision])
     start = time.monotonic()
     with logfile.open("x") as log:
         server = subprocess.Popen(
@@ -121,6 +124,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("model")
+    parser.add_argument("--model-revision", help="full Hugging Face commit for the trained model and tokenizer")
     parser.add_argument("--baseline")
     parser.add_argument("--variant", choices=VARIANTS, default="standard")
     parser.add_argument("--seeds", nargs="+", type=int, default=list(RUN_SEEDS))
@@ -132,6 +136,10 @@ def main() -> None:
         parser.error("sampling seeds must be distinct and nonnegative")
     if args.model == args.baseline:
         parser.error("the two checkpoints must differ")
+    if args.model_revision is not None and (
+        args.model == BASE_MODEL or not re.fullmatch("[a-f0-9]{40}", args.model_revision)
+    ):
+        parser.error("expected a full commit for the trained model")
     items = problems(args.item_seed)
     digest = prompt_digest(items, args.variant)
     if args.prompts_sha256 and digest != args.prompts_sha256:
@@ -146,7 +154,11 @@ def main() -> None:
     arms = [(args.baseline, out / "base"), (args.model, out / "trained")] if args.baseline else [(args.model, out)]
     for model, arm in arms:
         arm.mkdir(exist_ok=True)
-        with serve(model, arm / "server.log"):
+        revision = args.model_revision if model == args.model else None
+        if model == BASE_MODEL:
+            revision = BASE_REVISION
+        logger.info("Serving %s at %s", model, revision or "default revision")
+        with serve(model, arm / "server.log", revision):
             batches = list(generate_arm(model, items, args.seeds, arm, args.variant))
         all_results = []
         for seed, rows in batches:
@@ -154,7 +166,13 @@ def main() -> None:
             all_results.extend(
                 score_batch(rows, items, seed, model, arm / f"seed{seed}", edits=edits, variant=args.variant)
             )
-        result = {"model": model, "variant": args.variant, "prompts_sha256": digest, **summarize(all_results)}
+        result = {
+            "model": model,
+            "revision": revision,
+            "variant": args.variant,
+            "prompts_sha256": digest,
+            **summarize(all_results),
+        }
         (arm / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     if args.baseline:
         identities = {"base": args.baseline, "trained": args.model}

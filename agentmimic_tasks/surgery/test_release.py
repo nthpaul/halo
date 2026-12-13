@@ -12,7 +12,7 @@ from zipfile import ZipFile
 import pytest
 from bundle import build_bundle
 from transfer import ITEM_SEED, problems, prompt_digest
-from transfer_eval import sample
+from transfer_eval import BASE_MODEL, BASE_REVISION, sample, serve
 
 
 def test_minimal_bundle_reproducible_and_standalone(tmp_path):
@@ -68,3 +68,25 @@ def test_request_seeds_and_no_private_content_in_transfer_rows(monkeypatch):
     rows = sample("local", inputs, 2, 32_000)
     assert [r["content"] for r in rows] == ["answer 0", "answer 1", "answer 2"]
     assert all("reasoning" not in r and "discard" not in json.dumps(r) for r in rows)
+
+
+@pytest.mark.parametrize(
+    ("model", "revision", "pin"),
+    [(BASE_MODEL, None, BASE_REVISION), ("team/model", "abcd" * 10, "abcd" * 10), ("local", None, None)],
+)
+def test_model_and_tokenizer_use_the_same_snapshot(monkeypatch, tmp_path, model, revision, pin):
+    class Started(Exception):
+        pass
+
+    def check_command(command, **kwargs):
+        assert command[:3] == ["vllm", "serve", model]
+        for flag in ("--revision", "--tokenizer-revision"):
+            if pin is None:
+                assert flag not in command
+            else:
+                assert command.count(flag) == 1 and command[command.index(flag) + 1] == pin
+        raise Started
+
+    monkeypatch.setattr(subprocess, "Popen", check_command)
+    with pytest.raises(Started), serve(model, tmp_path / "test.log", revision):
+        pytest.fail("server shouldn't start")

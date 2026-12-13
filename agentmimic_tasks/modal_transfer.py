@@ -43,7 +43,7 @@ results = modal.Volume.from_name("halo-transfer-results", create_if_missing=True
     block_network=True,
     timeout=6600,
 )
-def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes]) -> str:
+def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes], revision: str) -> str:
     out = Path("/results") / name
     out.mkdir()
     for file, data in input_data.items():
@@ -61,6 +61,8 @@ def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes]) -> 
     else:
         command = ["python3", str(SCRIPTS / "surgery/secondary.py"), model, "--baseline", BASE, "--inputs", "/tmp"]
         summary = out / "summary.json"
+    if revision:
+        command.extend(["--model-revision", revision])
     start = time.monotonic()
     subprocess.run(["nvidia-smi", "--query-gpu=name,uuid,memory.total", "--format=csv"], check=True)
     try:
@@ -72,14 +74,16 @@ def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes]) -> 
 
 
 @app.local_entrypoint()
-def main(model: str, name: str, mode: str = "primary", inputs: str = "") -> None:
+def main(model: str, name: str, mode: str = "primary", inputs: str = "", revision: str = "") -> None:
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", name):
         raise ValueError("invalid run name")
     if mode not in {"primary", "development", "secondary", "notes", "example"}:
         raise ValueError("expected primary, development, secondary, notes or example")
+    if revision and (mode == "development" or model == BASE or not re.fullmatch("[a-f0-9]{40}", revision)):
+        raise ValueError("expected a trained Hub model and commit for evaluation")
     data = {}
     if mode == "secondary":
         for stem in ("diagnosis", "math", "science", "tools"):
             file = Path(inputs, f"{stem}.jsonl")
             data[file.name] = file.read_bytes()
-    logger.info("%s", evaluate.remote(model, name, mode, data))
+    logger.info("%s", evaluate.remote(model, name, mode, data, revision))

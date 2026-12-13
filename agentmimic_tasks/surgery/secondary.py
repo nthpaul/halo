@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 from transfer import RUN_SEEDS, encode, paired, read_rows
-from transfer_eval import sample, serve
+from transfer_eval import BASE_MODEL, BASE_REVISION, sample, serve
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "general"))
 from retention import matches  # noqa: E402
@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 COUNTS = {"diagnosis": 72, "math": 200, "science": 100, "tools": 60}
 
 
-def run(out: Path, inputs: Path, base: str, trained: str) -> dict:
+def run(out: Path, inputs: Path, base: str, trained: str, revision: str | None = None) -> dict:
     if base == trained:
         raise ValueError("expected two checkpoints")
     out.mkdir(parents=True, exist_ok=True)
@@ -32,7 +32,10 @@ def run(out: Path, inputs: Path, base: str, trained: str) -> dict:
             raise ValueError(f"expected {count} distinct {task} cases")
         summary[task] = {"cases": count, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     for arm, model in (("base", base), ("trained", trained)):
-        with serve(model, out / f"{arm}.log"):
+        pin = revision if arm == "trained" else None
+        if model == BASE_MODEL:
+            pin = BASE_REVISION
+        with serve(model, out / f"{arm}.log", pin):
             for task, items in cases.items():
                 directory = out / task / arm
                 directory.mkdir(parents=True)
@@ -57,7 +60,7 @@ def run(out: Path, inputs: Path, base: str, trained: str) -> dict:
                         entry["correct"] = sum(row["correct"] for row in batch)
                     stats.append(entry)
                     logger.info("%s %s %s", arm, task, entry)
-                summary[task][arm] = {"model": model, "per_seed": stats}
+                summary[task][arm] = {"model": model, "revision": pin, "per_seed": stats}
     for task in set(COUNTS) - {"diagnosis"}:
         scores = {}
         for arm in ("base", "trained"):
@@ -75,8 +78,9 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model")
+    parser.add_argument("--model-revision", help="commit for the trained model and tokenizer")
     parser.add_argument("--baseline", required=True)
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    run(args.out, args.inputs, args.baseline, args.model)
+    run(args.out, args.inputs, args.baseline, args.model, args.model_revision)
