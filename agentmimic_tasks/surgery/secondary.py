@@ -1,4 +1,4 @@
-"""Run matched diagnosis and general-skill checks using frozen prompts. Diagnosis scoring is separate."""
+"""Run matched checks with frozen prompts. Grade diagnosis and IFEval in their own CPU environments."""
 
 import argparse
 import hashlib
@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from instruction_check import INPUT_DIGEST, PROMPTS
 from transfer import RUN_SEEDS, encode, paired, read_rows
 from transfer_eval import BASE_MODEL, BASE_REVISION, sample, serve
 
@@ -16,11 +17,16 @@ from retention import FIRST_MATH, gsm8k, matches  # noqa: E402
 
 logger = logging.getLogger(__name__)
 COUNTS = {"diagnosis": 72, "math": FIRST_MATH, "science": 100, "tools": 60}
+GRADED_SEPARATELY = {"diagnosis", "instructions"}
 
 
-def load_cases(inputs: Path, *, remaining_math: bool) -> tuple[dict, dict]:
+def load_cases(inputs: Path, *, remaining_math: bool, instructions: bool = False) -> tuple[dict, dict]:
+    if remaining_math and instructions:
+        raise ValueError("run the two follow-ups in separate jobs")
     cases, summary = {}, {}
     counts = {"math": gsm8k.SPLIT_SIZE - FIRST_MATH} if remaining_math else COUNTS
+    if instructions:
+        counts = {"instructions": PROMPTS}
     for task, count in counts.items():
         path = inputs / f"{task}.jsonl"
         cases[task] = read_rows(path)
@@ -31,18 +37,27 @@ def load_cases(inputs: Path, *, remaining_math: bool) -> tuple[dict, dict]:
             if [r["item_id"] for r in cases[task]] != [f"gsm8k-test-{i:04d}" for i in range(start, start + count)]:
                 raise ValueError("wrong GSM8K partition or order")
         summary[task] = {"cases": count, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        if task == "instructions" and summary[task]["sha256"] != INPUT_DIGEST:
+            raise ValueError("instruction prompt digest mismatch")
     return cases, summary
 
 
 def run(
-    out: Path, inputs: Path, base: str, trained: str, revision: str | None = None, *, remaining_math: bool = False
+    out: Path,
+    inputs: Path,
+    base: str,
+    trained: str,
+    revision: str | None = None,
+    *,
+    remaining_math: bool = False,
+    instructions: bool = False,
 ) -> dict:
     if base == trained:
         raise ValueError("expected two checkpoints")
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise ValueError("use a new output directory")
-    cases, summary = load_cases(inputs, remaining_math=remaining_math)
+    cases, summary = load_cases(inputs, remaining_math=remaining_math, instructions=instructions)
     for arm, model in (("base", base), ("trained", trained)):
         pin = revision if arm == "trained" else None
         if model == BASE_MODEL:
@@ -60,7 +75,7 @@ def run(
                     for item, row in zip(items, batch, strict=True):
                         if row["item_id"] != item["item_id"] or row["finish_reason"] not in ("stop", "length"):
                             raise ValueError("inconsistent response")
-                        if task != "diagnosis":
+                        if task not in GRADED_SEPARATELY:
                             row["correct"] = row["finish_reason"] == "stop" and matches(task, item, row["content"])
                     (directory / f"seed{seed}.jsonl").write_bytes(encode(batch))
                     entry = {
@@ -68,12 +83,12 @@ def run(
                         "truncated": sum(r["finish_reason"] == "length" for r in batch),
                         "mean_tokens": sum(r["completion_tokens"] for r in batch) / len(batch),
                     }
-                    if task != "diagnosis":
+                    if task not in GRADED_SEPARATELY:
                         entry["correct"] = sum(row["correct"] for row in batch)
                     stats.append(entry)
                     logger.info("%s %s %s", arm, task, entry)
                 summary[task][arm] = {"model": model, "revision": pin, "per_seed": stats}
-    for task in cases.keys() - {"diagnosis"}:
+    for task in cases.keys() - GRADED_SEPARATELY:
         scores = {}
         for arm in ("base", "trained"):
             batches = [read_rows(out / task / arm / f"seed{s}.jsonl") for s in RUN_SEEDS]
@@ -94,6 +109,16 @@ if __name__ == "__main__":
     parser.add_argument("--baseline", required=True)
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--remaining-math", action="store_true", help="evaluate only the remaining GSM8K test rows")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--remaining-math", action="store_true", help="evaluate only the remaining GSM8K test rows")
+    mode.add_argument("--instructions", action="store_true", help="sample only IFEval prompts")
     args = parser.parse_args()
-    run(args.out, args.inputs, args.baseline, args.model, args.model_revision, remaining_math=args.remaining_math)
+    run(
+        args.out,
+        args.inputs,
+        args.baseline,
+        args.model,
+        args.model_revision,
+        remaining_math=args.remaining_math,
+        instructions=args.instructions,
+    )

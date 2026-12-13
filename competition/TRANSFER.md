@@ -183,3 +183,41 @@ python3 "$kit/secondary.py" "${models[@]}" --inputs more --remaining-math --out 
 ```
 
 Pass `initial/diagnosis` as the answers directory when [scoring the resets](DIAGNOSIS.md#score-model-answers). The recordings stay in the simulation environment.
+
+### Following instructions outside the warehouse example
+
+The warehouse probe has just four operations. We added [IFEval](https://arxiv.org/abs/2311.07911) after seeing the first set of results. The [Google Research test](https://github.com/google-research/google-research/tree/4f8b1d34ffe4f6440b4ed5a14af16b22699e8546/instruction_following_eval) has 541 prompts containing 834 checkable instructions of 25 types. We used every prompt in order. A strict pass requires meeting every constraint on that prompt. The checker can verify features such as formatting and length. It cannot establish that the content is true.
+
+Only this supplementary check needs the external reference grader. Prepare the following files outside the repository with network access. Set `REF` to a fresh directory. The first script verifies the digest of both the original file and the complete set of prompts. The [Punkt data](https://github.com/nltk/nltk_data/tree/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/tokenizers) provide sentence boundaries for the English checks.
+
+```bash
+set -euo pipefail
+rev=4f8b1d34ffe4f6440b4ed5a14af16b22699e8546
+google="https://raw.githubusercontent.com/google-research/google-research/$rev/instruction_following_eval"
+dest="$REF/instruction_following_eval"
+mkdir -p "$dest/data" "$REF/tokenizers"
+for file in evaluation_lib.py instructions.py instructions_util.py instructions_registry.py data/input_data.jsonl; do
+  curl --fail --silent --show-error "$google/$file" --output "$dest/$file"
+done
+punkt=550b6625bcef1f2abff2ff770a5a0d272c9c6b2a
+curl --fail --silent --show-error "https://raw.githubusercontent.com/nltk/nltk_data/$punkt/packages/tokenizers/punkt_tab.zip" --output "$REF/punkt.zip"
+(cd "$REF" && echo 'e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106  punkt.zip' | sha256sum -c -)
+unzip -q "$REF/punkt.zip" 'punkt_tab/english/*' -d "$REF/tokenizers"
+python3 agentmimic_tasks/surgery/instruction_check.py "$dest/data/input_data.jsonl" "$REF/inputs"
+```
+
+Mount the inputs in the same offline inference environment as the other checks. As before, use the trained revision `REWIRE_SHA` from the main comparison. Each model sees only the prompt. Use a fresh output directory.
+
+```bash
+python3 agentmimic_tasks/surgery/secondary.py nthpaul/Inkling-2-Mini-Rewire \
+  --model-revision "$REWIRE_SHA" --baseline thinkingmachines/Inkling-2-Mini \
+  --inputs "$REF/inputs" --instructions --out "$ANSWERS"
+```
+
+For grading, use a separate CPU environment with Python 3.12, NumPy 2.4.6, NLTK 3.9.2, langdetect 1.0.9, immutabledict 4.2.2 and absl-py 2.3.1. The script sets the language detector and Python random seeds to zero. It hands the returned final text to the strict checker as-is and also counts passes that stopped normally. The unit for the paired interval is a whole prompt across all three seeds.
+
+```bash
+export NLTK_DATA="$REF" PYTHONPATH="$REF"
+python3 agentmimic_tasks/surgery/instruction_check.py \
+  "$REF/instruction_following_eval/data/input_data.jsonl" "$GRADES" --grade "$ANSWERS"
+```

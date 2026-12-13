@@ -65,6 +65,8 @@ def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes], rev
         command = ["python3", str(SCRIPTS / "surgery/secondary.py"), model, "--baseline", BASE, "--inputs", "/tmp"]
         if mode == "math":
             command.append("--remaining-math")
+        if mode == "instructions":
+            command.append("--instructions")
         summary = out / "summary.json"
     if revision:
         command.extend(["--model-revision", revision])
@@ -82,15 +84,15 @@ def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes], rev
 def main(model: str, name: str, mode: str = "primary", inputs: str = "", revision: str = "") -> None:
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", name):
         raise ValueError("invalid run name")
-    if mode not in {"primary", "development", "secondary", "notes", "example", "budget", "math"}:
-        raise ValueError("expected primary, development, secondary, notes, example, budget or math")
-    if mode in {"budget", "math"} and not revision:
+    if mode not in {"primary", "development", "secondary", "notes", "example", "budget", "math", "instructions"}:
+        raise ValueError("expected primary, development, secondary, notes, example, budget, math or instructions")
+    if mode in {"budget", "math", "instructions"} and not revision:
         raise ValueError(f"the {mode} comparison requires a pinned trained model")
     if revision and (mode == "development" or model == BASE or not re.fullmatch("[a-f0-9]{40}", revision)):
         raise ValueError("expected a trained Hub model and commit for evaluation")
     data = {}
-    if mode in {"secondary", "math"}:
-        for stem in ("math",) if mode == "math" else ("diagnosis", "math", "science", "tools"):
+    if mode in {"secondary", "math", "instructions"}:
+        for stem in ("diagnosis", "math", "science", "tools") if mode == "secondary" else (mode,):
             file = Path(inputs, f"{stem}.jsonl")
             data[file.name] = file.read_bytes()
     logger.info("%s", evaluate.remote(model, name, mode, data, revision))
