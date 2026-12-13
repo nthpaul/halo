@@ -12,7 +12,7 @@ from surgery_harness import score_completion
 from surgery_hw import generate, obs_size
 from surgery_hw_prompt import render
 from surgery_task import input_key
-from teach_edits import build, worked_example
+from teach_edits import build, source_items, worked_example
 from transfer import ITEM_SEED, check_batch, compare, encode, paired, problems, score_batch, summarize
 
 ITEMS = problems(ITEM_SEED, 3)
@@ -169,3 +169,17 @@ def test_variants_preserve_the_new_question_and_all_motor_data():
         assert f"Port {i} ({motor}): {counts} counts/rev, gear {gear:g}." in notes
     homes = [row for row in standard.splitlines() if ": home " in row]
     assert len(homes) == 12 and "\n".join(reversed(homes)) in notes
+
+
+def test_extra_examples_still_never_pair_ankles_or_use_the_g1():
+    items = source_items(extended=True)
+    assert len(items) == len({it.item_id for it in items}) == 630
+    assert {len(it.source.joints) for it in items} == set(range(6, 11))
+    for item in items:
+        assert item.network != "g1"
+        assert sum(name.endswith("_ankle_roll_joint") for name in item.target.joints) <= 1
+        assert sum(sum(v != 0 for v in row) > 1 for row in item.target.coupling) <= 2
+    for side in ("left", "right"):
+        item = next(it for it in items[150:] if f"{side}_ankle_roll_joint" in it.source.joints)
+        result = score_completion("\x60\x60\x60python\n" + worked_example(item) + "\n\x60\x60\x60", item)
+        assert result["error"] is None and result["score"] > 0.999

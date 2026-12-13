@@ -12,9 +12,10 @@ import logging
 from collections import Counter
 from pathlib import Path
 
-from surgery_hw import HwItem, generate
+import numpy as np
+from surgery_hw import HwItem, build_hw, generate
 from surgery_hw_prompt import render
-from surgery_task import STANCE, stock
+from surgery_task import LEGS, STANCE, stock
 
 logger = logging.getLogger(__name__)
 
@@ -112,30 +113,67 @@ def worked_example(item: HwItem) -> str:
     )
 
 
-def build() -> tuple[list[dict], list[dict]]:
+def extended_items() -> list[HwItem]:
+    """Vary the size and side independently. Each example has just one complete ankle."""
+    rng = np.random.default_rng(756431)
+    items = []
+    for index in range(480):
+        joints = (
+            LEGS["g1_left_leg"]
+            + [f"right_{j}_joint" for j in ("hip_pitch", "hip_roll", "hip_yaw", "knee")][: index % 5]
+        )
+        if index % 2:
+            joints = [
+                j.replace("left_", "right_") if j.startswith("left_") else j.replace("right_", "left_") for j in joints
+            ]
+            joints = [j for j in joints if j.startswith("left_")] + [j for j in joints if j.startswith("right_")]
+        network = str(rng.choice(["lstm-64-32", "lstm-32-32", "mlp-128-64", "mlp-64-64-32"]))
+        target = build_hw(joints, rng)
+        linked = any(sum(v != 0 for v in row) > 1 for row in target.coupling)
+        items.append(
+            HwItem(
+                f"one-ankle-{index:05d}",
+                "synthetic:linkage" if linked else "synthetic:direct",
+                network,
+                int(rng.integers(2**31)),
+                stock(joints),
+                target,
+            )
+        )
+    return items
+
+
+def source_items(extended: bool) -> list[HwItem]:
+    items = [
+        it
+        for seed in range(1, 5)
+        for it in generate(seed, 100)
+        if it.network != "g1" and len(it.source.joints) in (6, 10)
+    ]
+    return items + extended_items() if extended else items
+
+
+def build(extended: bool = False) -> tuple[list[dict], list[dict]]:
     train, provenance = [], []
-    for seed in range(1, 5):
-        for item in generate(seed, 100):
-            if item.network == "g1" or len(item.source.joints) not in (6, 10):
-                continue
-            prompt = render(item)
-            train.append(
-                {
-                    "messages": [
-                        {"role": "user", "content": prompt},
-                        {"role": "assistant", "content": f"```python\n{worked_example(item)}\n```"},
-                    ],
-                    "reasoning_effort": "low",
-                }
-            )
-            provenance.append(
-                {
-                    "id": item.item_id,
-                    "joints": len(item.source.joints),
-                    "recipe": item.recipe,
-                    "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
-                }
-            )
+    for item in source_items(extended):
+        prompt = render(item)
+        train.append(
+            {
+                "messages": [
+                    {"role": "user", "content": prompt},
+                    {"role": "assistant", "content": f"```python\n{worked_example(item)}\n```"},
+                ],
+                "reasoning_effort": "low",
+            }
+        )
+        provenance.append(
+            {
+                "id": item.item_id,
+                "joints": len(item.source.joints),
+                "recipe": item.recipe,
+                "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+            }
+        )
     if not train or len({r["prompt_sha256"] for r in provenance}) != len(train):
         raise ValueError("empty dataset or duplicate prompts")
     return train, provenance
@@ -145,8 +183,11 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
+    parser.add_argument(
+        "--extended", action="store_true", help="also show partial legs of both sides and 6 to 10 joints"
+    )
     args = parser.parse_args()
-    rows, source = build()
+    rows, source = build(args.extended)
     args.out.mkdir(parents=True, exist_ok=False)
     for name, data in (("train", rows), ("provenance", source)):
         (args.out / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in data))

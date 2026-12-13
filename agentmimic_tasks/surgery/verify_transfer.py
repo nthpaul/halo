@@ -7,20 +7,20 @@ import logging
 from functools import cache
 from pathlib import Path
 
-from build_transfer import EXACT, SEEDS, training_item
 from surgery_harness import score_completion
-from surgery_hw import generate
 from surgery_hw_prompt import render
+from teach_edits import source_items
+from transfer import THRESHOLD
 
 logger = logging.getLogger(__name__)
 
 
 @cache
 def training_items():
-    return {item.item_id: item for seed in SEEDS for item in generate(seed, 100) if training_item(item)}
+    return {item.item_id: item for item in source_items(extended=True)}
 
 
-def verify(path: Path) -> None:
+def verify(path: Path, *, expected_rows: int | None = None) -> None:
     seen = set()
     scores = []
     with (path / "train.jsonl").open() as train, (path / "provenance.jsonl").open() as source:
@@ -35,9 +35,11 @@ def verify(path: Path) -> None:
                 raise ValueError(f"{item.item_id}: wrong or repeated prompt")
             seen.add(prompt)
             result = score_completion(assistant["content"], item)
-            if result["error"] or not result["score"] > EXACT:
+            if result["error"] or not result["score"] > THRESHOLD:
                 raise ValueError(f"{item.item_id}: {result}")
             scores.append(result["score"])
+    if expected_rows is not None and len(scores) != expected_rows:
+        raise ValueError(f"expected {expected_rows} verified training examples, got {len(scores)}")
     logger.info("%d unique prompts, minimum score %.10f", len(scores), min(scores))
 
 
@@ -45,4 +47,6 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    verify(parser.parse_args().directory)
+    parser.add_argument("--rows", type=int)
+    args = parser.parse_args()
+    verify(args.directory, expected_rows=args.rows)
