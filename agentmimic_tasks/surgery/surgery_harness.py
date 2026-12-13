@@ -3,6 +3,7 @@
 import json
 import re
 import subprocess
+from pathlib import Path
 
 import numpy as np
 from answer_sandbox import refusal, run_isolated
@@ -40,7 +41,9 @@ def extract_code(completion: str) -> str | None:
     return blocks[-1] if blocks else None
 
 
-def score_completion(completion_text: str, item: Item | HwItem, timeout: float = TIMEOUT_SECONDS) -> dict:
+def score_completion(
+    completion_text: str, item: Item | HwItem, timeout: float = TIMEOUT_SECONDS, *, edit_path: Path | None = None
+) -> dict:
     """{"score": float in [0, 1], "error": str | None} for one completion on one item."""
     code = extract_code(completion_text)
     if code is None:
@@ -64,5 +67,9 @@ def score_completion(completion_text: str, item: Item | HwItem, timeout: float =
         edited = {k: np.asarray(v, dtype=np.float64) for k, v in reply["weights"].items()}
     except ValueError as exc:
         return {"score": 0.0, "error": f"ragged array: {exc}"}
+    if not all(np.isfinite(v).all() for v in edited.values()):
+        return {"score": 0.0, "error": "nonfinite weights"}
     score, error = item.score(edited, weights)
+    if edit_path is not None and error is None:
+        np.savez(edit_path, **edited)
     return {"score": score, "error": error}

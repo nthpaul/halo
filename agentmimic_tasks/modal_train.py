@@ -53,6 +53,11 @@ def _run(command: list[str], log_path: Path) -> int:
 
 @app.function(image=image, gpu="H200", volumes={"/mnt/halo": volume}, timeout=6 * 3600)
 def train(config_yaml: str, data_jsonl: str, name: str) -> int:
+    subprocess.run(["df", "-h", str(RUNS)], check=True)
+    subprocess.run(["free", "-h"], check=True)
+    subprocess.run(["nvidia-smi", "--query-gpu=name,memory.free,utilization.gpu", "--format=csv"], check=True)
+    if (RUNS / "checkpoints" / name).exists():
+        raise FileExistsError(f"checkpoint directory already exists: {name}")
     for sub in ("tmp", "data", "configs", "checkpoints", "logs"):
         (RUNS / sub).mkdir(parents=True, exist_ok=True)
     data_path = RUNS / "data" / f"{name}.jsonl"
