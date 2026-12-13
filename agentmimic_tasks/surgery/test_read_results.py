@@ -1,13 +1,65 @@
 """Check the small results file without running a model or executing generated code."""
 
 import hashlib
+import json
 
 import pytest
+import read_results
 from prompt_variants import question
 from read_results import analyze, compact
-from transfer import ITEM_SEED, RUN_SEEDS, problems
+from transfer import ITEM_SEED, RUN_SEEDS, encode, problems
 
 ITEMS = problems(ITEM_SEED, 3)
+
+
+@pytest.mark.parametrize("variant", ["mixed", "example"])
+def test_pack_and_recount_fresh_cases_without_text(tmp_path, variant, capsys):
+    items = problems(32108)
+    run = tmp_path / "trial"
+    run.mkdir()
+    (run / "items.jsonl").write_bytes(encode([item.to_dict() for item in items]))
+    for arm in ["base"] if variant == "example" else ["base", "trained"]:
+        for seed in RUN_SEEDS:
+            answers = (run if variant == "example" else run / arm) / f"seed{seed}" / "answers.jsonl"
+            answers.parent.mkdir(parents=True)
+            batch = [
+                {
+                    "item_id": item.item_id,
+                    "seed": seed,
+                    "request_seed": seed * 1_000_003 + i,
+                    "recipe": item.recipe,
+                    "prompt_sha256": hashlib.sha256(question(item, variant).encode()).hexdigest(),
+                    "error": "private details" if i == 0 else None,
+                    "content": "private text",
+                    "score": int(i != 0),
+                    "finish_reason": "stop",
+                    "completion_tokens": 10,
+                }
+                for i, item in enumerate(items)
+            ]
+            answers.write_bytes(encode(batch))
+    log = tmp_path / "compact.jsonl"
+    args = [str(log), "--variant", variant, "--item-seed", "32108"]
+    source = ["--from-run", str(run)]
+    with pytest.raises(ValueError, match="manual"):
+        read_results.main([*args[:-1], "32109", *source])
+    assert not log.exists()
+    read_results.main([*args, *source])
+    original = log.read_bytes()
+    assert b"private" not in original
+    expected = json.loads(capsys.readouterr().out)
+    assert expected["base"]["errors"] == 3 and expected["base"]["passed"] == 177
+    assert ("trained" in expected) == (variant == "mixed")
+    read_results.main(args)
+    assert json.loads(capsys.readouterr().out) == expected
+    with pytest.raises(FileExistsError):
+        read_results.main([*args, *source])
+    assert log.read_bytes() == original
+    answers.write_bytes(encode(batch[:-1]))
+    bad = tmp_path / "incomplete.jsonl"
+    with pytest.raises(ValueError, match="every case"):
+        read_results.main([str(bad), *args[1:], *source])
+    assert not bad.exists()
 
 
 def logs():

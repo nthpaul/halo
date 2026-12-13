@@ -1,4 +1,4 @@
-"""Recount public trial logs on CPU. This reads scores, never programs or model weights."""
+"""Recount public trial logs on CPU or extract them from a scored run. Never execute an answer."""
 
 import argparse
 import hashlib
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 from prompt_variants import VARIANTS, question
-from transfer import ITEM_SEED, MAX_TOKENS, RUN_SEEDS, THRESHOLD, paired, problems, read_rows, summarize
+from transfer import ITEM_SEED, MAX_TOKENS, RUN_SEEDS, THRESHOLD, encode, paired, problems, read_rows, summarize
 
 
 def compact(arm, row):
@@ -90,11 +90,32 @@ def analyze_prompts(rows, items, arms, prompts, max_tokens):
     return report
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("log", type=Path)
     parser.add_argument("--variant", choices=VARIANTS, default="standard")
-    args = parser.parse_args()
+    parser.add_argument("--item-seed", type=int, default=ITEM_SEED)
+    parser.add_argument("--from-run", type=Path, help="extract a new compact log from the full scored run")
+    args = parser.parse_args(argv)
     labels = ("base",) if args.variant == "example" else ("base", "trained")
-    result = analyze(read_rows(args.log), problems(ITEM_SEED), labels, args.variant)
+    items = problems(args.item_seed)
+    if args.from_run is None:
+        rows = read_rows(args.log)
+    else:
+        if (args.from_run / "items.jsonl").read_bytes() != encode([item.to_dict() for item in items]):
+            raise ValueError("saved manuals differ from requested draw")
+        rows = []
+        for arm in labels:
+            folder = args.from_run if args.variant == "example" else args.from_run / arm
+            for seed in RUN_SEEDS:
+                batch = read_rows(folder / f"seed{seed}" / "answers.jsonl")
+                rows.extend(compact(arm, r) for r in batch)
+    result = analyze(rows, items, labels, args.variant)
+    if args.from_run is not None:
+        with args.log.open("xb") as f:
+            f.write(encode(rows))
     print(json.dumps(result, indent=2))  # noqa: T201
+
+
+if __name__ == "__main__":
+    main()
