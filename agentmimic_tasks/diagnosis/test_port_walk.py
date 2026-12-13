@@ -143,3 +143,39 @@ def test_only_fault_sensors_are_restricted_to_velocity_channels(robot):
     ]:
         with pytest.raises(ValueError):
             plant.record(None, {}, robot, 0, fault, fix)
+
+
+@pytest.mark.parametrize(("kind", "ticks"), [("motor", 10), ("sensor", 25)])
+def test_delayed_compensation_keeps_the_decision_prefix(scene, robot, weights, monkeypatch, kind, ticks):
+    index = 1 if kind == "motor" else robot.slices()["motor_vel"].start + 1
+    label = f"{kind} {index}"
+    _, x, u = plant.record(scene, weights, robot, 21, label, push=-0.4)
+    measured, sent = [], []
+    observe, command = hw.observe_hw, hw.targets_hw
+
+    def read(*args):
+        value = observe(*args)
+        measured.append(value.copy())
+        return value
+
+    def write(body, action):
+        sent.append(action.copy())
+        return command(body, action)
+
+    monkeypatch.setattr(hw, "observe_hw", read)
+    monkeypatch.setattr(hw, "targets_hw", write)
+    _, data, requests = plant.record(scene, weights, robot, 21, label, label, push=-0.4, after=ticks)
+    assert len(data) > ticks
+    np.testing.assert_array_equal(data[:ticks], x[:ticks])
+    np.testing.assert_array_equal(requests[:ticks], u[:ticks])
+    expected = np.array(sent if kind == "motor" else measured)
+    assert np.all(expected[[ticks - 1, ticks], index] != 0)
+    expected[:ticks, index] *= -1
+    np.testing.assert_array_equal(requests if kind == "motor" else data, expected)
+    np.testing.assert_array_equal(data[1:, robot.slices()["last_action"]], requests[:-1])
+
+
+@pytest.mark.parametrize("after", [-1, False, 1.5])
+def test_delay_uses_whole_control_ticks(robot, after):
+    with pytest.raises(ValueError, match="ticks"):
+        plant.record(None, {}, robot, 0, "healthy", after=after)

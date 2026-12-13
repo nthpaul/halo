@@ -37,13 +37,17 @@ def _signs(robot, fault, fix):
     return motor, sensor
 
 
-def record(scene, weights, robot, seed, fault, fix="healthy", push=0, frames=None):
+def record(scene, weights, robot, seed, fault, fix="healthy", push=0, frames=None, *, after=0):
     """Return the rollout, raw policy inputs and requested actions through the first fall or five seconds.
 
-    Faults and fixes act from the first request. The optional signed push in N s/kg starts just after
-    the 0.40 s observation. Count only intervals integrated before the recording stopped.
+    The fault starts at tick one. Apply any fix after the specified number of observation/request
+    pairs, from tick one by default. The signed push in N s/kg starts just after the 0.40 s
+    observation. Count only intervals integrated before the recording stopped.
     """
-    motor, sensor = _signs(robot, fault, fix)
+    if type(after) is not int or after < 0:
+        raise ValueError("expected a nonnegative number of whole control ticks")
+    compensated = _signs(robot, fault, fix)
+    motor, sensor = _signs(robot, fault, "healthy")
     if push not in (-0.4, 0, 0.4) or scene.opt.timestep != SIM_DT:
         raise ValueError("expected a signed push of 0 or ±0.4 N s/kg and a 2 ms physics step")
     observations, actions = [], []
@@ -53,7 +57,9 @@ def record(scene, weights, robot, seed, fault, fix="healthy", push=0, frames=Non
         force = push * mujoco.mj_getTotalmass(scene) / (PUSH_WIDTH * DECIMATION * SIM_DT)
 
     def read(data, last, t):
-        nonlocal push_ticks
+        nonlocal push_ticks, motor, sensor
+        if len(observations) == after:
+            motor, sensor = compensated
         sample = hw.observe_hw(robot, physical_state(data, t), last, HW_EXTRA) * sensor
         observations.append(sample.copy())
         if push:
