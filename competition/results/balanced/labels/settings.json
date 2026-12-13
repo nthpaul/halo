@@ -1,0 +1,61 @@
+{
+  "batches": [
+    {
+      "arm": "familiar",
+      "seconds": 49.47981083500002,
+      "seed": 0
+    },
+    {
+      "arm": "swapped",
+      "seconds": 39.131368176000024,
+      "seed": 0
+    },
+    {
+      "arm": "codes",
+      "seconds": 39.397960479000005,
+      "seed": 0
+    },
+    {
+      "arm": "swapped",
+      "seconds": 36.75298399799999,
+      "seed": 1
+    },
+    {
+      "arm": "codes",
+      "seconds": 36.003179870999986,
+      "seed": 1
+    },
+    {
+      "arm": "familiar",
+      "seconds": 37.699550185999954,
+      "seed": 1
+    },
+    {
+      "arm": "codes",
+      "seconds": 35.212975228999994,
+      "seed": 2
+    },
+    {
+      "arm": "familiar",
+      "seconds": 38.252831231000016,
+      "seed": 2
+    },
+    {
+      "arm": "swapped",
+      "seconds": 36.45587716800003,
+      "seed": 2
+    }
+  ],
+  "item_seed": 32107,
+  "max_tokens": 4096,
+  "model": "nthpaul/Inkling-2-Mini-Rewire-By-Name",
+  "prompts_sha256": "a2f06ef2029c503f3f225e055fcbd56bf1944f778fb2978e10ff9d82add1c8ea",
+  "reasoning_effort": "low",
+  "revision": "9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "temperature": 1.0
+}

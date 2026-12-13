@@ -1,0 +1,94 @@
+{
+  "sentences": {
+    "all_weights": {
+      "both": 0,
+      "neither": 22,
+      "original": 19,
+      "reversed": 0
+    },
+    "attempts": 180,
+    "input_bias": {
+      "both": 0,
+      "neither": 2,
+      "original": 39,
+      "reversed": 0
+    },
+    "missing": 139,
+    "output": {
+      "both": 0,
+      "neither": 7,
+      "original": 34,
+      "reversed": 0
+    },
+    "usable": 41
+  },
+  "sentences_reversed": {
+    "all_weights": {
+      "both": 0,
+      "neither": 35,
+      "original": 0,
+      "reversed": 9
+    },
+    "attempts": 180,
+    "input_bias": {
+      "both": 0,
+      "neither": 1,
+      "original": 0,
+      "reversed": 43
+    },
+    "missing": 136,
+    "output": {
+      "both": 0,
+      "neither": 7,
+      "original": 0,
+      "reversed": 37
+    },
+    "usable": 44
+  },
+  "table": {
+    "all_weights": {
+      "both": 0,
+      "neither": 3,
+      "original": 140,
+      "reversed": 0
+    },
+    "attempts": 180,
+    "input_bias": {
+      "both": 0,
+      "neither": 3,
+      "original": 140,
+      "reversed": 0
+    },
+    "missing": 37,
+    "output": {
+      "both": 0,
+      "neither": 0,
+      "original": 143,
+      "reversed": 0
+    },
+    "usable": 143
+  },
+  "table_reversed": {
+    "all_weights": {
+      "both": 0,
+      "neither": 5,
+      "original": 0,
+      "reversed": 129
+    },
+    "attempts": 180,
+    "input_bias": {
+      "both": 0,
+      "neither": 1,
+      "original": 0,
+      "reversed": 133
+    },
+    "missing": 46,
+    "output": {
+      "both": 0,
+      "neither": 1,
+      "original": 0,
+      "reversed": 133
+    },
+    "usable": 134
+  }
+}

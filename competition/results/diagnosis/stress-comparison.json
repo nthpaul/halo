@@ -1,0 +1,18 @@
+{
+  "ci95": {
+    "fall_rate_change": [
+      -0.075,
+      -0.03333333333333333
+    ],
+    "walk_rate_change": [
+      0.044444444444444446,
+      0.09166666666666666
+    ]
+  },
+  "falls": 0,
+  "lost": 0,
+  "new_falls": 0,
+  "prevented": 19,
+  "restored": 24,
+  "walks": 360
+}

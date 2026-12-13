@@ -1,0 +1,30 @@
+{
+  "commit": "22e87e586a97b94d020a3585637473a199017ccb",
+  "evaluator_sources": {
+    "APACHE-2.0.txt": "87a3f091ec773f0f8bae6652cfe07cbc3c2167a774c955b4275de01eaeafeaaa",
+    "agentmimic_tasks/controller/LICENSE.txt": "f3eda608dccf548275c20b8a97bcf78348c75b0385cd979bb12dd411ac6e38ef",
+    "agentmimic_tasks/controller/g1_policy_weights.npz": "105075f0bd08313309c743e260a054cd910cdb4f0039c26b9c6bf76c5be52da2",
+    "agentmimic_tasks/surgery/answer_sandbox.py": "85425f560b804313af8ad159bd08910a8b1fc06f7fa66959405119dc276c7771",
+    "agentmimic_tasks/surgery/inkling_client.py": "2f32a719e9a005662136ab82b09886f0a9afae26bf862ffab3f5cc4ed05bbd17",
+    "agentmimic_tasks/surgery/layout_challenge.py": "b38263bde16c99cf01a15adc721882fd84f809f436c141a91bf8646e08567496",
+    "agentmimic_tasks/surgery/prompt_variants.py": "043f5fde95795d33694eb37e374ba76c71871db9123aa5ae62b6ad5d26c0cc08",
+    "agentmimic_tasks/surgery/surgery_harness.py": "85d2dd9565002c7dd1e828ff735df9a07659b3e8613c581652ff85d5297f041c",
+    "agentmimic_tasks/surgery/surgery_hw.py": "2d108850a3fd572710cc5fbdeb66b5e917119ad48f9fbee4ad3a53cd6215a8fb",
+    "agentmimic_tasks/surgery/surgery_hw_prompt.py": "c2ceb9bfe4eae9dc356e35d333eebdafc054042437809dd3973a19a831d00994",
+    "agentmimic_tasks/surgery/surgery_prompt.py": "19c61064e4b838633ede52416da00ca1a9de7d0693dfa2cbb084ab4049b1aff3",
+    "agentmimic_tasks/surgery/surgery_task.py": "7bedf43cd75ef859215fcdabee8007de33f301c463357dda27166ae883093b9c",
+    "agentmimic_tasks/surgery/teach_edits.py": "453634dbafeac0d70af45a82cab9a6fd514646ba591dfad3e4e23d078fe410a4",
+    "agentmimic_tasks/surgery/transfer.py": "99505b42949244ab61ba201d914cd5fe1fa8a24818ecb3cc23acb880d7cc10b5",
+    "agentmimic_tasks/surgery/transfer_eval.py": "171688eb20e2562224fe506ed601adfdaa537397e8ba2ad1cabaca6926daddce"
+  },
+  "training_sources": {
+    "agentmimic_tasks/configs/mini-transfer-sft.yaml": "a9faf426723bcca690b1ed67c795e0378856e7645b39fe6e7caebb66b486adfb",
+    "agentmimic_tasks/modal_train.py": "1935b7be1453a236ce927f56c97c618af6f790bbbbeadad9269c0fb4bb04f1a1",
+    "agentmimic_tasks/surgery/by_name.py": "5ed6b0fa02614ef0093a8b2dce72a9579a2a6dc3c6ba3f7d33590bf7d575755e",
+    "agentmimic_tasks/surgery/logic_first.py": "ffce86f746b674b47a435c9ce1f09fda0daa175e323c9ee3c167f92111873424",
+    "agentmimic_tasks/surgery/surgery_hw.py": "2d108850a3fd572710cc5fbdeb66b5e917119ad48f9fbee4ad3a53cd6215a8fb",
+    "agentmimic_tasks/surgery/surgery_hw_prompt.py": "c2ceb9bfe4eae9dc356e35d333eebdafc054042437809dd3973a19a831d00994",
+    "agentmimic_tasks/surgery/teach_edits.py": "453634dbafeac0d70af45a82cab9a6fd514646ba591dfad3e4e23d078fe410a4",
+    "agentmimic_tasks/surgery/verify_transfer.py": "f56a5a47ffb8145df2fae027b062d9e90d549049aa8e7300e3a8020330f18d9b"
+  }
+}

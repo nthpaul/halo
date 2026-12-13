@@ -1,0 +1,252 @@
+{
+  "arms": {
+    "base": {
+      "first": {
+        "all_three": 0,
+        "attempts": 60,
+        "manuals": 60,
+        "no_edit": 60,
+        "status": {
+          "fell": 0,
+          "invalid": 0,
+          "missing": 180,
+          "short": 0,
+          "unstable": 0,
+          "walked": 0
+        },
+        "total": 180,
+        "walk_rate": 0.0,
+        "walked": 0
+      },
+      "retry": {
+        "all_three": 0,
+        "attempts": 180,
+        "manuals": 60,
+        "no_edit": 60,
+        "status": {
+          "fell": 0,
+          "invalid": 0,
+          "missing": 180,
+          "short": 0,
+          "unstable": 0,
+          "walked": 0
+        },
+        "total": 180,
+        "walk_rate": 0.0,
+        "walked": 0
+      }
+    },
+    "example": {
+      "first": {
+        "all_three": 0,
+        "attempts": 60,
+        "manuals": 60,
+        "no_edit": 60,
+        "status": {
+          "fell": 0,
+          "invalid": 0,
+          "missing": 180,
+          "short": 0,
+          "unstable": 0,
+          "walked": 0
+        },
+        "total": 180,
+        "walk_rate": 0.0,
+        "walked": 0
+      },
+      "retry": {
+        "all_three": 0,
+        "attempts": 180,
+        "manuals": 60,
+        "no_edit": 60,
+        "status": {
+          "fell": 0,
+          "invalid": 0,
+          "missing": 180,
+          "short": 0,
+          "unstable": 0,
+          "walked": 0
+        },
+        "total": 180,
+        "walk_rate": 0.0,
+        "walked": 0
+      }
+    },
+    "trained": {
+      "first": {
+        "all_three": 45,
+        "attempts": 60,
+        "manuals": 60,
+        "no_edit": 15,
+        "status": {
+          "fell": 0,
+          "invalid": 0,
+          "missing": 45,
+          "short": 0,
+          "unstable": 0,
+          "walked": 135
+        },
+        "total": 180,
+        "walk_rate": 0.75,
+        "walked": 135
+      },
+      "retry": {
+        "all_three": 60,
+        "attempts": 76,
+        "manuals": 60,
+        "no_edit": 0,
+        "status": {
+          "fell": 0,
+          "invalid": 0,
+          "missing": 0,
+          "short": 0,
+          "unstable": 0,
+          "walked": 180
+        },
+        "total": 180,
+        "walk_rate": 1.0,
+        "walked": 180
+      }
+    }
+  },
+  "comparison": "budget",
+  "contrasts": {
+    "trained_minus_base": {
+      "first": {
+        "all_three": {
+          "delta_pp": 75.0,
+          "interval_95_pp": [
+            63.33333333333333,
+            85.0
+          ],
+          "problems_down": 0,
+          "problems_tied": 15,
+          "problems_up": 45
+        },
+        "delta_pp": 75.0,
+        "interval_95_pp": [
+          63.33333333333333,
+          85.0
+        ],
+        "problems_down": 0,
+        "problems_tied": 15,
+        "problems_up": 45
+      },
+      "retry": {
+        "all_three": {
+          "delta_pp": 100.0,
+          "interval_95_pp": [
+            100.0,
+            100.0
+          ],
+          "problems_down": 0,
+          "problems_tied": 0,
+          "problems_up": 60
+        },
+        "delta_pp": 100.0,
+        "interval_95_pp": [
+          100.0,
+          100.0
+        ],
+        "problems_down": 0,
+        "problems_tied": 0,
+        "problems_up": 60
+      }
+    },
+    "trained_minus_example": {
+      "first": {
+        "all_three": {
+          "delta_pp": 75.0,
+          "interval_95_pp": [
+            63.33333333333333,
+            85.0
+          ],
+          "problems_down": 0,
+          "problems_tied": 15,
+          "problems_up": 45
+        },
+        "delta_pp": 75.0,
+        "interval_95_pp": [
+          63.33333333333333,
+          85.0
+        ],
+        "problems_down": 0,
+        "problems_tied": 15,
+        "problems_up": 45
+      },
+      "retry": {
+        "all_three": {
+          "delta_pp": 100.0,
+          "interval_95_pp": [
+            100.0,
+            100.0
+          ],
+          "problems_down": 0,
+          "problems_tied": 0,
+          "problems_up": 60
+        },
+        "delta_pp": 100.0,
+        "interval_95_pp": [
+          100.0,
+          100.0
+        ],
+        "problems_down": 0,
+        "problems_tied": 0,
+        "problems_up": 60
+      }
+    }
+  },
+  "controls": {
+    "reference": {
+      "all_three": 60,
+      "attempts": 60,
+      "manuals": 60,
+      "no_edit": 0,
+      "status": {
+        "fell": 0,
+        "invalid": 0,
+        "missing": 0,
+        "short": 0,
+        "unstable": 0,
+        "walked": 180
+      },
+      "total": 180,
+      "walk_rate": 1.0,
+      "walked": 180
+    },
+    "rewired": {
+      "all_three": 0,
+      "attempts": 60,
+      "manuals": 60,
+      "no_edit": 0,
+      "status": {
+        "fell": 180,
+        "invalid": 0,
+        "missing": 0,
+        "short": 0,
+        "unstable": 0,
+        "walked": 0
+      },
+      "total": 180,
+      "walk_rate": 0.0,
+      "walked": 0
+    },
+    "stock": {
+      "all_three": 60,
+      "attempts": 60,
+      "manuals": 60,
+      "no_edit": 0,
+      "status": {
+        "fell": 0,
+        "invalid": 0,
+        "missing": 0,
+        "short": 0,
+        "unstable": 0,
+        "walked": 180
+      },
+      "total": 180,
+      "walk_rate": 1.0,
+      "walked": 180
+    }
+  }
+}

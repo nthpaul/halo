@@ -1,0 +1,350 @@
+{
+  "arms": {
+    "table": {
+      "attempts": 180,
+      "launched": 160,
+      "no_launch": 20,
+      "walked": 160,
+      "fell": 0,
+      "short": 0,
+      "unstable": 0,
+      "walk_rate": 0.8888888888888888,
+      "conditional_walk_rate": 1.0,
+      "median_fall_s": null,
+      "command_passed": 160,
+      "passed_but_did_not_walk": 0,
+      "walked_but_did_not_pass": 0,
+      "by_all_weights": {
+        "neither": {
+          "attempts": 0,
+          "launched": 0,
+          "no_launch": 0,
+          "walked": 0,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": null,
+          "conditional_walk_rate": null,
+          "median_fall_s": null
+        },
+        "original": {
+          "attempts": 160,
+          "launched": 160,
+          "no_launch": 0,
+          "walked": 160,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": 1.0,
+          "conditional_walk_rate": 1.0,
+          "median_fall_s": null
+        },
+        "reversed": {
+          "attempts": 0,
+          "launched": 0,
+          "no_launch": 0,
+          "walked": 0,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": null,
+          "conditional_walk_rate": null,
+          "median_fall_s": null
+        },
+        "both": {
+          "attempts": 0,
+          "launched": 0,
+          "no_launch": 0,
+          "walked": 0,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": null,
+          "conditional_walk_rate": null,
+          "median_fall_s": null
+        }
+      }
+    },
+    "table_reversed": {
+      "attempts": 180,
+      "launched": 157,
+      "no_launch": 23,
+      "walked": 155,
+      "fell": 2,
+      "short": 0,
+      "unstable": 0,
+      "walk_rate": 0.8611111111111112,
+      "conditional_walk_rate": 0.9872611464968153,
+      "median_fall_s": 1.29,
+      "command_passed": 155,
+      "passed_but_did_not_walk": 0,
+      "walked_but_did_not_pass": 0,
+      "by_all_weights": {
+        "neither": {
+          "attempts": 2,
+          "launched": 2,
+          "no_launch": 0,
+          "walked": 0,
+          "fell": 2,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": 0.0,
+          "conditional_walk_rate": 0.0,
+          "median_fall_s": 1.29
+        },
+        "original": {
+          "attempts": 155,
+          "launched": 155,
+          "no_launch": 0,
+          "walked": 155,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": 1.0,
+          "conditional_walk_rate": 1.0,
+          "median_fall_s": null
+        },
+        "reversed": {
+          "attempts": 0,
+          "launched": 0,
+          "no_launch": 0,
+          "walked": 0,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": null,
+          "conditional_walk_rate": null,
+          "median_fall_s": null
+        },
+        "both": {
+          "attempts": 0,
+          "launched": 0,
+          "no_launch": 0,
+          "walked": 0,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": null,
+          "conditional_walk_rate": null,
+          "median_fall_s": null
+        }
+      }
+    },
+    "sentences": {
+      "attempts": 180,
+      "launched": 167,
+      "no_launch": 13,
+      "walked": 161,
+      "fell": 6,
+      "short": 0,
+      "unstable": 0,
+      "walk_rate": 0.8944444444444445,
+      "conditional_walk_rate": 0.9640718562874252,
+      "median_fall_s": 0.84,
+      "command_passed": 161,
+      "passed_but_did_not_walk": 0,
+      "walked_but_did_not_pass": 0,
+      "by_all_weights": {
+        "neither": {
+          "attempts": 6,
+          "launched": 6,
+          "no_launch": 0,
+          "walked": 0,
+          "fell": 6,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": 0.0,
+          "conditional_walk_rate": 0.0,
+          "median_fall_s": 0.84
+        },
+        "original": {
+          "attempts": 161,
+          "launched": 161,
+          "no_launch": 0,
+          "walked": 161,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": 1.0,
+          "conditional_walk_rate": 1.0,
+          "median_fall_s": null
+        },
+        "reversed": {
+          "attempts": 0,
+          "launched": 0,
+          "no_launch": 0,
+          "walked": 0,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": null,
+          "conditional_walk_rate": null,
+          "median_fall_s": null
+        },
+        "both": {
+          "attempts": 0,
+          "launched": 0,
+          "no_launch": 0,
+          "walked": 0,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": null,
+          "conditional_walk_rate": null,
+          "median_fall_s": null
+        }
+      }
+    },
+    "sentences_reversed": {
+      "attempts": 180,
+      "launched": 161,
+      "no_launch": 19,
+      "walked": 157,
+      "fell": 4,
+      "short": 0,
+      "unstable": 0,
+      "walk_rate": 0.8722222222222222,
+      "conditional_walk_rate": 0.9751552795031055,
+      "median_fall_s": 0.95,
+      "command_passed": 155,
+      "passed_but_did_not_walk": 0,
+      "walked_but_did_not_pass": 2,
+      "by_all_weights": {
+        "neither": {
+          "attempts": 6,
+          "launched": 6,
+          "no_launch": 0,
+          "walked": 2,
+          "fell": 4,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": 0.3333333333333333,
+          "conditional_walk_rate": 0.3333333333333333,
+          "median_fall_s": 0.95
+        },
+        "original": {
+          "attempts": 155,
+          "launched": 155,
+          "no_launch": 0,
+          "walked": 155,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": 1.0,
+          "conditional_walk_rate": 1.0,
+          "median_fall_s": null
+        },
+        "reversed": {
+          "attempts": 0,
+          "launched": 0,
+          "no_launch": 0,
+          "walked": 0,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": null,
+          "conditional_walk_rate": null,
+          "median_fall_s": null
+        },
+        "both": {
+          "attempts": 0,
+          "launched": 0,
+          "no_launch": 0,
+          "walked": 0,
+          "fell": 0,
+          "short": 0,
+          "unstable": 0,
+          "walk_rate": null,
+          "conditional_walk_rate": null,
+          "median_fall_s": null
+        }
+      }
+    }
+  },
+  "walk_rate_changes": {
+    "reverse_in_table": {
+      "delta": -0.027777777777777776,
+      "interval_95": [
+        -0.08888888888888886,
+        0.033333333333333326
+      ],
+      "problems_up": 8,
+      "problems_down": 12,
+      "problems_tied": 40
+    },
+    "reverse_in_sentences": {
+      "delta": -0.022222222222222223,
+      "interval_95": [
+        -0.07777777777777778,
+        0.03333333333333333
+      ],
+      "problems_up": 8,
+      "problems_down": 11,
+      "problems_tied": 41
+    },
+    "sentences_in_order": {
+      "delta": 0.0055555555555555575,
+      "interval_95": [
+        -0.05555555555555555,
+        0.06666666666666667
+      ],
+      "problems_up": 11,
+      "problems_down": 9,
+      "problems_tied": 40
+    },
+    "sentences_reversed": {
+      "delta": 0.011111111111111108,
+      "interval_95": [
+        -0.04444444444444444,
+        0.061111111111111116
+      ],
+      "problems_up": 12,
+      "problems_down": 9,
+      "problems_tied": 39
+    }
+  },
+  "controls": {
+    "stock": {
+      "attempts": 180,
+      "launched": 180,
+      "no_launch": 0,
+      "walked": 180,
+      "fell": 0,
+      "short": 0,
+      "unstable": 0,
+      "walk_rate": 1.0,
+      "conditional_walk_rate": 1.0,
+      "median_fall_s": null
+    },
+    "rewired": {
+      "attempts": 180,
+      "launched": 180,
+      "no_launch": 0,
+      "walked": 0,
+      "fell": 180,
+      "short": 0,
+      "unstable": 0,
+      "walk_rate": 0.0,
+      "conditional_walk_rate": 0.0,
+      "median_fall_s": 0.9
+    },
+    "reference": {
+      "attempts": 180,
+      "launched": 180,
+      "no_launch": 0,
+      "walked": 180,
+      "fell": 0,
+      "short": 0,
+      "unstable": 0,
+      "walk_rate": 1.0,
+      "conditional_walk_rate": 1.0,
+      "median_fall_s": null
+    }
+  },
+  "prompts_sha256": "65b77b1ab559855fa8f8e54c6c2d7584a7bc37a48086552d135cfec6ce535fd5",
+  "scene_sha256": "482d49902ca2b9fdc49d84ef5d8779fa69d66bc53ef440b4bf50079d1bac9995",
+  "input_sha256": {
+    "trials.jsonl": "089d1c97d2370968f2dbd6c519dd95abcd6521842c7fd471bdd7d0b9d40b306d",
+    "arrays.jsonl": "937be02f61981b6dddefb4a2bf80214058efc8b4a699da694f14cc86aaf30bc5"
+  }
+}

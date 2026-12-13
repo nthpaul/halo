@@ -1,0 +1,470 @@
+{
+  "all": {
+    "confirm": {
+      "actions": 1427,
+      "falls": 99,
+      "harms": 16,
+      "rescues": 715,
+      "walks": 1240
+    },
+    "eight": {
+      "actions": 1383,
+      "falls": 160,
+      "harms": 6,
+      "rescues": 644,
+      "walks": 1161
+    },
+    "falls_at_2ms_only": 107,
+    "falls_at_8ms_only": 25,
+    "immediate": {
+      "actions": 1440,
+      "falls": 80,
+      "harms": 20,
+      "rescues": 738,
+      "walks": 1317
+    },
+    "trials": 1440,
+    "two": {
+      "actions": 1331,
+      "falls": 242,
+      "harms": 1,
+      "rescues": 557,
+      "walks": 1016
+    },
+    "unchanged_falls": 798
+  },
+  "effects": {
+    "all": {
+      "interval": [
+        0.044444444444444446,
+        0.06944444444444445
+      ],
+      "mean": 0.056944444444444436
+    },
+    "right_minus_left": {
+      "interval": [
+        0.11666666666666667,
+        0.35
+      ],
+      "mean": 0.23333333333333334
+    },
+    "right_minus_others": {
+      "interval": [
+        0.3772727272727272,
+        0.5515151515151514
+      ],
+      "mean": 0.4651515151515151
+    }
+  },
+  "joint": {
+    "left_ankle_pitch": {
+      "confirm": {
+        "actions": 120,
+        "falls": 8,
+        "harms": 1,
+        "rescues": 72,
+        "walks": 91
+      },
+      "eight": {
+        "actions": 102,
+        "falls": 28,
+        "harms": 0,
+        "rescues": 51,
+        "walks": 78
+      },
+      "falls_at_2ms_only": 0,
+      "falls_at_8ms_only": 3,
+      "immediate": {
+        "actions": 120,
+        "falls": 16,
+        "harms": 1,
+        "rescues": 64,
+        "walks": 103
+      },
+      "trials": 120,
+      "two": {
+        "actions": 106,
+        "falls": 25,
+        "harms": 0,
+        "rescues": 54,
+        "walks": 85
+      },
+      "unchanged_falls": 79
+    },
+    "left_ankle_roll": {
+      "confirm": {
+        "actions": 120,
+        "falls": 5,
+        "harms": 0,
+        "rescues": 2,
+        "walks": 108
+      },
+      "eight": {
+        "actions": 119,
+        "falls": 6,
+        "harms": 0,
+        "rescues": 1,
+        "walks": 110
+      },
+      "falls_at_2ms_only": 0,
+      "falls_at_8ms_only": 1,
+      "immediate": {
+        "actions": 120,
+        "falls": 6,
+        "harms": 0,
+        "rescues": 1,
+        "walks": 111
+      },
+      "trials": 120,
+      "two": {
+        "actions": 119,
+        "falls": 5,
+        "harms": 0,
+        "rescues": 2,
+        "walks": 108
+      },
+      "unchanged_falls": 7
+    },
+    "left_hip_pitch": {
+      "confirm": {
+        "actions": 120,
+        "falls": 8,
+        "harms": 0,
+        "rescues": 111,
+        "walks": 107
+      },
+      "eight": {
+        "actions": 120,
+        "falls": 5,
+        "harms": 0,
+        "rescues": 114,
+        "walks": 113
+      },
+      "falls_at_2ms_only": 5,
+      "falls_at_8ms_only": 1,
+      "immediate": {
+        "actions": 120,
+        "falls": 2,
+        "harms": 0,
+        "rescues": 117,
+        "walks": 111
+      },
+      "trials": 120,
+      "two": {
+        "actions": 120,
+        "falls": 9,
+        "harms": 0,
+        "rescues": 110,
+        "walks": 109
+      },
+      "unchanged_falls": 119
+    },
+    "left_hip_roll": {
+      "confirm": {
+        "actions": 120,
+        "falls": 1,
+        "harms": 0,
+        "rescues": 119,
+        "walks": 119
+      },
+      "eight": {
+        "actions": 100,
+        "falls": 37,
+        "harms": 0,
+        "rescues": 83,
+        "walks": 81
+      },
+      "falls_at_2ms_only": 32,
+      "falls_at_8ms_only": 2,
+      "immediate": {
+        "actions": 120,
+        "falls": 0,
+        "harms": 0,
+        "rescues": 120,
+        "walks": 120
+      },
+      "trials": 120,
+      "two": {
+        "actions": 92,
+        "falls": 67,
+        "harms": 0,
+        "rescues": 53,
+        "walks": 51
+      },
+      "unchanged_falls": 120
+    },
+    "left_hip_yaw": {
+      "confirm": {
+        "actions": 120,
+        "falls": 1,
+        "harms": 0,
+        "rescues": 26,
+        "walks": 110
+      },
+      "eight": {
+        "actions": 120,
+        "falls": 3,
+        "harms": 0,
+        "rescues": 24,
+        "walks": 107
+      },
+      "falls_at_2ms_only": 0,
+      "falls_at_8ms_only": 3,
+      "immediate": {
+        "actions": 120,
+        "falls": 1,
+        "harms": 0,
+        "rescues": 26,
+        "walks": 114
+      },
+      "trials": 120,
+      "two": {
+        "actions": 120,
+        "falls": 0,
+        "harms": 0,
+        "rescues": 27,
+        "walks": 94
+      },
+      "unchanged_falls": 27
+    },
+    "left_knee": {
+      "confirm": {
+        "actions": 120,
+        "falls": 15,
+        "harms": 3,
+        "rescues": 56,
+        "walks": 101
+      },
+      "eight": {
+        "actions": 120,
+        "falls": 12,
+        "harms": 0,
+        "rescues": 56,
+        "walks": 103
+      },
+      "falls_at_2ms_only": 3,
+      "falls_at_8ms_only": 3,
+      "immediate": {
+        "actions": 120,
+        "falls": 10,
+        "harms": 0,
+        "rescues": 58,
+        "walks": 105
+      },
+      "trials": 120,
+      "two": {
+        "actions": 120,
+        "falls": 12,
+        "harms": 0,
+        "rescues": 56,
+        "walks": 97
+      },
+      "unchanged_falls": 68
+    },
+    "right_ankle_pitch": {
+      "confirm": {
+        "actions": 107,
+        "falls": 28,
+        "harms": 0,
+        "rescues": 81,
+        "walks": 89
+      },
+      "eight": {
+        "actions": 107,
+        "falls": 25,
+        "harms": 0,
+        "rescues": 84,
+        "walks": 91
+      },
+      "falls_at_2ms_only": 3,
+      "falls_at_8ms_only": 5,
+      "immediate": {
+        "actions": 120,
+        "falls": 18,
+        "harms": 0,
+        "rescues": 91,
+        "walks": 99
+      },
+      "trials": 120,
+      "two": {
+        "actions": 112,
+        "falls": 23,
+        "harms": 0,
+        "rescues": 86,
+        "walks": 95
+      },
+      "unchanged_falls": 109
+    },
+    "right_ankle_roll": {
+      "confirm": {
+        "actions": 120,
+        "falls": 2,
+        "harms": 0,
+        "rescues": 6,
+        "walks": 105
+      },
+      "eight": {
+        "actions": 117,
+        "falls": 8,
+        "harms": 0,
+        "rescues": 0,
+        "walks": 100
+      },
+      "falls_at_2ms_only": 0,
+      "falls_at_8ms_only": 0,
+      "immediate": {
+        "actions": 120,
+        "falls": 2,
+        "harms": 0,
+        "rescues": 6,
+        "walks": 104
+      },
+      "trials": 120,
+      "two": {
+        "actions": 117,
+        "falls": 8,
+        "harms": 0,
+        "rescues": 0,
+        "walks": 101
+      },
+      "unchanged_falls": 8
+    },
+    "right_hip_pitch": {
+      "confirm": {
+        "actions": 120,
+        "falls": 3,
+        "harms": 0,
+        "rescues": 113,
+        "walks": 108
+      },
+      "eight": {
+        "actions": 120,
+        "falls": 2,
+        "harms": 0,
+        "rescues": 114,
+        "walks": 113
+      },
+      "falls_at_2ms_only": 2,
+      "falls_at_8ms_only": 1,
+      "immediate": {
+        "actions": 120,
+        "falls": 0,
+        "harms": 0,
+        "rescues": 116,
+        "walks": 120
+      },
+      "trials": 120,
+      "two": {
+        "actions": 120,
+        "falls": 3,
+        "harms": 0,
+        "rescues": 113,
+        "walks": 99
+      },
+      "unchanged_falls": 116
+    },
+    "right_hip_roll": {
+      "confirm": {
+        "actions": 120,
+        "falls": 10,
+        "harms": 0,
+        "rescues": 101,
+        "walks": 107
+      },
+      "eight": {
+        "actions": 118,
+        "falls": 22,
+        "harms": 0,
+        "rescues": 89,
+        "walks": 94
+      },
+      "falls_at_2ms_only": 59,
+      "falls_at_8ms_only": 1,
+      "immediate": {
+        "actions": 120,
+        "falls": 1,
+        "harms": 0,
+        "rescues": 110,
+        "walks": 118
+      },
+      "trials": 120,
+      "two": {
+        "actions": 65,
+        "falls": 80,
+        "harms": 0,
+        "rescues": 31,
+        "walks": 29
+      },
+      "unchanged_falls": 111
+    },
+    "right_hip_yaw": {
+      "confirm": {
+        "actions": 120,
+        "falls": 15,
+        "harms": 12,
+        "rescues": 5,
+        "walks": 85
+      },
+      "eight": {
+        "actions": 120,
+        "falls": 10,
+        "harms": 6,
+        "rescues": 4,
+        "walks": 64
+      },
+      "falls_at_2ms_only": 1,
+      "falls_at_8ms_only": 5,
+      "immediate": {
+        "actions": 120,
+        "falls": 22,
+        "harms": 19,
+        "rescues": 5,
+        "walks": 96
+      },
+      "trials": 120,
+      "two": {
+        "actions": 120,
+        "falls": 6,
+        "harms": 1,
+        "rescues": 3,
+        "walks": 46
+      },
+      "unchanged_falls": 8
+    },
+    "right_knee": {
+      "confirm": {
+        "actions": 120,
+        "falls": 3,
+        "harms": 0,
+        "rescues": 23,
+        "walks": 110
+      },
+      "eight": {
+        "actions": 120,
+        "falls": 2,
+        "harms": 0,
+        "rescues": 24,
+        "walks": 107
+      },
+      "falls_at_2ms_only": 2,
+      "falls_at_8ms_only": 0,
+      "immediate": {
+        "actions": 120,
+        "falls": 2,
+        "harms": 0,
+        "rescues": 24,
+        "walks": 116
+      },
+      "trials": 120,
+      "two": {
+        "actions": 120,
+        "falls": 4,
+        "harms": 0,
+        "rescues": 22,
+        "walks": 102
+      },
+      "unchanged_falls": 26
+    }
+  },
+  "starts": 60
+}

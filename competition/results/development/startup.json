@@ -1,0 +1,45 @@
+{
+  "cache_step": "export REWIRE_SHA=c7e084b875ed163b98ead3110ed39b45c7e2b98f\npython3 - <<'PY'\nimport os\nfrom huggingface_hub import hf_hub_download, snapshot_download\n\nsnapshot_download(\"thinkingmachines/Inkling-2-Mini\", revision=\"5703cc202c340ac1bfcaa761345d5fd4cfc1d21c\", token=False)\nsnapshot_download(\"nthpaul/Inkling-2-Mini-Rewire\", revision=os.environ[\"REWIRE_SHA\"], token=False)\nhf_hub_download(\"nthpaul/inkling-2-mini-rewire\", \"evaluation.zip\", repo_type=\"dataset\",\n                revision=\"7c1949a3f3eb6ff4d1cf12c608b4ed0059584dec\", token=False)\nPY\n",
+  "checks": [
+    [
+      "base",
+      "help"
+    ],
+    [
+      "base",
+      "default"
+    ],
+    [
+      "base",
+      "trained"
+    ],
+    [
+      "base",
+      "original"
+    ],
+    [
+      "change",
+      "help"
+    ],
+    [
+      "change",
+      "default"
+    ],
+    [
+      "change",
+      "trained"
+    ],
+    [
+      "change",
+      "original"
+    ]
+  ],
+  "dataset_revision": "7c1949a3f3eb6ff4d1cf12c608b4ed0059584dec",
+  "eval_command": "bash -eo pipefail -c 'a=(\"$1\"); if [[ \"$1\" == nthpaul/Inkling-2-Mini-Rewire ]]; then a+=(--model-revision c7e084b875ed163b98ead3110ed39b45c7e2b98f); fi; export HF_HUB_DISABLE_IMPLICIT_TOKEN=1; z=$(python3 -c \"from huggingface_hub import hf_hub_download; import sys; print(hf_hub_download(sys.argv[1],sys.argv[2],repo_type=sys.argv[3],revision=sys.argv[4],token=False))\" nthpaul/inkling-2-mini-rewire evaluation.zip dataset 7c1949a3f3eb6ff4d1cf12c608b4ed0059584dec); echo \"3ddc4264e586886c61515864258400100cd3e69df5e34e32c004a38d8886621e  $z\" | sha256sum -c -; d=$(mktemp -d); python3 -m zipfile -e \"$z\" \"$d\"; python3 \"$d/agentmimic_tasks/surgery/transfer_eval.py\" \"${a[@]}\" --prompts-sha256 8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2' rewire \"${MODEL:-nthpaul/Inkling-2-Mini-Rewire}\"",
+  "gpu_inference": false,
+  "image": "1.3.1 vLLM",
+  "model": "nthpaul/Inkling-2-Mini-Rewire",
+  "offline": true,
+  "revision": "c7e084b875ed163b98ead3110ed39b45c7e2b98f",
+  "zip_sha256": "3ddc4264e586886c61515864258400100cd3e69df5e34e32c004a38d8886621e"
+}

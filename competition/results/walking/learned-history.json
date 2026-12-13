@@ -1,0 +1,149 @@
+{
+  "base": {
+    "ablated_passes": 0,
+    "ablated_rate": 0.0,
+    "answers": 180,
+    "fail_to_pass": 0,
+    "invalid": 11,
+    "lost_fraction_of_passes": 1.0,
+    "max_first_gap_rad": 0.0,
+    "original_passes": 119,
+    "original_rate": 0.6611111111111111,
+    "paired_change": {
+      "delta": -0.6611111111111111,
+      "interval_95": [
+        -0.7444444444444444,
+        -0.5777777777777777
+      ],
+      "problems_down": 54,
+      "problems_tied": 6,
+      "problems_up": 0
+    },
+    "pass_to_fail": 119,
+    "per_seed": [
+      {
+        "ablated_passes": 0,
+        "ablated_rate": 0.0,
+        "answers": 60,
+        "fail_to_pass": 0,
+        "invalid": 1,
+        "lost_fraction_of_passes": 1.0,
+        "max_first_gap_rad": 0.0,
+        "original_passes": 43,
+        "original_rate": 0.7166666666666667,
+        "pass_to_fail": 43,
+        "retained_failure": 16,
+        "retained_pass": 0
+      },
+      {
+        "ablated_passes": 0,
+        "ablated_rate": 0.0,
+        "answers": 60,
+        "fail_to_pass": 0,
+        "invalid": 4,
+        "lost_fraction_of_passes": 1.0,
+        "max_first_gap_rad": 0.0,
+        "original_passes": 42,
+        "original_rate": 0.7,
+        "pass_to_fail": 42,
+        "retained_failure": 14,
+        "retained_pass": 0
+      },
+      {
+        "ablated_passes": 0,
+        "ablated_rate": 0.0,
+        "answers": 60,
+        "fail_to_pass": 0,
+        "invalid": 6,
+        "lost_fraction_of_passes": 1.0,
+        "max_first_gap_rad": 0.0,
+        "original_passes": 34,
+        "original_rate": 0.5666666666666667,
+        "pass_to_fail": 34,
+        "retained_failure": 20,
+        "retained_pass": 0
+      }
+    ],
+    "retained_failure": 50,
+    "retained_pass": 0
+  },
+  "items": 60,
+  "pass_above": 0.999,
+  "prompts_sha256": "8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2",
+  "replay_atol": 1e-07,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "tolerance_rad": 0.01,
+  "trained": {
+    "ablated_passes": 0,
+    "ablated_rate": 0.0,
+    "answers": 180,
+    "fail_to_pass": 0,
+    "invalid": 42,
+    "lost_fraction_of_passes": 1.0,
+    "max_first_gap_rad": 0.0,
+    "original_passes": 137,
+    "original_rate": 0.7611111111111111,
+    "paired_change": {
+      "delta": -0.7611111111111111,
+      "interval_95": [
+        -0.8277777777777776,
+        -0.6888888888888889
+      ],
+      "problems_down": 58,
+      "problems_tied": 2,
+      "problems_up": 0
+    },
+    "pass_to_fail": 137,
+    "per_seed": [
+      {
+        "ablated_passes": 0,
+        "ablated_rate": 0.0,
+        "answers": 60,
+        "fail_to_pass": 0,
+        "invalid": 17,
+        "lost_fraction_of_passes": 1.0,
+        "max_first_gap_rad": 0.0,
+        "original_passes": 43,
+        "original_rate": 0.7166666666666667,
+        "pass_to_fail": 43,
+        "retained_failure": 0,
+        "retained_pass": 0
+      },
+      {
+        "ablated_passes": 0,
+        "ablated_rate": 0.0,
+        "answers": 60,
+        "fail_to_pass": 0,
+        "invalid": 11,
+        "lost_fraction_of_passes": 1.0,
+        "max_first_gap_rad": 0.0,
+        "original_passes": 48,
+        "original_rate": 0.8,
+        "pass_to_fail": 48,
+        "retained_failure": 1,
+        "retained_pass": 0
+      },
+      {
+        "ablated_passes": 0,
+        "ablated_rate": 0.0,
+        "answers": 60,
+        "fail_to_pass": 0,
+        "invalid": 14,
+        "lost_fraction_of_passes": 1.0,
+        "max_first_gap_rad": 0.0,
+        "original_passes": 46,
+        "original_rate": 0.7666666666666667,
+        "pass_to_fail": 46,
+        "retained_failure": 0,
+        "retained_pass": 0
+      }
+    ],
+    "retained_failure": 1,
+    "retained_pass": 0
+  },
+  "variant": "standard"
+}

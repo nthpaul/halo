@@ -1,0 +1,15 @@
+{
+  "attempts": 3957,
+  "base": 3835,
+  "paired": {
+    "delta": -0.01288855193328279,
+    "interval_95": [
+      -0.018448319433914583,
+      -0.0075815011372251705
+    ],
+    "problems_down": 49,
+    "problems_tied": 1259,
+    "problems_up": 11
+  },
+  "trained": 3784
+}

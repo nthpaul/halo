@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "base": {
+      "first": {
+        "all_three": 43,
+        "attempts": 60,
+        "manuals": 60,
+        "no_edit": 16,
+        "status": {
+          "fell": 0,
+          "invalid": 0,
+          "missing": 48,
+          "short": 3,
+          "unstable": 0,
+          "walked": 129
+        },
+        "total": 180,
+        "walk_rate": 0.7166666666666667,
+        "walked": 129
+      },
+      "retry": {
+        "all_three": 54,
+        "attempts": 81,
+        "manuals": 60,
+        "no_edit": 3,
+        "status": {
+          "fell": 6,
+          "invalid": 0,
+          "missing": 9,
+          "short": 3,
+          "unstable": 0,
+          "walked": 162
+        },
+        "total": 180,
+        "walk_rate": 0.9,
+        "walked": 162
+      }
+    }
+  },
+  "comparison": "example",
+  "contrasts": {},
+  "controls": {
+    "reference": {
+      "all_three": 60,
+      "attempts": 60,
+      "manuals": 60,
+      "no_edit": 0,
+      "status": {
+        "fell": 0,
+        "invalid": 0,
+        "missing": 0,
+        "short": 0,
+        "unstable": 0,
+        "walked": 180
+      },
+      "total": 180,
+      "walk_rate": 1.0,
+      "walked": 180
+    },
+    "rewired": {
+      "all_three": 0,
+      "attempts": 60,
+      "manuals": 60,
+      "no_edit": 0,
+      "status": {
+        "fell": 180,
+        "invalid": 0,
+        "missing": 0,
+        "short": 0,
+        "unstable": 0,
+        "walked": 0
+      },
+      "total": 180,
+      "walk_rate": 0.0,
+      "walked": 0
+    },
+    "stock": {
+      "all_three": 60,
+      "attempts": 60,
+      "manuals": 60,
+      "no_edit": 0,
+      "status": {
+        "fell": 0,
+        "invalid": 0,
+        "missing": 0,
+        "short": 0,
+        "unstable": 0,
+        "walked": 180
+      },
+      "total": 180,
+      "walk_rate": 1.0,
+      "walked": 180
+    }
+  }
+}

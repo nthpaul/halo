@@ -1,0 +1,128 @@
+{
+  "clean": {
+    "untreated": {
+      "distance": 2.6038416266196216,
+      "fell_at": 3.1,
+      "push_ticks": 0
+    },
+    "stock": 2.258801366831036,
+    "row": 30,
+    "push": 0.0,
+    "initial_seed": 2030005,
+    "weights_200ms": {
+      "distance": 2.27152252709283,
+      "fell_at": null,
+      "push_ticks": 0,
+      "decision": "motor 8",
+      "decision_s": 0.2,
+      "corrected_s": 0.22,
+      "first_changed_pose_s": 0.24,
+      "pose_sha256": "723f3826d91956fac2bc7db531f24e9641387b7cd9b83e26b321d4df92b6d6ec",
+      "input_prefix_sha256": "0294c0f20ee8361473515fc41c74e78e4a092a805c089ffa6fe5fb7f19795184",
+      "request_prefix_sha256": "490416008511cd73c69c0813d3f974dc3df6f36c0b7dae73e897d687c6d71d82",
+      "walked": true
+    },
+    "signals_200ms": {
+      "distance": 2.6038416266196216,
+      "fell_at": 3.1,
+      "push_ticks": 0,
+      "decision": "healthy",
+      "decision_s": 0.2,
+      "corrected_s": null,
+      "first_changed_pose_s": null,
+      "pose_sha256": "e6891ff7d6dabce9fa8ad6b42ddd077df811508846e6605515237a5ce815d4b1",
+      "input_prefix_sha256": "0294c0f20ee8361473515fc41c74e78e4a092a805c089ffa6fe5fb7f19795184",
+      "request_prefix_sha256": "490416008511cd73c69c0813d3f974dc3df6f36c0b7dae73e897d687c6d71d82",
+      "walked": false
+    },
+    "weights_500ms": {
+      "distance": 2.2342525622705893,
+      "fell_at": null,
+      "push_ticks": 0,
+      "decision": "motor 8",
+      "decision_s": 0.5,
+      "corrected_s": 0.52,
+      "first_changed_pose_s": 0.54,
+      "pose_sha256": "04cf766584051cdb72200b7a2517b7f0fa552a57561c948dfdfff564be45c561",
+      "input_prefix_sha256": "b971c85eb2c30883deae04d2c32cdb2e744cf26edabed74942f01f57da29513e",
+      "request_prefix_sha256": "252e7aaa24ba4f865ea0374fc45b471f5297f115fefb0762e8e29d4412fdf26a",
+      "walked": true
+    },
+    "signals_500ms": {
+      "distance": 2.2342525622705893,
+      "fell_at": null,
+      "push_ticks": 0,
+      "decision": "motor 8",
+      "decision_s": 0.5,
+      "corrected_s": 0.52,
+      "first_changed_pose_s": 0.54,
+      "pose_sha256": "04cf766584051cdb72200b7a2517b7f0fa552a57561c948dfdfff564be45c561",
+      "input_prefix_sha256": "b971c85eb2c30883deae04d2c32cdb2e744cf26edabed74942f01f57da29513e",
+      "request_prefix_sha256": "252e7aaa24ba4f865ea0374fc45b471f5297f115fefb0762e8e29d4412fdf26a",
+      "walked": true
+    }
+  },
+  "pushed": {
+    "untreated": {
+      "distance": 1.2325386217640886,
+      "fell_at": 1.72,
+      "push_ticks": 5
+    },
+    "stock": 2.258801366831036,
+    "row": 33,
+    "push": -0.4,
+    "initial_seed": 2030005,
+    "weights_200ms": {
+      "distance": 2.139361256350296,
+      "fell_at": null,
+      "push_ticks": 5,
+      "decision": "motor 8",
+      "decision_s": 0.2,
+      "corrected_s": 0.22,
+      "first_changed_pose_s": 0.24,
+      "pose_sha256": "f98ddabd13df73d200e7264914a7b62a1bb707f16c55622ef042ba8fdcae54f1",
+      "input_prefix_sha256": "0294c0f20ee8361473515fc41c74e78e4a092a805c089ffa6fe5fb7f19795184",
+      "request_prefix_sha256": "490416008511cd73c69c0813d3f974dc3df6f36c0b7dae73e897d687c6d71d82",
+      "walked": true
+    },
+    "signals_200ms": {
+      "distance": 1.2325386217640886,
+      "fell_at": 1.72,
+      "push_ticks": 5,
+      "decision": "healthy",
+      "decision_s": 0.2,
+      "corrected_s": null,
+      "first_changed_pose_s": null,
+      "pose_sha256": "c7955cbabd9ddbf3e028c96494cb784fa8aafe7ba9b4c02ca962a8ba7f543ea6",
+      "input_prefix_sha256": "0294c0f20ee8361473515fc41c74e78e4a092a805c089ffa6fe5fb7f19795184",
+      "request_prefix_sha256": "490416008511cd73c69c0813d3f974dc3df6f36c0b7dae73e897d687c6d71d82",
+      "walked": false
+    },
+    "weights_500ms": {
+      "distance": 2.1159525322726473,
+      "fell_at": null,
+      "push_ticks": 5,
+      "decision": "motor 8",
+      "decision_s": 0.5,
+      "corrected_s": 0.52,
+      "first_changed_pose_s": 0.54,
+      "pose_sha256": "dd3cd62efe156759596add302405c81063a581dcf0d5c3520a3e371c8b9fa0cd",
+      "input_prefix_sha256": "1bc85c7cef751f36b2035655878c5412594d2c8519956a7f728f90fae351958c",
+      "request_prefix_sha256": "15000565691a4297b24d8acf1540fe5479becb331e1e7d15228e368b6c5c635b",
+      "walked": true
+    },
+    "signals_500ms": {
+      "distance": 2.1159525322726473,
+      "fell_at": null,
+      "push_ticks": 5,
+      "decision": "motor 8",
+      "decision_s": 0.5,
+      "corrected_s": 0.52,
+      "first_changed_pose_s": 0.54,
+      "pose_sha256": "dd3cd62efe156759596add302405c81063a581dcf0d5c3520a3e371c8b9fa0cd",
+      "input_prefix_sha256": "1bc85c7cef751f36b2035655878c5412594d2c8519956a7f728f90fae351958c",
+      "request_prefix_sha256": "15000565691a4297b24d8acf1540fe5479becb331e1e7d15228e368b6c5c635b",
+      "walked": true
+    }
+  }
+}

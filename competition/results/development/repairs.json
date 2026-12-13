@@ -1,0 +1,714 @@
+{
+  "early": [
+    {
+      "item_id": "surgery-hw-s32101-00004",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00007",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00009",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00019",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00020",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00024",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00025",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00030",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00037",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00038",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00039",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00040",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00042",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00043",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00046",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00047",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00055",
+      "known_final_layer_code": false,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00068",
+      "known_final_layer_code": false,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00070",
+      "known_final_layer_code": false,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00076",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00082",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00086",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00091",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00093",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00095",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00097",
+      "known_final_layer_code": false,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00103",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00111",
+      "known_final_layer_code": false,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00118",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00120",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00123",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00127",
+      "known_final_layer_code": true,
+      "observed": true
+    }
+  ],
+  "logic": [
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00004",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00007",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00009",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00019",
+      "joint_table": false,
+      "layer_names": false,
+      "observed": false
+    },
+    {
+      "input_width": false,
+      "item_id": "surgery-hw-s32101-00020",
+      "joint_table": true,
+      "layer_names": false,
+      "observed": false
+    },
+    {
+      "input_width": false,
+      "item_id": "surgery-hw-s32101-00024",
+      "joint_table": false,
+      "layer_names": true,
+      "observed": false
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00025",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00030",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00037",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00038",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": false,
+      "item_id": "surgery-hw-s32101-00039",
+      "joint_table": false,
+      "layer_names": true,
+      "observed": false
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00040",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00042",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00043",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00046",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00047",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00055",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00068",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00070",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00076",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00082",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00086",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00091",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00093",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00095",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00097",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00103",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00111",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00118",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": false,
+      "item_id": "surgery-hw-s32101-00120",
+      "joint_table": false,
+      "layer_names": true,
+      "observed": false
+    },
+    {
+      "input_width": true,
+      "item_id": "surgery-hw-s32101-00123",
+      "joint_table": true,
+      "layer_names": true,
+      "observed": true
+    },
+    {
+      "input_width": false,
+      "item_id": "surgery-hw-s32101-00127",
+      "joint_table": false,
+      "layer_names": true,
+      "observed": false
+    }
+  ],
+  "mixed": [
+    {
+      "item_id": "surgery-hw-s32101-00004",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00007",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00009",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00019",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00020",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00024",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00025",
+      "known_final_layer_code": false,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00030",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00037",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00038",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00039",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00040",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00042",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00043",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00046",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00047",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00055",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00068",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00070",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00076",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00082",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00086",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00091",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00093",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00095",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00097",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00103",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00111",
+      "known_final_layer_code": true,
+      "observed": false
+    },
+    {
+      "item_id": "surgery-hw-s32101-00118",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00120",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00123",
+      "known_final_layer_code": true,
+      "observed": true
+    },
+    {
+      "item_id": "surgery-hw-s32101-00127",
+      "known_final_layer_code": true,
+      "observed": true
+    }
+  ],
+  "named": [
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00004",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00007",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00009",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00019",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00020",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00024",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00025",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00030",
+      "observed": false
+    },
+    {
+      "input_key_only": false,
+      "item_id": "surgery-hw-s32101-00037",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00038",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00039",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00040",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00042",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00043",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00046",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00047",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00055",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00068",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00070",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00076",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00082",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00086",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00091",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00093",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00095",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00097",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00103",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00111",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00118",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00120",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00123",
+      "observed": false
+    },
+    {
+      "input_key_only": true,
+      "item_id": "surgery-hw-s32101-00127",
+      "observed": false
+    }
+  ]
+}

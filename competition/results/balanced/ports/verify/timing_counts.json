@@ -1,0 +1,1289 @@
+{
+  "timing_sha256": "9f4f2b4531fcc566a23ce9dd45bbd32c9aabcbfacffb283d43df52d23c0e9301",
+  "manual_resamples": 10000,
+  "rng": 0,
+  "trained": {
+    "clean": {
+      "results": {
+        "untreated": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 0,
+            "falls": 72,
+            "walks": 358
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 0,
+            "falls": 2,
+            "walks": 160
+          }
+        },
+        "weights_200ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 270,
+            "falls": 24,
+            "walks": 446
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 0,
+            "falls": 2,
+            "walks": 160
+          }
+        },
+        "signals_200ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 244,
+            "falls": 49,
+            "walks": 404
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 9,
+            "falls": 5,
+            "walks": 154
+          }
+        },
+        "weights_500ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 317,
+            "falls": 6,
+            "walks": 470
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 0,
+            "falls": 2,
+            "walks": 160
+          }
+        },
+        "signals_500ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 322,
+            "falls": 8,
+            "walks": 471
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 2,
+            "falls": 4,
+            "walks": 158
+          }
+        }
+      },
+      "contrasts": {
+        "weights_200ms__vs__untreated": {
+          "prevented": 48,
+          "induced": 0,
+          "gained": 88,
+          "lost": 0,
+          "healthy": {
+            "prevented": 0,
+            "induced": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 48,
+            "rate": 0.08888888888888889,
+            "ci": [
+              0.06851851851851852,
+              0.10925925925925926
+            ]
+          },
+          "more_walks": {
+            "net": 88,
+            "rate": 0.16296296296296298,
+            "ci": [
+              0.1388888888888889,
+              0.18703703703703703
+            ]
+          }
+        },
+        "signals_200ms__vs__untreated": {
+          "prevented": 29,
+          "induced": 6,
+          "gained": 56,
+          "lost": 10,
+          "healthy": {
+            "prevented": 0,
+            "induced": 3,
+            "gained": 0,
+            "lost": 6
+          },
+          "fewer_falls": {
+            "net": 23,
+            "rate": 0.04259259259259259,
+            "ci": [
+              0.022222222222222223,
+              0.06296296296296296
+            ]
+          },
+          "more_walks": {
+            "net": 46,
+            "rate": 0.08518518518518518,
+            "ci": [
+              0.05555555555555555,
+              0.11296296296296296
+            ]
+          }
+        },
+        "weights_500ms__vs__untreated": {
+          "prevented": 66,
+          "induced": 0,
+          "gained": 112,
+          "lost": 0,
+          "healthy": {
+            "prevented": 0,
+            "induced": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 66,
+            "rate": 0.12222222222222222,
+            "ci": [
+              0.10185185185185185,
+              0.1425925925925926
+            ]
+          },
+          "more_walks": {
+            "net": 112,
+            "rate": 0.2074074074074074,
+            "ci": [
+              0.18518518518518517,
+              0.22962962962962963
+            ]
+          }
+        },
+        "signals_500ms__vs__untreated": {
+          "prevented": 66,
+          "induced": 2,
+          "gained": 115,
+          "lost": 2,
+          "healthy": {
+            "prevented": 0,
+            "induced": 2,
+            "gained": 0,
+            "lost": 2
+          },
+          "fewer_falls": {
+            "net": 64,
+            "rate": 0.11851851851851852,
+            "ci": [
+              0.09814814814814815,
+              0.1388888888888889
+            ]
+          },
+          "more_walks": {
+            "net": 113,
+            "rate": 0.20925925925925926,
+            "ci": [
+              0.18518518518518517,
+              0.23148148148148148
+            ]
+          }
+        },
+        "weights_200ms__vs__signals_200ms": {
+          "prevented": 29,
+          "induced": 4,
+          "gained": 49,
+          "lost": 7,
+          "healthy": {
+            "prevented": 3,
+            "induced": 0,
+            "gained": 6,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 25,
+            "rate": 0.046296296296296294,
+            "ci": [
+              0.025925925925925925,
+              0.06666666666666667
+            ]
+          },
+          "more_walks": {
+            "net": 42,
+            "rate": 0.07777777777777778,
+            "ci": [
+              0.05185185185185185,
+              0.10740740740740741
+            ]
+          }
+        },
+        "weights_200ms__vs__signals_500ms": {
+          "prevented": 2,
+          "induced": 18,
+          "gained": 8,
+          "lost": 33,
+          "healthy": {
+            "prevented": 2,
+            "induced": 0,
+            "gained": 2,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": -16,
+            "rate": -0.02962962962962963,
+            "ci": [
+              -0.046296296296296294,
+              -0.014814814814814815
+            ]
+          },
+          "more_walks": {
+            "net": -25,
+            "rate": -0.046296296296296294,
+            "ci": [
+              -0.07037037037037037,
+              -0.022222222222222223
+            ]
+          }
+        },
+        "weights_500ms__vs__signals_500ms": {
+          "prevented": 2,
+          "induced": 0,
+          "gained": 4,
+          "lost": 5,
+          "healthy": {
+            "prevented": 2,
+            "induced": 0,
+            "gained": 2,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 2,
+            "rate": 0.003703703703703704,
+            "ci": [
+              0.0,
+              0.009259259259259259
+            ]
+          },
+          "more_walks": {
+            "net": -1,
+            "rate": -0.001851851851851852,
+            "ci": [
+              -0.012962962962962963,
+              0.009259259259259259
+            ]
+          }
+        },
+        "weights_500ms__vs__weights_200ms": {
+          "prevented": 18,
+          "induced": 0,
+          "gained": 28,
+          "lost": 4,
+          "healthy": {
+            "prevented": 0,
+            "induced": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 18,
+            "rate": 0.03333333333333333,
+            "ci": [
+              0.020370370370370372,
+              0.05
+            ]
+          },
+          "more_walks": {
+            "net": 24,
+            "rate": 0.044444444444444446,
+            "ci": [
+              0.024074074074074074,
+              0.06481481481481481
+            ]
+          }
+        }
+      }
+    },
+    "pushed": {
+      "results": {
+        "untreated": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 0,
+            "falls": 116,
+            "walks": 329
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 0,
+            "falls": 2,
+            "walks": 160
+          }
+        },
+        "weights_200ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 270,
+            "falls": 30,
+            "walks": 437
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 0,
+            "falls": 2,
+            "walks": 160
+          }
+        },
+        "signals_200ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 244,
+            "falls": 78,
+            "walks": 383
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 9,
+            "falls": 7,
+            "walks": 153
+          }
+        },
+        "weights_500ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 316,
+            "falls": 11,
+            "walks": 456
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 0,
+            "falls": 2,
+            "walks": 160
+          }
+        },
+        "signals_500ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 323,
+            "falls": 16,
+            "walks": 453
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 4,
+            "falls": 5,
+            "walks": 157
+          }
+        }
+      },
+      "contrasts": {
+        "weights_200ms__vs__untreated": {
+          "prevented": 86,
+          "induced": 0,
+          "gained": 108,
+          "lost": 0,
+          "healthy": {
+            "prevented": 0,
+            "induced": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 86,
+            "rate": 0.15925925925925927,
+            "ci": [
+              0.13518518518518519,
+              0.18333333333333332
+            ]
+          },
+          "more_walks": {
+            "net": 108,
+            "rate": 0.2,
+            "ci": [
+              0.17037037037037037,
+              0.22962962962962963
+            ]
+          }
+        },
+        "signals_200ms__vs__untreated": {
+          "prevented": 46,
+          "induced": 8,
+          "gained": 65,
+          "lost": 11,
+          "healthy": {
+            "prevented": 0,
+            "induced": 5,
+            "gained": 0,
+            "lost": 7
+          },
+          "fewer_falls": {
+            "net": 38,
+            "rate": 0.07037037037037037,
+            "ci": [
+              0.046296296296296294,
+              0.09444444444444444
+            ]
+          },
+          "more_walks": {
+            "net": 54,
+            "rate": 0.1,
+            "ci": [
+              0.06851851851851852,
+              0.12962962962962962
+            ]
+          }
+        },
+        "weights_500ms__vs__untreated": {
+          "prevented": 106,
+          "induced": 1,
+          "gained": 130,
+          "lost": 3,
+          "healthy": {
+            "prevented": 0,
+            "induced": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 105,
+            "rate": 0.19444444444444445,
+            "ci": [
+              0.17037037037037037,
+              0.21851851851851853
+            ]
+          },
+          "more_walks": {
+            "net": 127,
+            "rate": 0.2351851851851852,
+            "ci": [
+              0.2074074074074074,
+              0.2611111111111111
+            ]
+          }
+        },
+        "signals_500ms__vs__untreated": {
+          "prevented": 104,
+          "induced": 4,
+          "gained": 130,
+          "lost": 6,
+          "healthy": {
+            "prevented": 0,
+            "induced": 3,
+            "gained": 0,
+            "lost": 3
+          },
+          "fewer_falls": {
+            "net": 100,
+            "rate": 0.18518518518518517,
+            "ci": [
+              0.15925925925925927,
+              0.2111111111111111
+            ]
+          },
+          "more_walks": {
+            "net": 124,
+            "rate": 0.22962962962962963,
+            "ci": [
+              0.2,
+              0.2574074074074074
+            ]
+          }
+        },
+        "weights_200ms__vs__signals_200ms": {
+          "prevented": 52,
+          "induced": 4,
+          "gained": 60,
+          "lost": 6,
+          "healthy": {
+            "prevented": 5,
+            "induced": 0,
+            "gained": 7,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 48,
+            "rate": 0.08888888888888889,
+            "ci": [
+              0.06481481481481481,
+              0.11481481481481481
+            ]
+          },
+          "more_walks": {
+            "net": 54,
+            "rate": 0.1,
+            "ci": [
+              0.07037037037037037,
+              0.13148148148148148
+            ]
+          }
+        },
+        "weights_200ms__vs__signals_500ms": {
+          "prevented": 9,
+          "induced": 23,
+          "gained": 18,
+          "lost": 34,
+          "healthy": {
+            "prevented": 3,
+            "induced": 0,
+            "gained": 3,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": -14,
+            "rate": -0.025925925925925925,
+            "ci": [
+              -0.044444444444444446,
+              -0.007407407407407408
+            ]
+          },
+          "more_walks": {
+            "net": -16,
+            "rate": -0.02962962962962963,
+            "ci": [
+              -0.053703703703703705,
+              -0.003703703703703704
+            ]
+          }
+        },
+        "weights_500ms__vs__signals_500ms": {
+          "prevented": 6,
+          "induced": 1,
+          "gained": 6,
+          "lost": 3,
+          "healthy": {
+            "prevented": 3,
+            "induced": 0,
+            "gained": 3,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 5,
+            "rate": 0.009259259259259259,
+            "ci": [
+              0.0,
+              0.018518518518518517
+            ]
+          },
+          "more_walks": {
+            "net": 3,
+            "rate": 0.005555555555555556,
+            "ci": [
+              -0.005555555555555556,
+              0.016666666666666666
+            ]
+          }
+        },
+        "weights_500ms__vs__weights_200ms": {
+          "prevented": 22,
+          "induced": 3,
+          "gained": 31,
+          "lost": 12,
+          "healthy": {
+            "prevented": 0,
+            "induced": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 19,
+            "rate": 0.03518518518518519,
+            "ci": [
+              0.020370370370370372,
+              0.05185185185185185
+            ]
+          },
+          "more_walks": {
+            "net": 19,
+            "rate": 0.03518518518518519,
+            "ci": [
+              0.012962962962962963,
+              0.05740740740740741
+            ]
+          }
+        }
+      }
+    }
+  },
+  "base": {
+    "clean": {
+      "results": {
+        "untreated": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 0,
+            "falls": 123,
+            "walks": 307
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 0,
+            "falls": 21,
+            "walks": 139
+          }
+        },
+        "weights_200ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 258,
+            "falls": 82,
+            "walks": 381
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 5,
+            "falls": 21,
+            "walks": 138
+          }
+        },
+        "signals_200ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 248,
+            "falls": 103,
+            "walks": 344
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 13,
+            "falls": 25,
+            "walks": 131
+          }
+        },
+        "weights_500ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 305,
+            "falls": 67,
+            "walks": 401
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 6,
+            "falls": 22,
+            "walks": 138
+          }
+        },
+        "signals_500ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 324,
+            "falls": 67,
+            "walks": 402
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 10,
+            "falls": 24,
+            "walks": 136
+          }
+        }
+      },
+      "contrasts": {
+        "weights_200ms__vs__untreated": {
+          "prevented": 41,
+          "induced": 0,
+          "gained": 75,
+          "lost": 1,
+          "healthy": {
+            "prevented": 0,
+            "induced": 0,
+            "gained": 0,
+            "lost": 1
+          },
+          "fewer_falls": {
+            "net": 41,
+            "rate": 0.07592592592592592,
+            "ci": [
+              0.05555555555555555,
+              0.0962962962962963
+            ]
+          },
+          "more_walks": {
+            "net": 74,
+            "rate": 0.13703703703703704,
+            "ci": [
+              0.1111111111111111,
+              0.16296296296296298
+            ]
+          }
+        },
+        "signals_200ms__vs__untreated": {
+          "prevented": 27,
+          "induced": 7,
+          "gained": 49,
+          "lost": 12,
+          "healthy": {
+            "prevented": 0,
+            "induced": 4,
+            "gained": 0,
+            "lost": 8
+          },
+          "fewer_falls": {
+            "net": 20,
+            "rate": 0.037037037037037035,
+            "ci": [
+              0.018518518518518517,
+              0.05555555555555555
+            ]
+          },
+          "more_walks": {
+            "net": 37,
+            "rate": 0.06851851851851852,
+            "ci": [
+              0.037037037037037035,
+              0.09814814814814815
+            ]
+          }
+        },
+        "weights_500ms__vs__untreated": {
+          "prevented": 57,
+          "induced": 1,
+          "gained": 96,
+          "lost": 2,
+          "healthy": {
+            "prevented": 0,
+            "induced": 1,
+            "gained": 0,
+            "lost": 1
+          },
+          "fewer_falls": {
+            "net": 56,
+            "rate": 0.1037037037037037,
+            "ci": [
+              0.08148148148148149,
+              0.1259259259259259
+            ]
+          },
+          "more_walks": {
+            "net": 94,
+            "rate": 0.17407407407407408,
+            "ci": [
+              0.14814814814814814,
+              0.2
+            ]
+          }
+        },
+        "signals_500ms__vs__untreated": {
+          "prevented": 59,
+          "induced": 3,
+          "gained": 99,
+          "lost": 4,
+          "healthy": {
+            "prevented": 0,
+            "induced": 3,
+            "gained": 0,
+            "lost": 3
+          },
+          "fewer_falls": {
+            "net": 56,
+            "rate": 0.1037037037037037,
+            "ci": [
+              0.08148148148148149,
+              0.1259259259259259
+            ]
+          },
+          "more_walks": {
+            "net": 95,
+            "rate": 0.17592592592592593,
+            "ci": [
+              0.14995370370370373,
+              0.20185185185185187
+            ]
+          }
+        },
+        "weights_200ms__vs__signals_200ms": {
+          "prevented": 26,
+          "induced": 5,
+          "gained": 47,
+          "lost": 10,
+          "healthy": {
+            "prevented": 4,
+            "induced": 0,
+            "gained": 8,
+            "lost": 1
+          },
+          "fewer_falls": {
+            "net": 21,
+            "rate": 0.03888888888888889,
+            "ci": [
+              0.020370370370370372,
+              0.05925925925925926
+            ]
+          },
+          "more_walks": {
+            "net": 37,
+            "rate": 0.06851851851851852,
+            "ci": [
+              0.03888888888888889,
+              0.10185185185185185
+            ]
+          }
+        },
+        "weights_200ms__vs__signals_500ms": {
+          "prevented": 4,
+          "induced": 19,
+          "gained": 12,
+          "lost": 33,
+          "healthy": {
+            "prevented": 3,
+            "induced": 0,
+            "gained": 3,
+            "lost": 1
+          },
+          "fewer_falls": {
+            "net": -15,
+            "rate": -0.027777777777777776,
+            "ci": [
+              -0.046296296296296294,
+              -0.009259259259259259
+            ]
+          },
+          "more_walks": {
+            "net": -21,
+            "rate": -0.03888888888888889,
+            "ci": [
+              -0.06481481481481481,
+              -0.012962962962962963
+            ]
+          }
+        },
+        "weights_500ms__vs__signals_500ms": {
+          "prevented": 4,
+          "induced": 4,
+          "gained": 6,
+          "lost": 7,
+          "healthy": {
+            "prevented": 3,
+            "induced": 1,
+            "gained": 3,
+            "lost": 1
+          },
+          "fewer_falls": {
+            "net": 0,
+            "rate": 0.0,
+            "ci": [
+              -0.011111111111111112,
+              0.011111111111111112
+            ]
+          },
+          "more_walks": {
+            "net": -1,
+            "rate": -0.001851851851851852,
+            "ci": [
+              -0.014814814814814815,
+              0.011111111111111112
+            ]
+          }
+        },
+        "weights_500ms__vs__weights_200ms": {
+          "prevented": 16,
+          "induced": 1,
+          "gained": 26,
+          "lost": 6,
+          "healthy": {
+            "prevented": 0,
+            "induced": 1,
+            "gained": 0,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 15,
+            "rate": 0.027777777777777776,
+            "ci": [
+              0.012962962962962963,
+              0.044444444444444446
+            ]
+          },
+          "more_walks": {
+            "net": 20,
+            "rate": 0.037037037037037035,
+            "ci": [
+              0.014814814814814815,
+              0.05925925925925926
+            ]
+          }
+        }
+      }
+    },
+    "pushed": {
+      "results": {
+        "untreated": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 0,
+            "falls": 164,
+            "walks": 283
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 0,
+            "falls": 22,
+            "walks": 138
+          }
+        },
+        "weights_200ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 258,
+            "falls": 91,
+            "walks": 371
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 5,
+            "falls": 22,
+            "walks": 138
+          }
+        },
+        "signals_200ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 248,
+            "falls": 128,
+            "walks": 328
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 13,
+            "falls": 28,
+            "walks": 129
+          }
+        },
+        "weights_500ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 306,
+            "falls": 71,
+            "walks": 388
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 7,
+            "falls": 23,
+            "walks": 138
+          }
+        },
+        "signals_500ms": {
+          "all": {
+            "n": 540,
+            "missing": 54,
+            "unstable": 0,
+            "acted": 324,
+            "falls": 74,
+            "walks": 387
+          },
+          "healthy": {
+            "n": 180,
+            "missing": 18,
+            "unstable": 0,
+            "acted": 10,
+            "falls": 26,
+            "walks": 134
+          }
+        }
+      },
+      "contrasts": {
+        "weights_200ms__vs__untreated": {
+          "prevented": 73,
+          "induced": 0,
+          "gained": 88,
+          "lost": 0,
+          "healthy": {
+            "prevented": 0,
+            "induced": 0,
+            "gained": 0,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 73,
+            "rate": 0.13518518518518519,
+            "ci": [
+              0.1111111111111111,
+              0.1574074074074074
+            ]
+          },
+          "more_walks": {
+            "net": 88,
+            "rate": 0.16296296296296298,
+            "ci": [
+              0.13703703703703704,
+              0.18888888888888888
+            ]
+          }
+        },
+        "signals_200ms__vs__untreated": {
+          "prevented": 45,
+          "induced": 9,
+          "gained": 58,
+          "lost": 13,
+          "healthy": {
+            "prevented": 0,
+            "induced": 6,
+            "gained": 0,
+            "lost": 9
+          },
+          "fewer_falls": {
+            "net": 36,
+            "rate": 0.06666666666666667,
+            "ci": [
+              0.04259259259259259,
+              0.08888888888888889
+            ]
+          },
+          "more_walks": {
+            "net": 45,
+            "rate": 0.08333333333333333,
+            "ci": [
+              0.053703703703703705,
+              0.1111111111111111
+            ]
+          }
+        },
+        "weights_500ms__vs__untreated": {
+          "prevented": 95,
+          "induced": 2,
+          "gained": 108,
+          "lost": 3,
+          "healthy": {
+            "prevented": 0,
+            "induced": 1,
+            "gained": 0,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 93,
+            "rate": 0.17222222222222222,
+            "ci": [
+              0.14814814814814814,
+              0.1962962962962963
+            ]
+          },
+          "more_walks": {
+            "net": 105,
+            "rate": 0.19444444444444445,
+            "ci": [
+              0.16296296296296298,
+              0.22407407407407406
+            ]
+          }
+        },
+        "signals_500ms__vs__untreated": {
+          "prevented": 95,
+          "induced": 5,
+          "gained": 111,
+          "lost": 7,
+          "healthy": {
+            "prevented": 0,
+            "induced": 4,
+            "gained": 0,
+            "lost": 4
+          },
+          "fewer_falls": {
+            "net": 90,
+            "rate": 0.16666666666666666,
+            "ci": [
+              0.1388888888888889,
+              0.1925925925925926
+            ]
+          },
+          "more_walks": {
+            "net": 104,
+            "rate": 0.1925925925925926,
+            "ci": [
+              0.15925925925925927,
+              0.22407407407407406
+            ]
+          }
+        },
+        "weights_200ms__vs__signals_200ms": {
+          "prevented": 45,
+          "induced": 8,
+          "gained": 51,
+          "lost": 8,
+          "healthy": {
+            "prevented": 6,
+            "induced": 0,
+            "gained": 9,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 37,
+            "rate": 0.06851851851851852,
+            "ci": [
+              0.044444444444444446,
+              0.09444444444444444
+            ]
+          },
+          "more_walks": {
+            "net": 43,
+            "rate": 0.07962962962962963,
+            "ci": [
+              0.05,
+              0.11296296296296296
+            ]
+          }
+        },
+        "weights_200ms__vs__signals_500ms": {
+          "prevented": 10,
+          "induced": 27,
+          "gained": 18,
+          "lost": 34,
+          "healthy": {
+            "prevented": 4,
+            "induced": 0,
+            "gained": 4,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": -17,
+            "rate": -0.03148148148148148,
+            "ci": [
+              -0.05185185185185185,
+              -0.011111111111111112
+            ]
+          },
+          "more_walks": {
+            "net": -16,
+            "rate": -0.02962962962962963,
+            "ci": [
+              -0.05555555555555555,
+              -0.001851851851851852
+            ]
+          }
+        },
+        "weights_500ms__vs__signals_500ms": {
+          "prevented": 7,
+          "induced": 4,
+          "gained": 5,
+          "lost": 4,
+          "healthy": {
+            "prevented": 4,
+            "induced": 1,
+            "gained": 4,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 3,
+            "rate": 0.005555555555555556,
+            "ci": [
+              -0.009259259259259259,
+              0.020370370370370372
+            ]
+          },
+          "more_walks": {
+            "net": 1,
+            "rate": 0.001851851851851852,
+            "ci": [
+              -0.009259259259259259,
+              0.014814814814814815
+            ]
+          }
+        },
+        "weights_500ms__vs__weights_200ms": {
+          "prevented": 24,
+          "induced": 4,
+          "gained": 30,
+          "lost": 13,
+          "healthy": {
+            "prevented": 0,
+            "induced": 1,
+            "gained": 0,
+            "lost": 0
+          },
+          "fewer_falls": {
+            "net": 20,
+            "rate": 0.037037037037037035,
+            "ci": [
+              0.020370370370370372,
+              0.053703703703703705
+            ]
+          },
+          "more_walks": {
+            "net": 17,
+            "rate": 0.03148148148148148,
+            "ci": [
+              0.007407407407407408,
+              0.053703703703703705
+            ]
+          }
+        }
+      }
+    }
+  }
+}

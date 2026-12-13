@@ -1,0 +1,98 @@
+{
+  "arms": {
+    "codes": {
+      "answers": 180,
+      "errors": 26,
+      "mean_completion_tokens": 1837.9055555555556,
+      "mean_score": 0.8389681955990455,
+      "pass_rate": 0.8388888888888889,
+      "passed": 151,
+      "passes_by_manual": [
+        2,
+        3,
+        17,
+        38
+      ],
+      "passes_by_seed": [
+        52,
+        51,
+        48
+      ],
+      "stopped_and_passed": {
+        "2048": 151,
+        "4096": 151
+      },
+      "truncated": 0
+    },
+    "familiar": {
+      "answers": 180,
+      "errors": 23,
+      "mean_completion_tokens": 2018.4833333333333,
+      "mean_score": 0.8666666666664136,
+      "pass_rate": 0.8666666666666667,
+      "passed": 156,
+      "passes_by_manual": [
+        3,
+        3,
+        9,
+        45
+      ],
+      "passes_by_seed": [
+        54,
+        50,
+        52
+      ],
+      "stopped_and_passed": {
+        "2048": 148,
+        "4096": 156
+      },
+      "truncated": 0
+    },
+    "swapped": {
+      "answers": 180,
+      "errors": 33,
+      "mean_completion_tokens": 2016.2055555555555,
+      "mean_score": 0.8055555555553429,
+      "pass_rate": 0.8055555555555556,
+      "passed": 145,
+      "passes_by_manual": [
+        3,
+        6,
+        14,
+        37
+      ],
+      "passes_by_seed": [
+        50,
+        47,
+        48
+      ],
+      "stopped_and_passed": {
+        "2048": 140,
+        "4096": 145
+      },
+      "truncated": 0
+    }
+  },
+  "pass_rate_change": {
+    "codes": {
+      "delta": -0.027777777777777776,
+      "interval_95": [
+        -0.10555555555555554,
+        0.05
+      ],
+      "problems_down": 17,
+      "problems_tied": 33,
+      "problems_up": 10
+    },
+    "swapped": {
+      "delta": -0.06111111111111111,
+      "interval_95": [
+        -0.1388888888888889,
+        0.022222222222222223
+      ],
+      "problems_down": 20,
+      "problems_tied": 30,
+      "problems_up": 10
+    }
+  }
+}

@@ -51,18 +51,21 @@ The primary metric is exact fault type and joint, or a healthy decision on a hea
 
 ## Did learning the wiring also teach diagnosis?
 
-The trained model tried to repair every healthy robot. Acting on its answers led to fewer successful walks than leaving the robot alone. The signal rule left all 24 healthy robots alone.
+Both trained models performed worse than unmodified Inkling here. Acting on either model's answers led to fewer successful walks than leaving the robot alone. The signal rule left all 24 healthy cases alone.
 
 | Method | Motor correct | Sensor correct | Healthy correct | All correct | Walked after reset |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Leave every channel alone | 0/24 | 0/24 | 24/24 | 24/72 | 58/72 |
 | Signal rule | 22/24 | 24/24 | 24/24 | 70/72 | 71/72 |
 | Original Inkling | 66/72 | 71/72 | 31/72 | 168/216 | 175/216 |
-| Trained Inkling | 8/72 | 40/72 | 0/72 | 48/216 | 157/216 |
+| First fit, ordered tables | 8/72 | 40/72 | 0/72 | 48/216 | 157/216 |
+| New fit, lookup by name | 33/72 | 55/72 | 2/72 | 90/216 | 161/216 |
 
-The two fixed methods ran once each. For seeds 0, 1 and 2, original Inkling got 56, 57 and 55 cases right. The trained model got 18, 16 and 14. Of the 216 paired answers, 47 were both correct, 121 were correct only before training, one was correct only after training and 47 were both wrong. One original answer ran out of tokens.
+The two fixed methods ran once each. For seeds 0, 1 and 2, original Inkling got 56, 57 and 55 cases right. The first fit got 18, 16 and 14. Of the 216 paired answers, 47 were both correct, 121 were correct only before training, one was correct only after training and 47 were both wrong. One original answer ran out of tokens.
 
-Without any change, 174 of the 216 repeated walks met the distance target. The original model recovered 40 failed walks and spoiled 39 successes. The trained model recovered six and spoiled 23. In the matched runs, both passed 126 walks, only the original passed 49, only the trained model passed 31 and neither passed ten. A successful walk alone is weak evidence for a correct diagnosis here. Most of the untreated robots could already walk.
+Without any change, 174 of the 216 repeated walks met the distance target. The original model recovered 40 failed walks and spoiled 39 successes. The first fit recovered six and spoiled 23. In the matched runs, both passed 126 walks, only the original passed 49, only the first fit passed 31 and neither passed ten. A successful walk alone is weak evidence for a correct diagnosis here. Most of the untreated robots could already walk.
+
+We tested [the new fit](BY_NAME.md) later on the same cases and seeds. It got 33, 29 and 28 right. Acting on its [216 answers](results/balanced/diagnosis/models.jsonl) recovered 19 failed walks and spoiled 32 successes. It prevented 15 falls and caused 36. Of 72 healthy cases, it correctly left two alone, gave two invalid answers and proposed 68 unnecessary changes. Those changes made 25 healthy robots fall. [The experiment using only the controller files and recorded signals](PORTS.md) gives the decision to a separate numerical detector.
 
 ## Could a correction still help during the same walk?
 

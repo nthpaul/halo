@@ -1,0 +1,428 @@
+{
+  "decode": [
+    {
+      "drift": 0,
+      "tokens": 768,
+      "wrong": 1
+    },
+    {
+      "drift": 0,
+      "tokens": 768,
+      "wrong": 1
+    },
+    {
+      "drift": 0,
+      "tokens": 768,
+      "wrong": 1
+    }
+  ],
+  "detail": {
+    "adapter": [
+      {
+        "avg_nll": 0.016333017498254776,
+        "hash": "1b5432789f8bb21f4ea487a34f55efae49c58f7f299acf5b07aa1ab001c3d1e6",
+        "id": "surgery-hw-s1-00001",
+        "split": "seen",
+        "tokens": 1437,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.018494905903935432,
+        "hash": "3eb2c851b532f3ead1e70044383be8cc8eef3173ab782593990e8f318d2e6654",
+        "id": "surgery-hw-s1-00007",
+        "split": "seen",
+        "tokens": 1470,
+        "wrong": 7
+      },
+      {
+        "avg_nll": 0.014839595183730125,
+        "hash": "ff3367973a38ce65e0024e3f4307b4881347855e4ffb8381f9e3338e7e3aa48a",
+        "id": "surgery-hw-s1-00008",
+        "split": "seen",
+        "tokens": 1656,
+        "wrong": 3
+      },
+      {
+        "avg_nll": 0.01648852415382862,
+        "hash": "52f52bc27410b3018a0b8b464e8f1f2dd35b5bb58d08d69e7f7697b790b58548",
+        "id": "surgery-hw-s1-00011",
+        "split": "seen",
+        "tokens": 1651,
+        "wrong": 5
+      },
+      {
+        "avg_nll": 0.024822736158967018,
+        "hash": "1a8ba45410f7f2c2f46f615c6f973e9217d01aa9d12da65493f1fffdedb5bd78",
+        "id": "surgery-hw-s1-00013",
+        "split": "seen",
+        "tokens": 1480,
+        "wrong": 7
+      },
+      {
+        "avg_nll": 0.02382672019302845,
+        "hash": "f86e198719838afd00e106c6c1b18e44c35b32676767ce3ddc9acd7ef3cc3f04",
+        "id": "surgery-hw-s1-00017",
+        "split": "seen",
+        "tokens": 1436,
+        "wrong": 5
+      },
+      {
+        "avg_nll": 0.01671798713505268,
+        "hash": "f7ef0a0408fed1c8569ac2d01adc4209ea4fa98b0d6c5267a188f949bb736db3",
+        "id": "surgery-hw-s1-00018",
+        "split": "seen",
+        "tokens": 1651,
+        "wrong": 3
+      },
+      {
+        "avg_nll": 0.019376426935195923,
+        "hash": "b954b1b7973dc9b750d5a1f522f208ea927e0525d79552d4691dc5a80dc5f255",
+        "id": "surgery-hw-s1-00020",
+        "split": "seen",
+        "tokens": 1444,
+        "wrong": 5
+      },
+      {
+        "avg_nll": 0.017721744254231453,
+        "hash": "f33596e84b260bb7685e6e699a89944234d944b638761a3fd715a3be87cf13b8",
+        "id": "surgery-hw-s32102-00002",
+        "split": "fresh",
+        "tokens": 1444,
+        "wrong": 7
+      },
+      {
+        "avg_nll": 0.017585547640919685,
+        "hash": "11422774ac6affd937a78e7bb640651ed8a03b5d55979105def325d820d46841",
+        "id": "surgery-hw-s32102-00005",
+        "split": "fresh",
+        "tokens": 1643,
+        "wrong": 7
+      },
+      {
+        "avg_nll": 0.024258559569716454,
+        "hash": "67dac1f1e6a3d60691fd5a35658a6ea3807a708578297fe85651b2fae143e3db",
+        "id": "surgery-hw-s32102-00008",
+        "split": "fresh",
+        "tokens": 1468,
+        "wrong": 5
+      },
+      {
+        "avg_nll": 0.018873779103159904,
+        "hash": "b637071b5bf160f27edf2d29341734dd4b5556f33202de57591e2a59bb8b4924",
+        "id": "surgery-hw-s32102-00012",
+        "split": "fresh",
+        "tokens": 1475,
+        "wrong": 5
+      },
+      {
+        "avg_nll": 0.020757382735610008,
+        "hash": "287c167ff3a5d37cb0efa6b6dd613413e7c1bec92d47189103611918187112f6",
+        "id": "surgery-hw-s32101-00004",
+        "split": "g1",
+        "tokens": 1837,
+        "wrong": 9
+      },
+      {
+        "avg_nll": 0.019929034635424614,
+        "hash": "88d86836c1b33715ca742849fc2d123a064171dcb995a9e33e66c628155317b7",
+        "id": "surgery-hw-s32101-00007",
+        "split": "g1",
+        "tokens": 1842,
+        "wrong": 8
+      },
+      {
+        "avg_nll": 0.017400624230504036,
+        "hash": "feeb31d0b3cc4bbb079fd7edcca37461d120a356e318977d6a94b0e7e78eb115",
+        "id": "surgery-hw-s32101-00009",
+        "split": "g1",
+        "tokens": 1764,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.01723417453467846,
+        "hash": "a78879d580f9e198378d9bd38e07da1d490c36b43c22a7d09049ffdf3f2eaac9",
+        "id": "surgery-hw-s32101-00019",
+        "split": "g1",
+        "tokens": 1835,
+        "wrong": 7
+      }
+    ],
+    "merged": [
+      {
+        "avg_nll": 0.01897183619439602,
+        "hash": "1b5432789f8bb21f4ea487a34f55efae49c58f7f299acf5b07aa1ab001c3d1e6",
+        "id": "surgery-hw-s1-00001",
+        "split": "seen",
+        "tokens": 1437,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.018737364560365677,
+        "hash": "3eb2c851b532f3ead1e70044383be8cc8eef3173ab782593990e8f318d2e6654",
+        "id": "surgery-hw-s1-00007",
+        "split": "seen",
+        "tokens": 1470,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.016836751252412796,
+        "hash": "ff3367973a38ce65e0024e3f4307b4881347855e4ffb8381f9e3338e7e3aa48a",
+        "id": "surgery-hw-s1-00008",
+        "split": "seen",
+        "tokens": 1656,
+        "wrong": 5
+      },
+      {
+        "avg_nll": 0.01586095429956913,
+        "hash": "52f52bc27410b3018a0b8b464e8f1f2dd35b5bb58d08d69e7f7697b790b58548",
+        "id": "surgery-hw-s1-00011",
+        "split": "seen",
+        "tokens": 1651,
+        "wrong": 4
+      },
+      {
+        "avg_nll": 0.022920867428183556,
+        "hash": "1a8ba45410f7f2c2f46f615c6f973e9217d01aa9d12da65493f1fffdedb5bd78",
+        "id": "surgery-hw-s1-00013",
+        "split": "seen",
+        "tokens": 1480,
+        "wrong": 8
+      },
+      {
+        "avg_nll": 0.024198701605200768,
+        "hash": "f86e198719838afd00e106c6c1b18e44c35b32676767ce3ddc9acd7ef3cc3f04",
+        "id": "surgery-hw-s1-00017",
+        "split": "seen",
+        "tokens": 1436,
+        "wrong": 5
+      },
+      {
+        "avg_nll": 0.01677950844168663,
+        "hash": "f7ef0a0408fed1c8569ac2d01adc4209ea4fa98b0d6c5267a188f949bb736db3",
+        "id": "surgery-hw-s1-00018",
+        "split": "seen",
+        "tokens": 1651,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.02107531763613224,
+        "hash": "b954b1b7973dc9b750d5a1f522f208ea927e0525d79552d4691dc5a80dc5f255",
+        "id": "surgery-hw-s1-00020",
+        "split": "seen",
+        "tokens": 1444,
+        "wrong": 5
+      },
+      {
+        "avg_nll": 0.014732765965163708,
+        "hash": "f33596e84b260bb7685e6e699a89944234d944b638761a3fd715a3be87cf13b8",
+        "id": "surgery-hw-s32102-00002",
+        "split": "fresh",
+        "tokens": 1444,
+        "wrong": 3
+      },
+      {
+        "avg_nll": 0.01776023395359516,
+        "hash": "11422774ac6affd937a78e7bb640651ed8a03b5d55979105def325d820d46841",
+        "id": "surgery-hw-s32102-00005",
+        "split": "fresh",
+        "tokens": 1643,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.02683747373521328,
+        "hash": "67dac1f1e6a3d60691fd5a35658a6ea3807a708578297fe85651b2fae143e3db",
+        "id": "surgery-hw-s32102-00008",
+        "split": "fresh",
+        "tokens": 1468,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.024201184511184692,
+        "hash": "b637071b5bf160f27edf2d29341734dd4b5556f33202de57591e2a59bb8b4924",
+        "id": "surgery-hw-s32102-00012",
+        "split": "fresh",
+        "tokens": 1475,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.020438702777028084,
+        "hash": "287c167ff3a5d37cb0efa6b6dd613413e7c1bec92d47189103611918187112f6",
+        "id": "surgery-hw-s32101-00004",
+        "split": "g1",
+        "tokens": 1837,
+        "wrong": 8
+      },
+      {
+        "avg_nll": 0.025144079700112343,
+        "hash": "88d86836c1b33715ca742849fc2d123a064171dcb995a9e33e66c628155317b7",
+        "id": "surgery-hw-s32101-00007",
+        "split": "g1",
+        "tokens": 1842,
+        "wrong": 9
+      },
+      {
+        "avg_nll": 0.019445879384875298,
+        "hash": "feeb31d0b3cc4bbb079fd7edcca37461d120a356e318977d6a94b0e7e78eb115",
+        "id": "surgery-hw-s32101-00009",
+        "split": "g1",
+        "tokens": 1764,
+        "wrong": 7
+      },
+      {
+        "avg_nll": 0.015923889353871346,
+        "hash": "a78879d580f9e198378d9bd38e07da1d490c36b43c22a7d09049ffdf3f2eaac9",
+        "id": "surgery-hw-s32101-00019",
+        "split": "g1",
+        "tokens": 1835,
+        "wrong": 8
+      }
+    ],
+    "vllm": [
+      {
+        "avg_nll": 0.01670749564755773,
+        "hash": "1b5432789f8bb21f4ea487a34f55efae49c58f7f299acf5b07aa1ab001c3d1e6",
+        "id": "surgery-hw-s1-00001",
+        "split": "seen",
+        "tokens": 1437,
+        "wrong": 3
+      },
+      {
+        "avg_nll": 0.02040944175323035,
+        "hash": "3eb2c851b532f3ead1e70044383be8cc8eef3173ab782593990e8f318d2e6654",
+        "id": "surgery-hw-s1-00007",
+        "split": "seen",
+        "tokens": 1470,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.01684812482911675,
+        "hash": "ff3367973a38ce65e0024e3f4307b4881347855e4ffb8381f9e3338e7e3aa48a",
+        "id": "surgery-hw-s1-00008",
+        "split": "seen",
+        "tokens": 1656,
+        "wrong": 4
+      },
+      {
+        "avg_nll": 0.017371530727396275,
+        "hash": "52f52bc27410b3018a0b8b464e8f1f2dd35b5bb58d08d69e7f7697b790b58548",
+        "id": "surgery-hw-s1-00011",
+        "split": "seen",
+        "tokens": 1651,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.023347532767433517,
+        "hash": "1a8ba45410f7f2c2f46f615c6f973e9217d01aa9d12da65493f1fffdedb5bd78",
+        "id": "surgery-hw-s1-00013",
+        "split": "seen",
+        "tokens": 1480,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.024282293765286754,
+        "hash": "f86e198719838afd00e106c6c1b18e44c35b32676767ce3ddc9acd7ef3cc3f04",
+        "id": "surgery-hw-s1-00017",
+        "split": "seen",
+        "tokens": 1436,
+        "wrong": 5
+      },
+      {
+        "avg_nll": 0.017114745845924904,
+        "hash": "f7ef0a0408fed1c8569ac2d01adc4209ea4fa98b0d6c5267a188f949bb736db3",
+        "id": "surgery-hw-s1-00018",
+        "split": "seen",
+        "tokens": 1651,
+        "wrong": 4
+      },
+      {
+        "avg_nll": 0.01999547601674473,
+        "hash": "b954b1b7973dc9b750d5a1f522f208ea927e0525d79552d4691dc5a80dc5f255",
+        "id": "surgery-hw-s1-00020",
+        "split": "seen",
+        "tokens": 1444,
+        "wrong": 5
+      },
+      {
+        "avg_nll": 0.016198876074732936,
+        "hash": "f33596e84b260bb7685e6e699a89944234d944b638761a3fd715a3be87cf13b8",
+        "id": "surgery-hw-s32102-00002",
+        "split": "fresh",
+        "tokens": 1444,
+        "wrong": 5
+      },
+      {
+        "avg_nll": 0.018366964223449054,
+        "hash": "11422774ac6affd937a78e7bb640651ed8a03b5d55979105def325d820d46841",
+        "id": "surgery-hw-s32102-00005",
+        "split": "fresh",
+        "tokens": 1643,
+        "wrong": 8
+      },
+      {
+        "avg_nll": 0.025446479885330015,
+        "hash": "67dac1f1e6a3d60691fd5a35658a6ea3807a708578297fe85651b2fae143e3db",
+        "id": "surgery-hw-s32102-00008",
+        "split": "fresh",
+        "tokens": 1468,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.02038893946568629,
+        "hash": "b637071b5bf160f27edf2d29341734dd4b5556f33202de57591e2a59bb8b4924",
+        "id": "surgery-hw-s32102-00012",
+        "split": "fresh",
+        "tokens": 1475,
+        "wrong": 5
+      },
+      {
+        "avg_nll": 0.023085819758442674,
+        "hash": "287c167ff3a5d37cb0efa6b6dd613413e7c1bec92d47189103611918187112f6",
+        "id": "surgery-hw-s32101-00004",
+        "split": "g1",
+        "tokens": 1837,
+        "wrong": 9
+      },
+      {
+        "avg_nll": 0.02157038644467491,
+        "hash": "88d86836c1b33715ca742849fc2d123a064171dcb995a9e33e66c628155317b7",
+        "id": "surgery-hw-s32101-00007",
+        "split": "g1",
+        "tokens": 1842,
+        "wrong": 8
+      },
+      {
+        "avg_nll": 0.01742454839060159,
+        "hash": "feeb31d0b3cc4bbb079fd7edcca37461d120a356e318977d6a94b0e7e78eb115",
+        "id": "surgery-hw-s32101-00009",
+        "split": "g1",
+        "tokens": 1764,
+        "wrong": 6
+      },
+      {
+        "avg_nll": 0.018498727996269733,
+        "hash": "a78879d580f9e198378d9bd38e07da1d490c36b43c22a7d09049ffdf3f2eaac9",
+        "id": "surgery-hw-s32101-00019",
+        "split": "g1",
+        "tokens": 1835,
+        "wrong": 8
+      }
+    ]
+  },
+  "summary": {
+    "adapter": {
+      "errors": 95,
+      "mean_nll": 0.018959088481299416,
+      "tokens": 25533
+    },
+    "merged": {
+      "errors": 98,
+      "mean_nll": 0.019919907319362145,
+      "tokens": 25533
+    },
+    "vllm": {
+      "errors": 94,
+      "mean_nll": 0.019776981439290797,
+      "tokens": 25533
+    }
+  }
+}

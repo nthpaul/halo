@@ -1,0 +1,100 @@
+{
+  "atol": 1e-10,
+  "notes": {
+    "base": {
+      "all_weights": {
+        "both": 0,
+        "neither": 103,
+        "original": 59,
+        "reversed": 0
+      },
+      "attempts": 180,
+      "input_bias": {
+        "both": 0,
+        "neither": 4,
+        "original": 158,
+        "reversed": 0
+      },
+      "missing": 18,
+      "output": {
+        "both": 0,
+        "neither": 8,
+        "original": 154,
+        "reversed": 0
+      },
+      "usable": 162
+    },
+    "trained": {
+      "all_weights": {
+        "both": 0,
+        "neither": 25,
+        "original": 0,
+        "reversed": 17
+      },
+      "attempts": 180,
+      "input_bias": {
+        "both": 0,
+        "neither": 0,
+        "original": 0,
+        "reversed": 42
+      },
+      "missing": 138,
+      "output": {
+        "both": 0,
+        "neither": 6,
+        "original": 0,
+        "reversed": 36
+      },
+      "usable": 42
+    }
+  },
+  "primary": {
+    "base": {
+      "all_weights": {
+        "both": 0,
+        "neither": 102,
+        "original": 67,
+        "reversed": 0
+      },
+      "attempts": 180,
+      "input_bias": {
+        "both": 0,
+        "neither": 3,
+        "original": 166,
+        "reversed": 0
+      },
+      "missing": 11,
+      "output": {
+        "both": 0,
+        "neither": 8,
+        "original": 161,
+        "reversed": 0
+      },
+      "usable": 169
+    },
+    "trained": {
+      "all_weights": {
+        "both": 0,
+        "neither": 1,
+        "original": 137,
+        "reversed": 0
+      },
+      "attempts": 180,
+      "input_bias": {
+        "both": 0,
+        "neither": 0,
+        "original": 138,
+        "reversed": 0
+      },
+      "missing": 42,
+      "output": {
+        "both": 0,
+        "neither": 0,
+        "original": 138,
+        "reversed": 0
+      },
+      "usable": 138
+    }
+  },
+  "rtol": 1e-10
+}

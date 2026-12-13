@@ -1,0 +1,252 @@
+{
+  "diagnosis": {
+    "base": {
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "per_seed": [
+        {
+          "mean_tokens": 1423.736111111111,
+          "seed": 0,
+          "truncated": 0
+        },
+        {
+          "mean_tokens": 1358.5694444444443,
+          "seed": 1,
+          "truncated": 0
+        },
+        {
+          "mean_tokens": 1422.111111111111,
+          "seed": 2,
+          "truncated": 1
+        }
+      ],
+      "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
+    },
+    "cases": 72,
+    "sha256": "7927cffd1ead5c2a0a6d9b49c8901b9e71847bb86488ff660afb757e8f5a329e",
+    "trained": {
+      "model": "nthpaul/Inkling-2-Mini-Rewire-By-Name",
+      "per_seed": [
+        {
+          "mean_tokens": 843.2638888888889,
+          "seed": 0,
+          "truncated": 1
+        },
+        {
+          "mean_tokens": 837.375,
+          "seed": 1,
+          "truncated": 0
+        },
+        {
+          "mean_tokens": 954.875,
+          "seed": 2,
+          "truncated": 1
+        }
+      ],
+      "revision": "9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb"
+    }
+  },
+  "math": {
+    "base": {
+      "attempts": 600,
+      "correct": 582,
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "per_seed": [
+        {
+          "correct": 193,
+          "mean_tokens": 283.95,
+          "seed": 0,
+          "truncated": 0
+        },
+        {
+          "correct": 194,
+          "mean_tokens": 267.365,
+          "seed": 1,
+          "truncated": 0
+        },
+        {
+          "correct": 195,
+          "mean_tokens": 260.95,
+          "seed": 2,
+          "truncated": 0
+        }
+      ],
+      "rate": 0.97,
+      "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
+    },
+    "cases": 200,
+    "paired": {
+      "delta": -0.026666666666666665,
+      "interval_95": [
+        -0.04833333333333333,
+        -0.006666666666666667
+      ],
+      "problems_down": 15,
+      "problems_tied": 183,
+      "problems_up": 2
+    },
+    "sha256": "e5681ffe70b3dbafaaac8061808a61cf48ec9b81348e9f78fdc1583f4f773500",
+    "trained": {
+      "attempts": 600,
+      "correct": 566,
+      "model": "nthpaul/Inkling-2-Mini-Rewire-By-Name",
+      "per_seed": [
+        {
+          "correct": 188,
+          "mean_tokens": 253.23,
+          "seed": 0,
+          "truncated": 0
+        },
+        {
+          "correct": 190,
+          "mean_tokens": 237.115,
+          "seed": 1,
+          "truncated": 0
+        },
+        {
+          "correct": 188,
+          "mean_tokens": 252.715,
+          "seed": 2,
+          "truncated": 0
+        }
+      ],
+      "rate": 0.9433333333333334,
+      "revision": "9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb"
+    }
+  },
+  "science": {
+    "base": {
+      "attempts": 300,
+      "correct": 288,
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "per_seed": [
+        {
+          "correct": 97,
+          "mean_tokens": 114.71,
+          "seed": 0,
+          "truncated": 0
+        },
+        {
+          "correct": 96,
+          "mean_tokens": 111.63,
+          "seed": 1,
+          "truncated": 0
+        },
+        {
+          "correct": 95,
+          "mean_tokens": 120.25,
+          "seed": 2,
+          "truncated": 0
+        }
+      ],
+      "rate": 0.96,
+      "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
+    },
+    "cases": 100,
+    "paired": {
+      "delta": -0.0033333333333333335,
+      "interval_95": [
+        -0.03333333333333333,
+        0.02666666666666667
+      ],
+      "problems_down": 3,
+      "problems_tied": 95,
+      "problems_up": 2
+    },
+    "sha256": "dcfb9ee780883b86e0c0219b4e7f2170b094dfbc3ff04cbbb1aba0cb2fb1262d",
+    "trained": {
+      "attempts": 300,
+      "correct": 287,
+      "model": "nthpaul/Inkling-2-Mini-Rewire-By-Name",
+      "per_seed": [
+        {
+          "correct": 96,
+          "mean_tokens": 122.2,
+          "seed": 0,
+          "truncated": 0
+        },
+        {
+          "correct": 95,
+          "mean_tokens": 120.31,
+          "seed": 1,
+          "truncated": 0
+        },
+        {
+          "correct": 96,
+          "mean_tokens": 122.97,
+          "seed": 2,
+          "truncated": 0
+        }
+      ],
+      "rate": 0.9566666666666667,
+      "revision": "9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb"
+    }
+  },
+  "tools": {
+    "base": {
+      "attempts": 180,
+      "correct": 180,
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "per_seed": [
+        {
+          "correct": 60,
+          "mean_tokens": 124.33333333333333,
+          "seed": 0,
+          "truncated": 0
+        },
+        {
+          "correct": 60,
+          "mean_tokens": 126.21666666666667,
+          "seed": 1,
+          "truncated": 0
+        },
+        {
+          "correct": 60,
+          "mean_tokens": 124.5,
+          "seed": 2,
+          "truncated": 0
+        }
+      ],
+      "rate": 1.0,
+      "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
+    },
+    "cases": 60,
+    "paired": {
+      "delta": 0.0,
+      "interval_95": [
+        0.0,
+        0.0
+      ],
+      "problems_down": 0,
+      "problems_tied": 60,
+      "problems_up": 0
+    },
+    "sha256": "66bcefadc986571b322ec54f333cbf6d98f45738d35c0200809c55d201416f42",
+    "trained": {
+      "attempts": 180,
+      "correct": 180,
+      "model": "nthpaul/Inkling-2-Mini-Rewire-By-Name",
+      "per_seed": [
+        {
+          "correct": 60,
+          "mean_tokens": 114.71666666666667,
+          "seed": 0,
+          "truncated": 0
+        },
+        {
+          "correct": 60,
+          "mean_tokens": 109.76666666666667,
+          "seed": 1,
+          "truncated": 0
+        },
+        {
+          "correct": 60,
+          "mean_tokens": 120.93333333333334,
+          "seed": 2,
+          "truncated": 0
+        }
+      ],
+      "rate": 1.0,
+      "revision": "9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb"
+    }
+  }
+}

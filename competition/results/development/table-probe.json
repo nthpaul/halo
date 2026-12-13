@@ -1,0 +1,65 @@
+{
+  "chat-fresh": {
+    "avg_tokens": 2486.5625,
+    "errors": 15,
+    "n": 16,
+    "passed": 0,
+    "stopped": 11
+  },
+  "chat-g1": {
+    "avg_tokens": 2549.0625,
+    "errors": 31,
+    "n": 32,
+    "passed": 1,
+    "stopped": 25
+  },
+  "chat-seen": {
+    "avg_tokens": 2001.0625,
+    "errors": 15,
+    "n": 16,
+    "passed": 1,
+    "stopped": 14
+  },
+  "forced-fresh": {
+    "avg_tokens": 1940.6875,
+    "errors": 12,
+    "n": 16,
+    "passed": 0,
+    "stopped": 14
+  },
+  "forced-g1": {
+    "avg_tokens": 2826.9375,
+    "errors": 32,
+    "n": 32,
+    "passed": 0,
+    "stopped": 20
+  },
+  "forced-seen": {
+    "avg_tokens": 2149.625,
+    "errors": 15,
+    "n": 16,
+    "passed": 0,
+    "stopped": 13
+  },
+  "forced1-fresh": {
+    "avg_tokens": 3000.8125,
+    "errors": 16,
+    "n": 16,
+    "passed": 0,
+    "stopped": 8
+  },
+  "forced1-g1": {
+    "avg_tokens": 3077,
+    "errors": 32,
+    "n": 32,
+    "passed": 0,
+    "stopped": 17
+  },
+  "forced1-seen": {
+    "avg_tokens": 2660.875,
+    "errors": 16,
+    "n": 16,
+    "passed": 0,
+    "stopped": 10
+  }
+}

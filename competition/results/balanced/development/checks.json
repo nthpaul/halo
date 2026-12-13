@@ -1,0 +1,108 @@
+{
+  "challenge_sha256": "a31f14d3e630a3cb4a9f6ed73d720d2d9ac6808b14cb71111a209243d5f2d191",
+  "checkpoint": "transfer-calibration-v6",
+  "code_files_verified": 8,
+  "evaluation_cases": {
+    "budget": {
+      "duplicate_counts": {
+        "content_hash": 0,
+        "id": 0,
+        "target": 0,
+        "target_no_motor_ids": 0
+      },
+      "items": 60
+    },
+    "challenge": {
+      "duplicate_counts": {
+        "content_hash": 0,
+        "id": 0,
+        "target": 0,
+        "target_no_motor_ids": 0
+      },
+      "items": 60
+    },
+    "development": {
+      "duplicate_counts": {
+        "content_hash": 0,
+        "id": 0,
+        "target": 0,
+        "target_no_motor_ids": 0
+      },
+      "items": 32
+    },
+    "format": {
+      "duplicate_counts": {
+        "content_hash": 0,
+        "id": 0,
+        "target": 0,
+        "target_no_motor_ids": 0
+      },
+      "items": 60
+    },
+    "primary": {
+      "duplicate_counts": {
+        "content_hash": 0,
+        "id": 0,
+        "target": 0,
+        "target_no_motor_ids": 0
+      },
+      "items": 60
+    }
+  },
+  "evaluation_prompts_checked": {
+    "challenge": 240,
+    "prior": 572
+  },
+  "exact_train_prompt_overlap": {
+    "challenge": 0,
+    "prior": 0
+  },
+  "example_prefix": {
+    "challenge_requests_with_shared_example": 0,
+    "earlier_requests_with_shared_example": 120,
+    "new_training_input_verbatim_in_example": false,
+    "original_training_configuration": "surgery-hw-s1-00007"
+  },
+  "examples": 630,
+  "formats": {
+    "label": {
+      "all_rows_moved": 45,
+      "items": 164,
+      "order_changed": 124,
+      "original_order": 40,
+      "reversed": 0
+    },
+    "prose": {
+      "all_rows_moved": 45,
+      "items": 157,
+      "order_changed": 119,
+      "original_order": 38,
+      "reversed": 0
+    },
+    "table": {
+      "all_rows_moved": 84,
+      "items": 309,
+      "order_changed": 244,
+      "original_order": 65,
+      "reversed": 0
+    }
+  },
+  "match_original": {
+    "same_original_answer": 0,
+    "same_original_prompt": 65
+  },
+  "matching_first_training_targets": 630,
+  "matching_first_training_user_texts": 65,
+  "provenance_sha256": "8d67bd2a0bd04df688f4dda43377208ad386cd372002318b8f34398d3b6936a1",
+  "same_training_items_rerendered": {
+    "field_same_full_prompt": 0,
+    "field_same_motor_block": 0,
+    "notes_same_full_prompt": 0,
+    "notes_same_motor_block": 0,
+    "shuffled_same_full_prompt": 0,
+    "shuffled_same_motor_block": 309,
+    "standard_same_full_prompt": 65,
+    "standard_same_motor_block": 309
+  },
+  "training_sha256": "7fed09d2432a30e8983086c714a0286a071a593f5e63b4d11f8359f2d03374b5"
+}

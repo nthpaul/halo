@@ -1,0 +1,30 @@
+{
+  "by_kind": {
+    "healthy": {
+      "correct": 24,
+      "total": 24
+    },
+    "motor": {
+      "correct": 22,
+      "total": 24
+    },
+    "sensor": {
+      "correct": 24,
+      "total": 24
+    }
+  },
+  "correct": 70,
+  "falls_after": 1,
+  "falls_before": 8,
+  "false_repairs": 0,
+  "invalid": 0,
+  "lost": 0,
+  "mujoco": "3.3.7",
+  "numpy": "2.4.6",
+  "restored": 13,
+  "solver": "signal_rule",
+  "split": "test",
+  "total": 72,
+  "walks_after": 71,
+  "walks_before": 58
+}

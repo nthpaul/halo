@@ -1,0 +1,140 @@
+{
+  "all": {
+    "extended": {
+      "attempts": 240,
+      "by_layout": {
+        "field": {
+          "attempts": 60,
+          "mean_score": 0.9999999999998824,
+          "passed": 60,
+          "unsupported_grammar": 0
+        },
+        "notes": {
+          "attempts": 60,
+          "mean_score": 0.9999999999998824,
+          "passed": 60,
+          "unsupported_grammar": 0
+        },
+        "shuffled": {
+          "attempts": 60,
+          "mean_score": 0.9999999999998824,
+          "passed": 60,
+          "unsupported_grammar": 0
+        },
+        "standard": {
+          "attempts": 60,
+          "mean_score": 0.9999999999998824,
+          "passed": 60,
+          "unsupported_grammar": 0
+        }
+      },
+      "mean_score": 0.9999999999998824,
+      "passed": 240,
+      "unsupported_grammar": 0
+    },
+    "original": {
+      "attempts": 240,
+      "by_layout": {
+        "field": {
+          "attempts": 60,
+          "mean_score": 0.0,
+          "passed": 0,
+          "unsupported_grammar": 60
+        },
+        "notes": {
+          "attempts": 60,
+          "mean_score": 0.9999999999998824,
+          "passed": 60,
+          "unsupported_grammar": 0
+        },
+        "shuffled": {
+          "attempts": 60,
+          "mean_score": 0.0,
+          "passed": 0,
+          "unsupported_grammar": 60
+        },
+        "standard": {
+          "attempts": 60,
+          "mean_score": 0.9999999999998824,
+          "passed": 60,
+          "unsupported_grammar": 0
+        }
+      },
+      "mean_score": 0.4999999999999412,
+      "passed": 120,
+      "unsupported_grammar": 120
+    }
+  },
+  "all_prompts_sha256": "a31f14d3e630a3cb4a9f6ed73d720d2d9ac6808b14cb71111a209243d5f2d191",
+  "draw": 32106,
+  "items_sha256": "1e5bf56967908debc79ba22b27d5ba10bffccad09e967bb8b98f427718c9172e",
+  "mixed": {
+    "extended": {
+      "attempts": 60,
+      "by_layout": {
+        "field": {
+          "attempts": 15,
+          "mean_score": 0.9999999999998994,
+          "passed": 15,
+          "unsupported_grammar": 0
+        },
+        "notes": {
+          "attempts": 15,
+          "mean_score": 0.9999999999999,
+          "passed": 15,
+          "unsupported_grammar": 0
+        },
+        "shuffled": {
+          "attempts": 15,
+          "mean_score": 0.9999999999998698,
+          "passed": 15,
+          "unsupported_grammar": 0
+        },
+        "standard": {
+          "attempts": 15,
+          "mean_score": 0.9999999999998603,
+          "passed": 15,
+          "unsupported_grammar": 0
+        }
+      },
+      "mean_score": 0.9999999999998824,
+      "passed": 60,
+      "unsupported_grammar": 0
+    },
+    "original": {
+      "attempts": 60,
+      "by_layout": {
+        "field": {
+          "attempts": 15,
+          "mean_score": 0.0,
+          "passed": 0,
+          "unsupported_grammar": 15
+        },
+        "notes": {
+          "attempts": 15,
+          "mean_score": 0.9999999999999,
+          "passed": 15,
+          "unsupported_grammar": 0
+        },
+        "shuffled": {
+          "attempts": 15,
+          "mean_score": 0.0,
+          "passed": 0,
+          "unsupported_grammar": 15
+        },
+        "standard": {
+          "attempts": 15,
+          "mean_score": 0.9999999999998603,
+          "passed": 15,
+          "unsupported_grammar": 0
+        }
+      },
+      "mean_score": 0.4999999999999401,
+      "passed": 30,
+      "unsupported_grammar": 30
+    }
+  },
+  "mixed_prompts_sha256": "638f249229a1346aac4c3cdef32ba19a0a7d0e8cb9f11283db653b7de3b9086d",
+  "post_hoc": true,
+  "threshold": 0.999
+}

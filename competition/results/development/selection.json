@@ -1,0 +1,11 @@
+{
+  "audit": "logic/merge-audit.json",
+  "checkpoint": "transfer-logic-v4",
+  "data": "logic",
+  "description": "Each target defines a reusable conversion first and then fills in the motor tables in edit. The code folds the conversion into the original input and output layers.",
+  "epochs": 3,
+  "generator": "python3 agentmimic_tasks/surgery/logic_first.py /tmp/rewire",
+  "source": "c5e994766e743c4ee7b57c1c38c554818737b991",
+  "steps": 237,
+  "train_sha256": "9285286b47af0162983fb6e5383d0f8883ffe82f82d11fbe893cc6d77f989aad"
+}

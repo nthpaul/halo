@@ -1,0 +1,148 @@
+{
+  "arms": {
+    "base": {
+      "rate": 0.8111111111111111,
+      "status": {
+        "fell": 20,
+        "missing": 11,
+        "short": 3,
+        "walked": 146
+      },
+      "total": 180,
+      "walked": 146
+    },
+    "reference": {
+      "rate": 1.0,
+      "status": {
+        "walked": 180
+      },
+      "total": 180,
+      "walked": 180
+    },
+    "rewired": {
+      "rate": 0.0,
+      "status": {
+        "fell": 180
+      },
+      "total": 180,
+      "walked": 0
+    },
+    "stock": {
+      "rate": 1.0,
+      "status": {
+        "walked": 180
+      },
+      "total": 180,
+      "walked": 180
+    },
+    "trained": {
+      "rate": 0.7611111111111111,
+      "status": {
+        "fell": 1,
+        "missing": 42,
+        "walked": 137
+      },
+      "total": 180,
+      "walked": 137
+    }
+  },
+  "by_recipe": {
+    "g1_real:direct": {
+      "base": {
+        "rate": 0.9019607843137255,
+        "status": {
+          "fell": 4,
+          "short": 1,
+          "walked": 46
+        },
+        "total": 51,
+        "walked": 46
+      },
+      "trained": {
+        "rate": 0.7058823529411765,
+        "status": {
+          "missing": 15,
+          "walked": 36
+        },
+        "total": 51,
+        "walked": 36
+      }
+    },
+    "g1_real:linkage": {
+      "base": {
+        "rate": 0.7751937984496124,
+        "status": {
+          "fell": 16,
+          "missing": 11,
+          "short": 2,
+          "walked": 100
+        },
+        "total": 129,
+        "walked": 100
+      },
+      "trained": {
+        "rate": 0.7829457364341085,
+        "status": {
+          "fell": 1,
+          "missing": 27,
+          "walked": 101
+        },
+        "total": 129,
+        "walked": 101
+      }
+    }
+  },
+  "difference": {
+    "ci95": [
+      -0.15,
+      0.05
+    ],
+    "estimate": -0.05,
+    "resamples": 10000,
+    "seed": 0,
+    "unit": "item"
+  },
+  "examples": {
+    "base_only": {
+      "item_id": "surgery-hw-s32103-00176",
+      "seed": 1
+    },
+    "both": {
+      "item_id": "surgery-hw-s32103-00001",
+      "seed": 0
+    },
+    "trained_only": {
+      "item_id": "surgery-hw-s32103-00022",
+      "seed": 1
+    }
+  },
+  "items": 60,
+  "max_reference_gap_m": 1.509903313490213e-14,
+  "pairs": {
+    "base_only": 39,
+    "both": 107,
+    "neither": 4,
+    "trained_only": 30
+  },
+  "score_vs_walk": {
+    "base": {
+      "both": 119,
+      "neither": 23,
+      "no_rollout": 11,
+      "score_only": 0,
+      "walk_only": 27
+    },
+    "trained": {
+      "both": 137,
+      "neither": 1,
+      "no_rollout": 42,
+      "score_only": 0,
+      "walk_only": 0
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ]
+}

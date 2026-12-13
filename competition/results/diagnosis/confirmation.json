@@ -1,0 +1,488 @@
+{
+  "healthy_0.25": {
+    "confirm": {
+      "actions": 0,
+      "call_interval": [
+        2.163786513422073e-19,
+        0.0021295989189679524
+      ],
+      "calls": 0,
+      "correct_repairs": 0,
+      "versus_immediate": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 5,
+        "restored": 5,
+        "walks": 1800
+      },
+      "versus_unchanged": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      }
+    },
+    "immediate": {
+      "actions": 8,
+      "call_interval": [
+        0.0022537739368459053,
+        0.008745784102842333
+      ],
+      "calls": 8,
+      "correct_repairs": 0,
+      "versus_immediate": {
+        "falls": 5,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1795
+      },
+      "versus_unchanged": {
+        "falls": 5,
+        "lost": 5,
+        "new_falls": 5,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1795
+      }
+    },
+    "n": 1800,
+    "rejected_at_least_once": 8,
+    "unchanged_falls": 0,
+    "unchanged_walks": 1800,
+    "wait": {
+      "actions": 8,
+      "call_interval": [
+        0.0022537739368459053,
+        0.008745784102842333
+      ],
+      "calls": 8,
+      "correct_repairs": 0,
+      "versus_immediate": {
+        "falls": 7,
+        "lost": 3,
+        "new_falls": 3,
+        "prevented": 1,
+        "restored": 0,
+        "walks": 1792
+      },
+      "versus_unchanged": {
+        "falls": 7,
+        "lost": 8,
+        "new_falls": 7,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1792
+      }
+    }
+  },
+  "healthy_0.5": {
+    "confirm": {
+      "actions": 0,
+      "call_interval": [
+        2.163786513422073e-19,
+        0.0021295989189679524
+      ],
+      "calls": 0,
+      "correct_repairs": 0,
+      "versus_immediate": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      },
+      "versus_unchanged": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      }
+    },
+    "immediate": {
+      "actions": 2,
+      "call_interval": [
+        0.00030475964479970114,
+        0.004042329054348323
+      ],
+      "calls": 2,
+      "correct_repairs": 0,
+      "versus_immediate": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      },
+      "versus_unchanged": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      }
+    },
+    "n": 1800,
+    "rejected_at_least_once": 2,
+    "unchanged_falls": 0,
+    "unchanged_walks": 1800,
+    "wait": {
+      "actions": 2,
+      "call_interval": [
+        0.00030475964479970114,
+        0.004042329054348323
+      ],
+      "calls": 2,
+      "correct_repairs": 0,
+      "versus_immediate": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      },
+      "versus_unchanged": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      }
+    }
+  },
+  "healthy_0.75": {
+    "confirm": {
+      "actions": 0,
+      "call_interval": [
+        2.163786513422073e-19,
+        0.0021295989189679524
+      ],
+      "calls": 0,
+      "correct_repairs": 0,
+      "versus_immediate": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      },
+      "versus_unchanged": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      }
+    },
+    "immediate": {
+      "actions": 0,
+      "call_interval": [
+        2.163786513422073e-19,
+        0.0021295989189679524
+      ],
+      "calls": 0,
+      "correct_repairs": 0,
+      "versus_immediate": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      },
+      "versus_unchanged": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      }
+    },
+    "n": 1800,
+    "rejected_at_least_once": 0,
+    "unchanged_falls": 0,
+    "unchanged_walks": 1800,
+    "wait": {
+      "actions": 0,
+      "call_interval": [
+        2.163786513422073e-19,
+        0.0021295989189679524
+      ],
+      "calls": 0,
+      "correct_repairs": 0,
+      "versus_immediate": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      },
+      "versus_unchanged": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 1800
+      }
+    }
+  },
+  "motor_0.25": {
+    "confirm": {
+      "actions": 360,
+      "call_interval": [
+        0.9894419431113063,
+        0.9999999999999998
+      ],
+      "calls": 360,
+      "correct_repairs": 360,
+      "versus_immediate": {
+        "falls": 0,
+        "lost": 3,
+        "new_falls": 0,
+        "prevented": 2,
+        "restored": 2,
+        "walks": 357
+      },
+      "versus_unchanged": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 120,
+        "restored": 173,
+        "walks": 357
+      }
+    },
+    "immediate": {
+      "actions": 360,
+      "call_interval": [
+        0.9894419431113063,
+        0.9999999999999998
+      ],
+      "calls": 360,
+      "correct_repairs": 358,
+      "versus_immediate": {
+        "falls": 2,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 358
+      },
+      "versus_unchanged": {
+        "falls": 2,
+        "lost": 2,
+        "new_falls": 2,
+        "prevented": 120,
+        "restored": 176,
+        "walks": 358
+      }
+    },
+    "n": 360,
+    "rejected_at_least_once": 28,
+    "unchanged_falls": 120,
+    "unchanged_walks": 184,
+    "wait": {
+      "actions": 360,
+      "call_interval": [
+        0.9894419431113063,
+        0.9999999999999998
+      ],
+      "calls": 360,
+      "correct_repairs": 358,
+      "versus_immediate": {
+        "falls": 2,
+        "lost": 3,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 355
+      },
+      "versus_unchanged": {
+        "falls": 2,
+        "lost": 2,
+        "new_falls": 2,
+        "prevented": 120,
+        "restored": 173,
+        "walks": 355
+      }
+    }
+  },
+  "motor_0.5": {
+    "confirm": {
+      "actions": 360,
+      "call_interval": [
+        0.9894419431113063,
+        0.9999999999999998
+      ],
+      "calls": 360,
+      "correct_repairs": 360,
+      "versus_immediate": {
+        "falls": 0,
+        "lost": 2,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 358
+      },
+      "versus_unchanged": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 145,
+        "restored": 198,
+        "walks": 358
+      }
+    },
+    "immediate": {
+      "actions": 360,
+      "call_interval": [
+        0.9894419431113063,
+        0.9999999999999998
+      ],
+      "calls": 360,
+      "correct_repairs": 360,
+      "versus_immediate": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 360
+      },
+      "versus_unchanged": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 145,
+        "restored": 200,
+        "walks": 360
+      }
+    },
+    "n": 360,
+    "rejected_at_least_once": 24,
+    "unchanged_falls": 145,
+    "unchanged_walks": 160,
+    "wait": {
+      "actions": 360,
+      "call_interval": [
+        0.9894419431113063,
+        0.9999999999999998
+      ],
+      "calls": 360,
+      "correct_repairs": 360,
+      "versus_immediate": {
+        "falls": 0,
+        "lost": 2,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 358
+      },
+      "versus_unchanged": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 145,
+        "restored": 198,
+        "walks": 358
+      }
+    }
+  },
+  "motor_0.75": {
+    "confirm": {
+      "actions": 320,
+      "call_interval": [
+        0.8522310262304299,
+        0.9173349295228084
+      ],
+      "calls": 320,
+      "correct_repairs": 320,
+      "versus_immediate": {
+        "falls": 2,
+        "lost": 4,
+        "new_falls": 2,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 356
+      },
+      "versus_unchanged": {
+        "falls": 2,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 159,
+        "restored": 213,
+        "walks": 356
+      }
+    },
+    "immediate": {
+      "actions": 354,
+      "call_interval": [
+        0.9641208412232218,
+        0.9923397037843743
+      ],
+      "calls": 354,
+      "correct_repairs": 354,
+      "versus_immediate": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 360
+      },
+      "versus_unchanged": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 161,
+        "restored": 217,
+        "walks": 360
+      }
+    },
+    "n": 360,
+    "rejected_at_least_once": 70,
+    "unchanged_falls": 161,
+    "unchanged_walks": 143,
+    "wait": {
+      "actions": 354,
+      "call_interval": [
+        0.9641208412232218,
+        0.9923397037843743
+      ],
+      "calls": 354,
+      "correct_repairs": 354,
+      "versus_immediate": {
+        "falls": 1,
+        "lost": 3,
+        "new_falls": 1,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 357
+      },
+      "versus_unchanged": {
+        "falls": 1,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 160,
+        "restored": 214,
+        "walks": 357
+      }
+    }
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "base": {
+    "checks": [
+      {
+        "arrays": 55,
+        "max_tokens": 32000,
+        "model": "thinkingmachines/Inkling-2-Mini",
+        "prompts_sha256": "8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2",
+        "raw_sha256": "9cc4ec50aceb257e695aabb691e80500e35a29d213a93243422ebce257b1a4ec",
+        "reasoning_effort": "low",
+        "scored_sha256": "2835171441f83ca1eea91985fb6a368882dc4a485d55c7ae7f0f95fc8ecbd9ec",
+        "seconds": 647.168781326,
+        "seed": 0,
+        "temperature": 1.0
+      },
+      {
+        "arrays": 55,
+        "max_tokens": 32000,
+        "model": "thinkingmachines/Inkling-2-Mini",
+        "prompts_sha256": "8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2",
+        "raw_sha256": "c081731732580076d8c80e4068640acf33914a298b88f4a274c43d51e52e2488",
+        "reasoning_effort": "low",
+        "scored_sha256": "c223c207e6dfa7f07e3d755f43639f799ccbc410678a6228b8320b18e9310b68",
+        "seconds": 631.7251561369999,
+        "seed": 1,
+        "temperature": 1.0
+      },
+      {
+        "arrays": 58,
+        "max_tokens": 32000,
+        "model": "thinkingmachines/Inkling-2-Mini",
+        "prompts_sha256": "8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2",
+        "raw_sha256": "8ee178f23b86e5f98c99e9444f74e98cef3adce52dd6e9ba1a8e72788f9bd03a",
+        "reasoning_effort": "low",
+        "scored_sha256": "28a500ee8a094969b6e7541e2d554bf909e07a0f410005a024e7a5a372d2b1fc",
+        "seconds": 611.6655917560001,
+        "seed": 2,
+        "temperature": 1.0
+      }
+    ],
+    "result": {
+      "answers": 180,
+      "errors": 12,
+      "mean_completion_tokens": 22171.972222222223,
+      "mean_score": 0.743791405946435,
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "pass_rate": 0.65,
+      "passed": 117,
+      "prompts_sha256": "8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2",
+      "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+      "truncated": 5,
+      "variant": "standard"
+    }
+  },
+  "execution": {
+    "command_seconds": 2243.5189383340003,
+    "dataset_revision": "7c1949a3f3eb6ff4d1cf12c608b4ed0059584dec",
+    "exit_code": 0,
+    "git": "f46dfdbb0bd1217101ed308fd449485d0602d01e",
+    "gpu": "name, memory.total [MiB]\nNVIDIA H200, 143771 MiB",
+    "image": "public.ecr.aws/whitecircle/halo:vllm-0.34.0rc1.dev1133-1.3.1",
+    "model_revision": "c7e084b875ed163b98ead3110ed39b45c7e2b98f",
+    "name": "transfer-replay-01",
+    "run_command": "bash -eo pipefail -c 'export HF_HUB_DISABLE_IMPLICIT_TOKEN=1; z=$(python3 -c \"from huggingface_hub import hf_hub_download; import sys; print(hf_hub_download(sys.argv[1],sys.argv[2],repo_type=sys.argv[3],revision=sys.argv[4],token=False))\" nthpaul/inkling-2-mini-rewire evaluation.zip dataset 7c1949a3f3eb6ff4d1cf12c608b4ed0059584dec); echo \"3ddc4264e586886c61515864258400100cd3e69df5e34e32c004a38d8886621e  $z\" | sha256sum -c -; d=$(mktemp -d); python3 -m zipfile -e \"$z\" \"$d\"; python3 \"$d/agentmimic_tasks/surgery/transfer_eval.py\" nthpaul/Inkling-2-Mini-Rewire --model-revision c7e084b875ed163b98ead3110ed39b45c7e2b98f --baseline thinkingmachines/Inkling-2-Mini --prompts-sha256 8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2'",
+    "tree": "base",
+    "validated": true,
+    "zip_compared_to": "c5e994766e743c4ee7b57c1c38c554818737b991"
+  },
+  "items_sha256": "a6d222ef6299af5e5650e8bec06da502c4a0470b7cd20bea97f7f12afce8a0db",
+  "paired": {
+    "base": {
+      "answers": 180,
+      "errors": 12,
+      "mean_completion_tokens": 22171.972222222223,
+      "mean_score": 0.743791405946435,
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "pass_rate": 0.65,
+      "passed": 117,
+      "per_recipe": {
+        "g1_real:direct": {
+          "answers": 51,
+          "errors": 0,
+          "mean_completion_tokens": 18126.058823529413,
+          "mean_score": 0.8445254106743665,
+          "pass_rate": 0.803921568627451,
+          "passed": 41,
+          "truncated": 0
+        },
+        "g1_real:linkage": {
+          "answers": 129,
+          "errors": 12,
+          "mean_completion_tokens": 23771.51937984496,
+          "mean_score": 0.7039663343098109,
+          "pass_rate": 0.5891472868217055,
+          "passed": 76,
+          "truncated": 5
+        }
+      },
+      "per_seed": [
+        {
+          "answers": 60,
+          "errors": 5,
+          "mean_completion_tokens": 22352.466666666667,
+          "mean_score": 0.766418069725136,
+          "pass_rate": 0.6833333333333333,
+          "passed": 41,
+          "truncated": 3
+        },
+        {
+          "answers": 60,
+          "errors": 5,
+          "mean_completion_tokens": 22363.333333333332,
+          "mean_score": 0.7164558478852285,
+          "pass_rate": 0.65,
+          "passed": 39,
+          "truncated": 2
+        },
+        {
+          "answers": 60,
+          "errors": 2,
+          "mean_completion_tokens": 21800.116666666665,
+          "mean_score": 0.7485003002289405,
+          "pass_rate": 0.6166666666666667,
+          "passed": 37,
+          "truncated": 0
+        }
+      ],
+      "truncated": 5
+    },
+    "completion_tokens": {
+      "delta": -20272.166666666668,
+      "interval_95": [
+        -21156.736805555556,
+        -19381.022638888888
+      ],
+      "problems_down": 60,
+      "problems_tied": 0,
+      "problems_up": 0
+    },
+    "items": 60,
+    "pass_rate": {
+      "delta": 0.14444444444444443,
+      "interval_95": [
+        0.03333333333333333,
+        0.25000000000000006
+      ],
+      "problems_down": 13,
+      "problems_tied": 19,
+      "problems_up": 28
+    },
+    "prompts_sha256": "8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2",
+    "score": {
+      "delta": 0.05065303849783724,
+      "interval_95": [
+        -0.04063993579053725,
+        0.13904216851568316
+      ],
+      "problems_down": 18,
+      "problems_tied": 0,
+      "problems_up": 42
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "trained": {
+      "answers": 180,
+      "errors": 35,
+      "mean_completion_tokens": 1899.8055555555557,
+      "mean_score": 0.7944444444442723,
+      "model": "nthpaul/Inkling-2-Mini-Rewire",
+      "pass_rate": 0.7944444444444444,
+      "passed": 143,
+      "per_recipe": {
+        "g1_real:direct": {
+          "answers": 51,
+          "errors": 11,
+          "mean_completion_tokens": 1846.2745098039215,
+          "mean_score": 0.7843137254900436,
+          "pass_rate": 0.7843137254901961,
+          "passed": 40,
+          "truncated": 0
+        },
+        "g1_real:linkage": {
+          "answers": 129,
+          "errors": 24,
+          "mean_completion_tokens": 1920.968992248062,
+          "mean_score": 0.7984496124029208,
+          "pass_rate": 0.7984496124031008,
+          "passed": 103,
+          "truncated": 0
+        }
+      },
+      "per_seed": [
+        {
+          "answers": 60,
+          "errors": 12,
+          "mean_completion_tokens": 1893.8333333333333,
+          "mean_score": 0.7999999999998483,
+          "pass_rate": 0.8,
+          "passed": 48,
+          "truncated": 0
+        },
+        {
+          "answers": 60,
+          "errors": 14,
+          "mean_completion_tokens": 1898.05,
+          "mean_score": 0.7333333333331589,
+          "pass_rate": 0.7333333333333333,
+          "passed": 44,
+          "truncated": 0
+        },
+        {
+          "answers": 60,
+          "errors": 9,
+          "mean_completion_tokens": 1907.5333333333333,
+          "mean_score": 0.8499999999998096,
+          "pass_rate": 0.85,
+          "passed": 51,
+          "truncated": 0
+        }
+      ],
+      "truncated": 0
+    },
+    "variant": "standard"
+  },
+  "prompts_sha256": "8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2",
+  "recount": {
+    "base": {
+      "answers": 180,
+      "errors": 12,
+      "mean_completion_tokens": 22171.972222222223,
+      "mean_score": 0.743791405946435,
+      "pass_rate": 0.65,
+      "passed": 117,
+      "passes_by_manual": [
+        7,
+        9,
+        24,
+        20
+      ],
+      "passes_by_seed": [
+        41,
+        39,
+        37
+      ],
+      "stopped_and_passed": {
+        "16384": 14,
+        "2048": 0,
+        "32000": 117,
+        "4096": 0,
+        "8192": 0
+      },
+      "truncated": 5
+    },
+    "paired_counts": {
+      "both": 91,
+      "neither": 11,
+      "only_base": 26,
+      "only_trained": 52
+    },
+    "pass_rate": {
+      "delta": 0.14444444444444443,
+      "interval_95": [
+        0.03333333333333333,
+        0.25000000000000006
+      ],
+      "problems_down": 13,
+      "problems_tied": 19,
+      "problems_up": 28
+    },
+    "trained": {
+      "answers": 180,
+      "errors": 35,
+      "mean_completion_tokens": 1899.8055555555557,
+      "mean_score": 0.7944444444442723,
+      "pass_rate": 0.7944444444444444,
+      "passed": 143,
+      "passes_by_manual": [
+        1,
+        8,
+        18,
+        33
+      ],
+      "passes_by_seed": [
+        48,
+        44,
+        51
+      ],
+      "stopped_and_passed": {
+        "16384": 143,
+        "2048": 143,
+        "32000": 143,
+        "4096": 143,
+        "8192": 143
+      },
+      "truncated": 0
+    }
+  },
+  "same_width": {
+    "base": {
+      "answers": 60,
+      "errors": 5,
+      "mean_completion_tokens": 22129.6,
+      "mean_score": 0.6844796972915597,
+      "pass_rate": 0.5833333333333334,
+      "passed": 35,
+      "truncated": 3
+    },
+    "trained": {
+      "answers": 60,
+      "errors": 6,
+      "mean_completion_tokens": 1891.9166666666667,
+      "mean_score": 0.8833333333331808,
+      "pass_rate": 0.8833333333333333,
+      "passed": 53,
+      "truncated": 0
+    }
+  },
+  "sampling_seeds": [
+    0,
+    1,
+    2
+  ],
+  "trained": {
+    "checks": [
+      {
+        "arrays": 48,
+        "max_tokens": 32000,
+        "model": "nthpaul/Inkling-2-Mini-Rewire",
+        "prompts_sha256": "8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2",
+        "raw_sha256": "f9c223a0224812178ed44a7354cf755ca6946e26263176b4fb055774468c77fc",
+        "reasoning_effort": "low",
+        "scored_sha256": "59d1173930f2fa60e2f337e4dd1e68fb57f0a21ce055bca8115d26501073224b",
+        "seconds": 37.208603448000304,
+        "seed": 0,
+        "temperature": 1.0
+      },
+      {
+        "arrays": 46,
+        "max_tokens": 32000,
+        "model": "nthpaul/Inkling-2-Mini-Rewire",
+        "prompts_sha256": "8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2",
+        "raw_sha256": "de5b352b09b2d4356b5b75cf9729b4c07469fa3208a71b82d8cad3266efe579e",
+        "reasoning_effort": "low",
+        "scored_sha256": "c0222bf7a71c651f8724cffd73766a4d25aa5235f3ee1efdb13165db55769f17",
+        "seconds": 35.07183392500019,
+        "seed": 1,
+        "temperature": 1.0
+      },
+      {
+        "arrays": 51,
+        "max_tokens": 32000,
+        "model": "nthpaul/Inkling-2-Mini-Rewire",
+        "prompts_sha256": "8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2",
+        "raw_sha256": "69e5c09f54298e047617314121fc190fd8cb2d24ce47a23950aee0cf55f44781",
+        "reasoning_effort": "low",
+        "scored_sha256": "f59aff7bcc48e905b74f3457807031ce9aaee67b7e6431554b5bcc8248dceb79",
+        "seconds": 41.58020779900016,
+        "seed": 2,
+        "temperature": 1.0
+      }
+    ],
+    "result": {
+      "answers": 180,
+      "errors": 35,
+      "mean_completion_tokens": 1899.8055555555557,
+      "mean_score": 0.7944444444442723,
+      "model": "nthpaul/Inkling-2-Mini-Rewire",
+      "pass_rate": 0.7944444444444444,
+      "passed": 143,
+      "prompts_sha256": "8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2",
+      "revision": "c7e084b875ed163b98ead3110ed39b45c7e2b98f",
+      "truncated": 0,
+      "variant": "standard"
+    }
+  },
+  "variant": "standard",
+  "width_matches": 20
+}

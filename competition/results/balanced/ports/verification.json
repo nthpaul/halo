@@ -1,0 +1,31 @@
+{
+  "records": {
+    "base_missing": 18,
+    "base_launched": 162,
+    "base_pass_all_maps": 66,
+    "base_all_maps": 66,
+    "base_wrong_all_maps": 0,
+    "base_singular": 2,
+    "trained_launched": 162,
+    "trained_pass_all_maps": 160,
+    "trained_all_maps": 160,
+    "trained_missing": 18,
+    "trained_wrong_all_maps": 0,
+    "recordings": 1944,
+    "samples": 407795,
+    "trained_200ms_manual_agree": 968,
+    "trained_500ms_manual_agree": 968,
+    "trained_end_manual_agree": 969,
+    "identical_prefixes": 972,
+    "base_200ms_manual_agree": 920,
+    "base_500ms_manual_agree": 919,
+    "base_end_manual_agree": 912
+  },
+  "diagnoses": "e4b6f7d38e059489fbcd5337106ec417018c29a94f824f0bbb7be58765057e1d",
+  "schedule": "56e8a0420887afc8a8ef79b08625b08d1201beab546117dfbb57ed1bd0daee58",
+  "coordinate_tolerance": {
+    "rtol": 1e-10,
+    "atol": 1e-10
+  },
+  "coordinate_digest": "19c5c0a7f6c82e2488732e1736d83459783305aa5ca6393da8b29f2e7e5cd1c9"
+}

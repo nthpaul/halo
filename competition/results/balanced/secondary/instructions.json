@@ -1,0 +1,101 @@
+{
+  "base": {
+    "attempts": 1623,
+    "complete_correct": 1465,
+    "correct": 1465,
+    "instructions": 2502,
+    "instructions_met": 2324,
+    "mean_tokens": 819.807763401109,
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "per_seed": [
+      {
+        "attempts": 541,
+        "complete_correct": 493,
+        "correct": 493,
+        "instructions": 834,
+        "instructions_met": 779,
+        "mean_tokens": 799.3844731977819,
+        "seed": 0,
+        "truncated": 3
+      },
+      {
+        "attempts": 541,
+        "complete_correct": 485,
+        "correct": 485,
+        "instructions": 834,
+        "instructions_met": 774,
+        "mean_tokens": 831.7726432532347,
+        "seed": 1,
+        "truncated": 3
+      },
+      {
+        "attempts": 541,
+        "complete_correct": 487,
+        "correct": 487,
+        "instructions": 834,
+        "instructions_met": 771,
+        "mean_tokens": 828.2661737523106,
+        "seed": 2,
+        "truncated": 6
+      }
+    ],
+    "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "truncated": 12
+  },
+  "cases": 541,
+  "paired": {
+    "delta": -0.07024029574861368,
+    "interval_95": [
+      -0.09242144177449169,
+      -0.04867529266789895
+    ],
+    "problems_down": 102,
+    "problems_tied": 403,
+    "problems_up": 36
+  },
+  "sha256": "777954f95e45a1e014fc9467f26a26309ba11e8ddae2e76d0c278a7ed62fcbaf",
+  "source": "4f8b1d34ffe4f6440b4ed5a14af16b22699e8546",
+  "trained": {
+    "attempts": 1623,
+    "complete_correct": 1351,
+    "correct": 1351,
+    "instructions": 2502,
+    "instructions_met": 2194,
+    "mean_tokens": 749.5773259396179,
+    "model": "nthpaul/Inkling-2-Mini-Rewire-By-Name",
+    "per_seed": [
+      {
+        "attempts": 541,
+        "complete_correct": 448,
+        "correct": 448,
+        "instructions": 834,
+        "instructions_met": 731,
+        "mean_tokens": 752.1330868761553,
+        "seed": 0,
+        "truncated": 4
+      },
+      {
+        "attempts": 541,
+        "complete_correct": 450,
+        "correct": 450,
+        "instructions": 834,
+        "instructions_met": 727,
+        "mean_tokens": 743.463955637708,
+        "seed": 1,
+        "truncated": 9
+      },
+      {
+        "attempts": 541,
+        "complete_correct": 453,
+        "correct": 453,
+        "instructions": 834,
+        "instructions_met": 736,
+        "mean_tokens": 753.1349353049908,
+        "seed": 2,
+        "truncated": 6
+      }
+    ],
+    "revision": "9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb",
+    "truncated": 19
+  }
+}

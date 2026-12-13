@@ -28,13 +28,14 @@ track: "ft-inkling"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: ["modal"]
+partner_tracks:
+  - "modal"
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Inkling-2-Mini learns to write robot joint-retargeting maps with Halo rejection-sampling SFT"
+title: "Can a robot still walk when the rows in its manual move?"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Inkling-2-Mini writes a NumPy function that maps joint angles from one robot leg to another. We score how closely the thigh, shank and foot orientations match over 256 poses. In each of three rounds we sample eight answers per training problem and keep the shortest high-scoring answers. Halo trains a fresh attention LoRA adapter from the base model on all rows retained so far. On one H200 the frozen experts load in bf16 for training. The streaming merge keeps the original NVFP4 and MXFP8 experts for vLLM serving."
+description: "A simulated robot fell when rows moved in its manual. We trained Inkling to use joint names on 630 smaller examples and shuffled angle rows on 487. On new G1 wiring with four layouts, comparing unmodified Inkling with the new fit, joint-command matches changed from 114/180 to 160/180 and successful walks from 139/180 to 160/180. Mean completion tokens changed from 22,225 to 2,021."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,11 +56,11 @@ base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "bash agentmimic_tasks/retarget/run_eval.sh nthpaul/Inkling-2-Mini-Retarget"       # ONE command that reproduces your result
+  command: "bash -eo pipefail -c 'export HF_HUB_DISABLE_IMPLICIT_TOKEN=1; z=$(python3 -c \"from huggingface_hub import hf_hub_download; import sys; print(hf_hub_download(sys.argv[1],sys.argv[2],repo_type=sys.argv[3],revision=sys.argv[4],token=False))\" nthpaul/inkling-2-mini-rewire-by-name evaluation.zip dataset 8103d59bdd2ec2965b9a289fb6cd4029ef4aef1d); echo \"b7e8a942550d56c5eeb747afd4a3da51e6c84f9705a78fd02382025fdbcbd0ed  $z\" | sha256sum -c -; d=$(mktemp -d); python3 -m zipfile -e \"$z\" \"$d\"; python3 \"$d/agentmimic_tasks/surgery/transfer_eval.py\" nthpaul/Inkling-2-Mini-Rewire-By-Name --model-revision 9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb --baseline thinkingmachines/Inkling-2-Mini --item-seed 32106 --variant mixed --prompts-sha256 638f249229a1346aac4c3cdef32ba19a0a7d0e8cb9f11283db653b7de3b9086d'"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  minutes: 37.5162101274     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,21 +69,71 @@ run:
 # submission before we score it. Measure the base commit and your commit in the same job, with the same seed
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
-# STALE: baseline/value below are round 2's pre-hardening numbers. They are replaced by the
-# same-job judge run (base then round 3, official and HELD_OUT=1 sets, seeds 0/1/2) before submission.
 result:
-  metric: "joint retargeting score: mean over thigh, shank, foot and 256 poses of exp(-geodesic angle / 0.15)"        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: "score (0 to 1)"
-  baseline: 0.593    # headline number WITHOUT your change (base commit, or the base model)
-  value: 0.705       # the same WITH it
+  metric: "Share of attempts with mean exp(-worst joint target error in radians / 0.01) strictly above 0.999 across 12 joints, four sequences of 30 states each"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "fraction of attempts"
+  baseline: 0.6333333333333333    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.8888888888888888       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 0
-  conditions: "60 held-out items (item seed 1000), sampling seeds 0, 1, 2; vLLM on one H200, reasoning effort low, temperature 1.0, max 12,000 tokens, 60 s CPU limit per answer stated in the prompt; an answer without a code block scores 0"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "Both models in one H200 job, Halo 1.3.1 vLLM image. Draw 32106, first 60 G1 cases of 800 in order. Cycle table, shuffled angles, notes, field labels, 15 each. Runs 0 through 2 with request seeds 1000003 times run plus zero-based manual index. Temperature one, low effort, 32000 generated tokens, context 40960, up to 64 concurrent requests. No exemplars or retries. Invalid answers fail. Resample whole manuals. Weights and scorer cached before timing."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+    - {"label": "Balanced pass rate, seed 0", "baseline": 0.6166666666666667, "value": 0.9333333333333333}
+    - {"label": "Balanced mean score, seed 0", "baseline": 0.7163571685604408, "value": 0.933333333333145}
+    - {"label": "Balanced mean completion tokens, seed 0", "baseline": 22110.083333333332, "value": 2019.65}
+    - {"label": "Balanced errors, seed 0", "baseline": 7, "value": 4}
+    - {"label": "Balanced truncated, seed 0", "baseline": 3, "value": 0}
+    - {"label": "Balanced generation seconds, seed 0", "baseline": 637.0216132869999, "value": 39.39798001899999}
+    - {"label": "Balanced pass rate, seed 1", "baseline": 0.6166666666666667, "value": 0.8333333333333334}
+    - {"label": "Balanced mean score, seed 1", "baseline": 0.6831015619896736, "value": 0.8333333333331681}
+    - {"label": "Balanced mean completion tokens, seed 1", "baseline": 22699.983333333334, "value": 2019.5666666666666}
+    - {"label": "Balanced errors, seed 1", "baseline": 6, "value": 9}
+    - {"label": "Balanced truncated, seed 1", "baseline": 2, "value": 0}
+    - {"label": "Balanced generation seconds, seed 1", "baseline": 637.991933003, "value": 36.95342639199998}
+    - {"label": "Balanced pass rate, seed 2", "baseline": 0.6666666666666666, "value": 0.9}
+    - {"label": "Balanced mean score, seed 2", "baseline": 0.7442396025334003, "value": 0.8999999999998166}
+    - {"label": "Balanced mean completion tokens, seed 2", "baseline": 21866.066666666666, "value": 2025.1166666666666}
+    - {"label": "Balanced errors, seed 2", "baseline": 5, "value": 5}
+    - {"label": "Balanced truncated, seed 2", "baseline": 1, "value": 0}
+    - {"label": "Balanced generation seconds, seed 2", "baseline": 614.5445113610001, "value": 38.742046361999655}
+    - {"label": "Balanced passed", "baseline": 114, "value": 160}
+    - {"label": "Balanced errors", "baseline": 18, "value": 18}
+    - {"label": "Balanced truncated", "baseline": 6, "value": 0}
+    - {"label": "Balanced mean score", "baseline": 0.7145661110278383, "value": 0.8888888888887099}
+    - {"label": "Balanced mean completion tokens", "baseline": 22225.37777777778, "value": 2021.4444444444443}
+    - {"label": "field on 15 fresh manuals, passed", "baseline": 29, "value": 43}
+    - {"label": "field on 15 fresh manuals, errors", "baseline": 4, "value": 1}
+    - {"label": "field on 15 fresh manuals, truncated", "baseline": 2, "value": 0}
+    - {"label": "field on 15 fresh manuals, mean completion tokens", "baseline": 22175.266666666666, "value": 2023.4222222222222}
+    - {"label": "notes on 15 fresh manuals, passed", "baseline": 25, "value": 41}
+    - {"label": "notes on 15 fresh manuals, errors", "baseline": 5, "value": 4}
+    - {"label": "notes on 15 fresh manuals, truncated", "baseline": 2, "value": 0}
+    - {"label": "notes on 15 fresh manuals, mean completion tokens", "baseline": 23647.48888888889, "value": 2029.9777777777779}
+    - {"label": "shuffled on 15 fresh manuals, passed", "baseline": 31, "value": 37}
+    - {"label": "shuffled on 15 fresh manuals, errors", "baseline": 5, "value": 7}
+    - {"label": "shuffled on 15 fresh manuals, truncated", "baseline": 2, "value": 0}
+    - {"label": "shuffled on 15 fresh manuals, mean completion tokens", "baseline": 21938.777777777777, "value": 2030.2}
+    - {"label": "standard on 15 fresh manuals, passed", "baseline": 29, "value": 39}
+    - {"label": "standard on 15 fresh manuals, errors", "baseline": 4, "value": 6}
+    - {"label": "standard on 15 fresh manuals, truncated", "baseline": 0, "value": 0}
+    - {"label": "standard on 15 fresh manuals, mean completion tokens", "baseline": 21139.977777777778, "value": 2002.1777777777777}
+    - {"label": "Balanced command passes, direct", "baseline": 38, "value": 49}
+    - {"label": "Balanced command passes, linkage", "baseline": 76, "value": 111}
+    - {"label": "Balanced matching width passed", "baseline": 36, "value": 50}
+    - {"label": "Balanced matching width errors", "baseline": 6, "value": 2}
+    - {"label": "Balanced passing normal stops by 16384 tokens", "baseline": 14, "value": 160}
+    - {"label": "Balanced passing normal stops by 2048 tokens", "baseline": 0, "value": 148}
+    - {"label": "Balanced passing normal stops by 32000 tokens", "baseline": 114, "value": 160}
+    - {"label": "Balanced passing normal stops by 4096 tokens", "baseline": 0, "value": 160}
+    - {"label": "Balanced passing normal stops by 8192 tokens", "baseline": 0, "value": 160}
+    - {"label": "Balanced manuals with 0 of 3 passes", "baseline": 6, "value": 0}
+    - {"label": "Balanced manuals with 1 of 3 passes", "baseline": 17, "value": 3}
+    - {"label": "Balanced manuals with 2 of 3 passes", "baseline": 14, "value": 14}
+    - {"label": "Balanced manuals with 3 of 3 passes", "baseline": 23, "value": 43}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -105,15 +156,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/nthpaul/Inkling-2-Mini-Rewire-By-Name"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "agentmimic_tasks/configs/mini-retarget-sft.yaml"            # path of the Halo config you trained with
-  command: "python scripts/training/sft.py agentmimic_tasks/configs/mini-retarget-sft.yaml (run on Modal by agentmimic_tasks/modal_train.py, which fills in the dataset path and output dir), then python scripts/after_training/merge_peft_adapters.py --streaming"           # the training command you ran. Its seed goes in result.seed.
-  dataset: "https://huggingface.co/datasets/nthpaul/inkling-2-mini-retarget-sft"           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "agentmimic_tasks/retarget/build_sft.py"      # path of the code that generated it
-  generated_with: ["Modal (vLLM): thinkingmachines/Inkling-2-Mini", "Modal (vLLM): Inkling-2-Mini after round 1 of this recipe", "Modal (vLLM): Inkling-2-Mini after round 2 of this recipe"]    # models that generated the data, each as "<service>: <model>"
-  eval_command: "bash agentmimic_tasks/retarget/run_eval.sh <model id>"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: "generated by agentmimic_tasks/retarget/items.py: generate(seed=1000, n_items=60); no file needed"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "agentmimic_tasks/configs/mini-transfer-sft.yaml"            # path of the Halo config you trained with
+  command: "modal run agentmimic_tasks/modal_train.py --config agentmimic_tasks/configs/mini-transfer-sft.yaml --data /tmp/by-name/train.jsonl --name transfer-calibration-v6"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/nthpaul/inkling-2-mini-rewire-by-name"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "agentmimic_tasks/surgery/by_name.py"      # path of the code that generated it
+  generated_with: []    # models that generated the data, each as "<service>: <model>"
+  eval_command: "bash -eo pipefail -c 'a=(\"${MODEL:-nthpaul/Inkling-2-Mini-Rewire-By-Name}\"); if [[ \"${a[0]}\" == nthpaul/Inkling-2-Mini-Rewire-By-Name ]]; then a+=(--model-revision 9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb); fi; export HF_HUB_DISABLE_IMPLICIT_TOKEN=1; z=$(python3 -c \"from huggingface_hub import hf_hub_download; import sys; print(hf_hub_download(sys.argv[1],sys.argv[2],repo_type=sys.argv[3],revision=sys.argv[4],token=False))\" nthpaul/inkling-2-mini-rewire-by-name evaluation.zip dataset 8103d59bdd2ec2965b9a289fb6cd4029ef4aef1d); echo \"b7e8a942550d56c5eeb747afd4a3da51e6c84f9705a78fd02382025fdbcbd0ed  $z\" | sha256sum -c -; d=$(mktemp -d); python3 -m zipfile -e \"$z\" \"$d\"; python3 \"$d/agentmimic_tasks/surgery/transfer_eval.py\" \"${a[@]}\" --item-seed 32106 --variant mixed --prompts-sha256 638f249229a1346aac4c3cdef32ba19a0a7d0e8cb9f11283db653b7de3b9086d'"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/nthpaul/inkling-2-mini-rewire-by-name/tree/8103d59bdd2ec2965b9a289fb6cd4029ef4aef1d/evaluation"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -123,7 +174,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal: every GPU job. vLLM sampling of training answers, Halo LoRA SFT and streaming merge, and all evals on single H200s; CPU scoring of answers. $173.19 of a $220 budget as of Dec 11, 8:03 PM ET (modal billing summary)."          # which partner platforms you used, and for what
+  used: "Modal H200s for Halo training and vLLM inference. The selected fit took 2991 training seconds and the balanced comparison took 2251.0 seconds on one H200. Modal CPUs verified programs and merged weights. Volumes cached artifacts for isolated scoring. Project applications through 2026-12-13T07:44:26+00:00 used USD 232.04654997 before credits including pilots, of which USD 4.41317827 was the selected training application."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -152,17 +203,70 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: ["AgentMimic (arXiv 2612.12289, github.com/jasoon-chen/AgentMimic): the task idea, joint maps inserted into a controller first layer", "MuJoCo Menagerie unitree_g1 and unitree_h1 leg chains (agentmimic_tasks/retarget/robots/LICENSE.txt)"]       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on:       # anyone else's published work you reused. You only get credit for what you add on top.
+  - "Thinking Machines Lab Inkling-2-Mini, revision 5703cc202c340ac1bfcaa761345d5fd4cfc1d21c (model and tokenizer)."
+  - "White Circle Halo 1.3.1, SFT and streaming adapter merge. Inference uses its vLLM 0.34.0rc1.dev1133 image."
+  - "AgentMimic, arXiv 2612.12289, inspired the policy transfer task and early retargeting study."
+  - "EDIT, arXiv 2612.14417, motivated the unannounced sign reversal comparison."
+  - "Unitree unitree_rl_gym 276801e46c5d433564f24658bac64f254b7d2d4b. G1 weights, control settings and scene. See agentmimic_tasks/controller/LICENSE.txt."
+  - "MuJoCo 3.3.7 and NumPy 2.4.6 in offline simulations. Google DeepMind MuJoCo Menagerie 526cc497b73413ecd990200b926be9357c6e6b26, G1 and H1 leg geometry in the earlier pilot. See agentmimic_tasks/retarget/robots/LICENSE.txt."
+  - "Residual diagnosis (De Luca and Mattone, IROS 2005) and cumulative sums (Page, 1954, doi 10.1093/biomet/41.1-2.100) motivate the numerical monitor."
+  - "General checks use openai/gsm8k 740312add88f781978c0658806c59bc2815b9866 and allenai/ai2_arc 210d026faf9955653af8916fad021475a3f00453."
+  - "Zhou et al., Instruction-Following Evaluation for Large Language Models (arXiv 2311.07911). Google Research IFEval data and strict scorer at 4f8b1d34ffe4f6440b4ed5a14af16b22699e8546. NLTK, Punkt, langdetect, immutabledict and absl-py."
+  - "The static article uses Newsreader under the SIL Open Font License."
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: [{name: "Claude Code", model: "claude-opus-5-5"}, {name: "Codex", model: "gpt-6"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "PENDING single-job verification. The result block still holds round 2 measured before the harness was hardened; it is replaced, together with SUBMISSION.md, by one Modal job that runs run.command on base Inkling-2-Mini and then on the round-3 model (official set and HELD_OUT=1 set, sampling seeds 0, 1, 2). Not ready to submit."           # free form: anything else the judges should know
-limitations: "The earlier evaluation sets include joint mappings similar to training examples. The prospective set excludes close matches and has a different mix of problems. The score measures link orientations. We did not test walking with the generated maps or give the base model a larger token budget."     # free form: where it does not help, what it costs, what you did not test
+artifacts:       # paths with logs, traces or profiles
+  - "competition/BY_NAME.md"
+  - "competition/PORTS.md"
+  - "competition/results/"
+  - "competition/TRANSFER.md"
+  - "competition/RETRIES.md"
+  - "competition/WALKING.md"
+  - "competition/DIAGNOSIS.md"
+  - "competition/MONITOR.md"
+agents:          # coding agents used: - {name: "Claude Code", model: "..."}
+  - {"name": "Claude Code", "model": "claude-opus-5-5"}
+  - {"name": "Codex", "model": "gpt-6"}
+  - {"name": "Claude.ai (early feasibility studies)", "model": "version unknown"}
+notes: "Private draft. No publication or submission requested. Claude Code and Codex helped implement and evaluate the project. Session files contain private information and are withheld, which excludes trajectory-dependent awards. The first study motivated new training data. We chose this fit on 32 development manuals shown three ways and report the first complete balanced comparison. Earlier results and failures are kept separately. A deterministic generator produced all 630 target programs. The separate exploratory pilots also used Inkling and its own fine-tuned variants. Run generated code only in a disposable environment with no secrets or network. Section 3 covers measurements from the first complete balanced job. The other-comparisons.json artifact records the other experiments and regressions with their own conditions. The full balanced comparison also ran in a separate job from the clean upstream tree. Both jobs ran both checkpoints. See competition/results/balanced/replay.json for complete values."           # free form: anything else the judges should know
+limitations: "One simulated body and a familiar policy. Transfer within a family of structured manuals. A converter that knows the formats solves them exactly. The training intervention changed multiple things. Spelling and order vary together on some layouts. Generation can vary between runs. General-skill comparisons reuse matched responses from earlier base runs on separate H200s. General instruction following, math and alert diagnosis are risks. The online fault monitor is separate and can cause falls. On strict instruction following the original passed 1465/1623 and the lookup fit passed 1351/1623. On GSM8K the counts were 3835/3957 and 3784/3957."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "thinkingmachines/Inkling-2-Mini"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra:           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+  model: "thinkingmachines/Inkling-2-Mini"
+  revision: "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
+  trained_revision: "9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb"
+  dataset_revision: "8103d59bdd2ec2965b9a289fb6cd4029ef4aef1d"
+  eval_model: "MODEL=thinkingmachines/Inkling-2-Mini or MODEL=nthpaul/Inkling-2-Mini-Rewire-By-Name (default), item seed 32106, variant mixed."
+  generate_training_rows: "python3 agentmimic_tasks/surgery/by_name.py /tmp/by-name"
+  examples_sha256: "7fed09d2432a30e8983086c714a0286a071a593f5e63b4d11f8359f2d03374b5"
+  eval_sha256: "638f249229a1346aac4c3cdef32ba19a0a7d0e8cb9f11283db653b7de3b9086d"
+  primary_interval_95: "[0.14444444444444443, 0.36666666666666664]"
+  confidence_unit: "trained minus original pass fraction"
+  primary_delta_pp: "25.555555555555554"
+  primary_interval_pp: "+14.4 to +36.7"
+  walk_interval: "[0.022222222222222223, 0.20555555555555557]"
+  scoring_checkout: "22e87e586a97b94d020a3585637473a199017ccb"
+  proposed_public_branch: "work"
+  full_measurements: "competition/results/balanced/ and competition/results/ for the first study"
+  joint_requirements: "12 joints, first fit 630 examples with 6 to 10 joints. Both trained checkpoints used the same configurations. Three seeds for each inference test except development."
+  supplemental_measurements: "competition/results/balanced/other-comparisons.json"
+  tree_verification: "The full balanced comparison also ran in a separate job from the clean upstream tree. Both jobs ran both checkpoints. See competition/results/balanced/replay.json for complete values."
+  reversed_table_first_fit: "134 of 134 runnable controller edits fell on the 4096-token reversed-table control. The other 46 had no launch."
+  paired_seconds: "2250.972607644"
+  minutes_display: "37.5"
+  balanced_layouts: "Four layouts, fifteen examples per layout, no retries. The development comparison used 96 requests per checkpoint."
+  joint_command_counts: "114/180 to 160/180"
+  extra_command_matches: "46"
+  simulated_walk_counts: "139/180 to 160/180"
+  walking_test: "Ten seconds in MuJoCo. Pelvis at least 0.50 m and at least 90% of the stock distance from the same start."
+  alert_diagnosis: "Original 168/216 and lookup 90/216. A separate numerical monitor is responsible for corrections in the port experiment."
+  port_results: "competition/results/balanced/ports/summary.json and competition/results/balanced/ports/timing-summary.json"
+  tokens_display: "22,225 to 2,021"
+  strict_instruction_denominator: "1623"
+  first_study: "competition/results/README.md"

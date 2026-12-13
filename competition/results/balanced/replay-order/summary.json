@@ -1,0 +1,196 @@
+{
+  "atol": 1e-10,
+  "field": {
+    "base": {
+      "all_weights": {
+        "both": 0,
+        "neither": 24,
+        "original": 19,
+        "printed": 0
+      },
+      "attempts": 45,
+      "input_bias": {
+        "both": 0,
+        "neither": 0,
+        "original": 43,
+        "printed": 0
+      },
+      "missing": 2,
+      "output": {
+        "both": 0,
+        "neither": 1,
+        "original": 42,
+        "printed": 0
+      },
+      "usable": 43
+    },
+    "trained": {
+      "all_weights": {
+        "both": 0,
+        "neither": 0,
+        "original": 41,
+        "printed": 0
+      },
+      "attempts": 45,
+      "input_bias": {
+        "both": 0,
+        "neither": 0,
+        "original": 41,
+        "printed": 0
+      },
+      "missing": 4,
+      "output": {
+        "both": 0,
+        "neither": 0,
+        "original": 41,
+        "printed": 0
+      },
+      "usable": 41
+    }
+  },
+  "notes": {
+    "base": {
+      "all_weights": {
+        "both": 0,
+        "neither": 29,
+        "original": 10,
+        "printed": 0
+      },
+      "attempts": 45,
+      "input_bias": {
+        "both": 0,
+        "neither": 1,
+        "original": 38,
+        "printed": 0
+      },
+      "missing": 6,
+      "output": {
+        "both": 0,
+        "neither": 1,
+        "original": 38,
+        "printed": 0
+      },
+      "usable": 39
+    },
+    "trained": {
+      "all_weights": {
+        "both": 0,
+        "neither": 1,
+        "original": 41,
+        "printed": 0
+      },
+      "attempts": 45,
+      "input_bias": {
+        "both": 0,
+        "neither": 0,
+        "original": 42,
+        "printed": 0
+      },
+      "missing": 3,
+      "output": {
+        "both": 0,
+        "neither": 0,
+        "original": 42,
+        "printed": 0
+      },
+      "usable": 42
+    }
+  },
+  "rtol": 1e-10,
+  "shuffled": {
+    "base": {
+      "all_weights": {
+        "both": 0,
+        "neither": 23,
+        "original": 18,
+        "printed": 0
+      },
+      "attempts": 45,
+      "input_bias": {
+        "both": 0,
+        "neither": 0,
+        "original": 41,
+        "printed": 0
+      },
+      "missing": 4,
+      "output": {
+        "both": 0,
+        "neither": 2,
+        "original": 39,
+        "printed": 0
+      },
+      "usable": 41
+    },
+    "trained": {
+      "all_weights": {
+        "both": 0,
+        "neither": 1,
+        "original": 38,
+        "printed": 0
+      },
+      "attempts": 45,
+      "input_bias": {
+        "both": 0,
+        "neither": 1,
+        "original": 38,
+        "printed": 0
+      },
+      "missing": 6,
+      "output": {
+        "both": 0,
+        "neither": 0,
+        "original": 39,
+        "printed": 0
+      },
+      "usable": 39
+    }
+  },
+  "standard": {
+    "base": {
+      "all_weights": {
+        "both": 19,
+        "neither": 21,
+        "original": 0,
+        "printed": 0
+      },
+      "attempts": 45,
+      "input_bias": {
+        "both": 40,
+        "neither": 0,
+        "original": 0,
+        "printed": 0
+      },
+      "missing": 5,
+      "output": {
+        "both": 37,
+        "neither": 3,
+        "original": 0,
+        "printed": 0
+      },
+      "usable": 40
+    },
+    "trained": {
+      "all_weights": {
+        "both": 40,
+        "neither": 0,
+        "original": 0,
+        "printed": 0
+      },
+      "attempts": 45,
+      "input_bias": {
+        "both": 40,
+        "neither": 0,
+        "original": 0,
+        "printed": 0
+      },
+      "missing": 5,
+      "output": {
+        "both": 40,
+        "neither": 0,
+        "original": 0,
+        "printed": 0
+      },
+      "usable": 40
+    }
+  }
+}

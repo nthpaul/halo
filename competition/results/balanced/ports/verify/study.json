@@ -1,0 +1,55 @@
+{
+  "selection": {
+    "row": 30,
+    "joints": [
+      "left_hip_pitch_joint"
+    ],
+    "left_ankle_counts": {
+      "assigned": 31,
+      "launched": 30,
+      "fell": 0,
+      "correct_after_fall": 0
+    },
+    "left_ankle_chosen": false,
+    "eligible": 66,
+    "eligible_left_ankle": 0
+  },
+  "case": {
+    "item_id": "surgery-hw-s32106-00024",
+    "sample": 0,
+    "start": 2030005,
+    "restart": 2031005,
+    "push": 0.0,
+    "fault": "motor 8",
+    "port": 8,
+    "coupled": false
+  },
+  "checked": {
+    "missing": 216,
+    "numeric_archives": 324,
+    "verdicts": 23328,
+    "recordings": 1944,
+    "samples": 407795,
+    "identical_push_prefixes": 972
+  },
+  "trained_clean": {
+    "200ms_weights": 432,
+    "200ms_manual": 434,
+    "200ms_signals": 378,
+    "200ms_fallback": 441,
+    "500ms_weights": 479,
+    "500ms_manual": 481,
+    "500ms_signals": 480,
+    "500ms_fallback": 484,
+    "end_weights": 480,
+    "end_manual": 481,
+    "end_signals": 482,
+    "end_fallback": 485,
+    "motor_evidence_max_abs_error": 6.039613253960852e-14,
+    "sensor_evidence_max_abs_error": 1.1937117960769683e-12
+  },
+  "diagnoses_sha256": "e4b6f7d38e059489fbcd5337106ec417018c29a94f824f0bbb7be58765057e1d",
+  "restarts_sha256": "e0b7c2d47b08bf1a6dfdf3e9a15c50f9d9e4c12d8be00d6bca2b166f0cedf213",
+  "schedule_sha256": "56e8a0420887afc8a8ef79b08625b08d1201beab546117dfbb57ed1bd0daee58",
+  "archive_index_sha256": "0417760f6e7c1761ee9db9db96b62fa8d29d2f3a34f203ba3a514c2064785b6d"
+}

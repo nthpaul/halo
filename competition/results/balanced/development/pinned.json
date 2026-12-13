@@ -1,0 +1,15 @@
+{
+  "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "checkpoint": "transfer-calibration-v6",
+  "dataset_cache_bytes": 360281,
+  "dataset_files": 16,
+  "dataset_revision": "8103d59bdd2ec2965b9a289fb6cd4029ef4aef1d",
+  "model_assets": 15,
+  "model_cache_bytes": 19555788981,
+  "model_files": 18,
+  "model_revision": "9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb",
+  "prompt_sha256": "638f249229a1346aac4c3cdef32ba19a0a7d0e8cb9f11283db653b7de3b9086d",
+  "source": "22e87e586a97b94d020a3585637473a199017ccb",
+  "train_sha256": "7fed09d2432a30e8983086c714a0286a071a593f5e63b4d11f8359f2d03374b5",
+  "zip_sha256": "b7e8a942550d56c5eeb747afd4a3da51e6c84f9705a78fd02382025fdbcbd0ed"
+}

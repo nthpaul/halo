@@ -1,0 +1,407 @@
+{
+  "change_in_reversal_effect": {
+    "sentences": {
+      "delta": 0.07222222222222222,
+      "interval_95": [
+        -0.011111111111111108,
+        0.16666666666666663
+      ],
+      "problems_down": 10,
+      "problems_tied": 32,
+      "problems_up": 18
+    },
+    "table": {
+      "delta": 0.7499999999999999,
+      "interval_95": [
+        0.6499999999999999,
+        0.8444444444444444
+      ],
+      "problems_down": 1,
+      "problems_tied": 4,
+      "problems_up": 55
+    }
+  },
+  "manuals": 60,
+  "models": {
+    "lookup": {
+      "arms": {
+        "sentences": {
+          "answers": 180,
+          "errors": 13,
+          "mean_completion_tokens": 2034.2555555555555,
+          "mean_score": 0.8944444444442575,
+          "pass_rate": 0.8944444444444445,
+          "passed": 161,
+          "passes_by_manual": [
+            2,
+            2,
+            9,
+            47
+          ],
+          "passes_by_seed": [
+            53,
+            56,
+            52
+          ],
+          "stopped_and_passed": {
+            "2048": 144,
+            "4096": 161
+          },
+          "truncated": 1
+        },
+        "sentences_reversed": {
+          "answers": 180,
+          "errors": 19,
+          "mean_completion_tokens": 2025.5055555555555,
+          "mean_score": 0.8611208584932579,
+          "pass_rate": 0.8611111111111112,
+          "passed": 155,
+          "passes_by_manual": [
+            2,
+            3,
+            13,
+            42
+          ],
+          "passes_by_seed": [
+            47,
+            55,
+            53
+          ],
+          "stopped_and_passed": {
+            "2048": 140,
+            "4096": 155
+          },
+          "truncated": 0
+        },
+        "table": {
+          "answers": 180,
+          "errors": 20,
+          "mean_completion_tokens": 2036.8555555555556,
+          "mean_score": 0.8888888888887011,
+          "pass_rate": 0.8888888888888888,
+          "passed": 160,
+          "passes_by_manual": [
+            2,
+            1,
+            12,
+            45
+          ],
+          "passes_by_seed": [
+            55,
+            51,
+            54
+          ],
+          "stopped_and_passed": {
+            "2048": 142,
+            "4096": 160
+          },
+          "truncated": 1
+        },
+        "table_reversed": {
+          "answers": 180,
+          "errors": 23,
+          "mean_completion_tokens": 2058.6666666666665,
+          "mean_score": 0.8611111111109305,
+          "pass_rate": 0.8611111111111112,
+          "passed": 155,
+          "passes_by_manual": [
+            2,
+            2,
+            15,
+            41
+          ],
+          "passes_by_seed": [
+            51,
+            49,
+            55
+          ],
+          "stopped_and_passed": {
+            "2048": 140,
+            "4096": 155
+          },
+          "truncated": 3
+        }
+      },
+      "effects": {
+        "reverse_in_sentences": {
+          "passed": {
+            "delta": -0.03333333333333333,
+            "interval_95": [
+              -0.09444444444444443,
+              0.027777777777777776
+            ],
+            "problems_down": 12,
+            "problems_tied": 40,
+            "problems_up": 8
+          },
+          "usable": {
+            "delta": -0.03333333333333333,
+            "interval_95": [
+              -0.08333333333333331,
+              0.011111111111111117
+            ],
+            "problems_down": 11,
+            "problems_tied": 43,
+            "problems_up": 6
+          }
+        },
+        "reverse_in_table": {
+          "passed": {
+            "delta": -0.027777777777777776,
+            "interval_95": [
+              -0.08888888888888886,
+              0.033333333333333326
+            ],
+            "problems_down": 12,
+            "problems_tied": 40,
+            "problems_up": 8
+          },
+          "usable": {
+            "delta": -0.016666666666666666,
+            "interval_95": [
+              -0.07222222222222222,
+              0.03888888888888889
+            ],
+            "problems_down": 10,
+            "problems_tied": 42,
+            "problems_up": 8
+          }
+        },
+        "sentences_in_order": {
+          "passed": {
+            "delta": 0.0055555555555555575,
+            "interval_95": [
+              -0.05555555555555555,
+              0.06666666666666667
+            ],
+            "problems_down": 9,
+            "problems_tied": 40,
+            "problems_up": 11
+          },
+          "usable": {
+            "delta": 0.03888888888888888,
+            "interval_95": [
+              -0.005555555555555555,
+              0.08888888888888888
+            ],
+            "problems_down": 5,
+            "problems_tied": 44,
+            "problems_up": 11
+          }
+        },
+        "sentences_reversed": {
+          "passed": {
+            "delta": 0.0,
+            "interval_95": [
+              -0.0611111111111111,
+              0.05555555555555556
+            ],
+            "problems_down": 10,
+            "problems_tied": 38,
+            "problems_up": 12
+          },
+          "usable": {
+            "delta": 0.022222222222222216,
+            "interval_95": [
+              -0.02777777777777778,
+              0.07777777777777777
+            ],
+            "problems_down": 9,
+            "problems_tied": 39,
+            "problems_up": 12
+          }
+        }
+      }
+    },
+    "table": {
+      "arms": {
+        "sentences": {
+          "answers": 180,
+          "errors": 139,
+          "mean_completion_tokens": 2051.311111111111,
+          "mean_score": 0.10555555555553514,
+          "pass_rate": 0.10555555555555556,
+          "passed": 19,
+          "passes_by_manual": [
+            46,
+            11,
+            1,
+            2
+          ],
+          "passes_by_seed": [
+            10,
+            4,
+            5
+          ],
+          "stopped_and_passed": {
+            "2048": 17,
+            "4096": 19
+          },
+          "truncated": 4
+        },
+        "sentences_reversed": {
+          "answers": 180,
+          "errors": 136,
+          "mean_completion_tokens": 2026.5666666666666,
+          "mean_score": 1.9337137013318307e-30,
+          "pass_rate": 0.0,
+          "passed": 0,
+          "passes_by_manual": [
+            60,
+            0,
+            0,
+            0
+          ],
+          "passes_by_seed": [
+            0,
+            0,
+            0
+          ],
+          "stopped_and_passed": {
+            "2048": 0,
+            "4096": 0
+          },
+          "truncated": 6
+        },
+        "table": {
+          "answers": 180,
+          "errors": 37,
+          "mean_completion_tokens": 1904.3055555555557,
+          "mean_score": 0.7777777780857199,
+          "pass_rate": 0.7777777777777778,
+          "passed": 140,
+          "passes_by_manual": [
+            2,
+            6,
+            22,
+            30
+          ],
+          "passes_by_seed": [
+            52,
+            44,
+            44
+          ],
+          "stopped_and_passed": {
+            "2048": 140,
+            "4096": 140
+          },
+          "truncated": 1
+        },
+        "table_reversed": {
+          "answers": 180,
+          "errors": 46,
+          "mean_completion_tokens": 1897.388888888889,
+          "mean_score": 1.1777699256518322e-26,
+          "pass_rate": 0.0,
+          "passed": 0,
+          "passes_by_manual": [
+            60,
+            0,
+            0,
+            0
+          ],
+          "passes_by_seed": [
+            0,
+            0,
+            0
+          ],
+          "stopped_and_passed": {
+            "2048": 0,
+            "4096": 0
+          },
+          "truncated": 0
+        }
+      },
+      "effects": {
+        "reverse_in_sentences": {
+          "passed": {
+            "delta": -0.10555555555555554,
+            "interval_95": [
+              -0.16666666666666666,
+              -0.05555555555555555
+            ],
+            "problems_down": 14,
+            "problems_tied": 46,
+            "problems_up": 0
+          },
+          "usable": {
+            "delta": 0.01666666666666667,
+            "interval_95": [
+              -0.08333333333333331,
+              0.1111111111111111
+            ],
+            "problems_down": 16,
+            "problems_tied": 23,
+            "problems_up": 21
+          }
+        },
+        "reverse_in_table": {
+          "passed": {
+            "delta": -0.7777777777777778,
+            "interval_95": [
+              -0.8388888888888889,
+              -0.7111111111111109
+            ],
+            "problems_down": 58,
+            "problems_tied": 2,
+            "problems_up": 0
+          },
+          "usable": {
+            "delta": -0.049999999999999996,
+            "interval_95": [
+              -0.1222222222222222,
+              0.016666666666666666
+            ],
+            "problems_down": 17,
+            "problems_tied": 33,
+            "problems_up": 10
+          }
+        },
+        "sentences_in_order": {
+          "passed": {
+            "delta": -0.6722222222222222,
+            "interval_95": [
+              -0.7611111111111111,
+              -0.5777777777777776
+            ],
+            "problems_down": 54,
+            "problems_tied": 4,
+            "problems_up": 2
+          },
+          "usable": {
+            "delta": -0.5666666666666667,
+            "interval_95": [
+              -0.6666666666666665,
+              -0.4611111111111111
+            ],
+            "problems_down": 51,
+            "problems_tied": 5,
+            "problems_up": 4
+          }
+        },
+        "sentences_reversed": {
+          "passed": {
+            "delta": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "problems_down": 0,
+            "problems_tied": 60,
+            "problems_up": 0
+          },
+          "usable": {
+            "delta": -0.5,
+            "interval_95": [
+              -0.5888888888888887,
+              -0.4055555555555556
+            ],
+            "problems_down": 50,
+            "problems_tied": 7,
+            "problems_up": 3
+          }
+        }
+      }
+    }
+  }
+}

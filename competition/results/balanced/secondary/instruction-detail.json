@@ -1,0 +1,350 @@
+{
+  "by_condition": {
+    "change_case:capital_word_frequency": {
+      "attempts": 75,
+      "base": 63,
+      "both": 55,
+      "neither": 6,
+      "only_base": 8,
+      "only_trained": 6,
+      "trained": 61
+    },
+    "change_case:english_capital": {
+      "attempts": 75,
+      "base": 51,
+      "both": 36,
+      "neither": 8,
+      "only_base": 15,
+      "only_trained": 16,
+      "trained": 52
+    },
+    "change_case:english_lowercase": {
+      "attempts": 117,
+      "base": 101,
+      "both": 87,
+      "neither": 12,
+      "only_base": 14,
+      "only_trained": 4,
+      "trained": 91
+    },
+    "combination:repeat_prompt": {
+      "attempts": 123,
+      "base": 104,
+      "both": 97,
+      "neither": 15,
+      "only_base": 7,
+      "only_trained": 4,
+      "trained": 101
+    },
+    "combination:two_responses": {
+      "attempts": 72,
+      "base": 70,
+      "both": 65,
+      "neither": 1,
+      "only_base": 5,
+      "only_trained": 1,
+      "trained": 66
+    },
+    "detectable_content:number_placeholders": {
+      "attempts": 81,
+      "base": 81,
+      "both": 79,
+      "neither": 0,
+      "only_base": 2,
+      "only_trained": 0,
+      "trained": 79
+    },
+    "detectable_content:postscript": {
+      "attempts": 78,
+      "base": 78,
+      "both": 78,
+      "neither": 0,
+      "only_base": 0,
+      "only_trained": 0,
+      "trained": 78
+    },
+    "detectable_format:constrained_response": {
+      "attempts": 30,
+      "base": 30,
+      "both": 30,
+      "neither": 0,
+      "only_base": 0,
+      "only_trained": 0,
+      "trained": 30
+    },
+    "detectable_format:json_format": {
+      "attempts": 51,
+      "base": 51,
+      "both": 50,
+      "neither": 0,
+      "only_base": 1,
+      "only_trained": 0,
+      "trained": 50
+    },
+    "detectable_format:multiple_sections": {
+      "attempts": 42,
+      "base": 42,
+      "both": 42,
+      "neither": 0,
+      "only_base": 0,
+      "only_trained": 0,
+      "trained": 42
+    },
+    "detectable_format:number_bullet_lists": {
+      "attempts": 93,
+      "base": 88,
+      "both": 84,
+      "neither": 0,
+      "only_base": 4,
+      "only_trained": 5,
+      "trained": 89
+    },
+    "detectable_format:number_highlighted_sections": {
+      "attempts": 144,
+      "base": 140,
+      "both": 132,
+      "neither": 1,
+      "only_base": 8,
+      "only_trained": 3,
+      "trained": 135
+    },
+    "detectable_format:title": {
+      "attempts": 111,
+      "base": 111,
+      "both": 111,
+      "neither": 0,
+      "only_base": 0,
+      "only_trained": 0,
+      "trained": 111
+    },
+    "keywords:existence": {
+      "attempts": 117,
+      "base": 117,
+      "both": 112,
+      "neither": 0,
+      "only_base": 5,
+      "only_trained": 0,
+      "trained": 112
+    },
+    "keywords:forbidden_words": {
+      "attempts": 147,
+      "base": 143,
+      "both": 133,
+      "neither": 4,
+      "only_base": 10,
+      "only_trained": 0,
+      "trained": 133
+    },
+    "keywords:frequency": {
+      "attempts": 126,
+      "base": 121,
+      "both": 108,
+      "neither": 2,
+      "only_base": 13,
+      "only_trained": 3,
+      "trained": 111
+    },
+    "keywords:letter_frequency": {
+      "attempts": 99,
+      "base": 79,
+      "both": 60,
+      "neither": 19,
+      "only_base": 19,
+      "only_trained": 1,
+      "trained": 61
+    },
+    "language:response_language": {
+      "attempts": 93,
+      "base": 93,
+      "both": 90,
+      "neither": 0,
+      "only_base": 3,
+      "only_trained": 0,
+      "trained": 90
+    },
+    "length_constraints:nth_paragraph_first_word": {
+      "attempts": 36,
+      "base": 32,
+      "both": 22,
+      "neither": 4,
+      "only_base": 10,
+      "only_trained": 0,
+      "trained": 22
+    },
+    "length_constraints:number_paragraphs": {
+      "attempts": 81,
+      "base": 66,
+      "both": 50,
+      "neither": 9,
+      "only_base": 16,
+      "only_trained": 6,
+      "trained": 56
+    },
+    "length_constraints:number_sentences": {
+      "attempts": 156,
+      "base": 148,
+      "both": 126,
+      "neither": 3,
+      "only_base": 22,
+      "only_trained": 5,
+      "trained": 131
+    },
+    "length_constraints:number_words": {
+      "attempts": 156,
+      "base": 142,
+      "both": 115,
+      "neither": 8,
+      "only_base": 27,
+      "only_trained": 6,
+      "trained": 121
+    },
+    "punctuation:no_comma": {
+      "attempts": 198,
+      "base": 177,
+      "both": 168,
+      "neither": 13,
+      "only_base": 9,
+      "only_trained": 8,
+      "trained": 176
+    },
+    "startend:end_checker": {
+      "attempts": 78,
+      "base": 76,
+      "both": 71,
+      "neither": 0,
+      "only_base": 5,
+      "only_trained": 2,
+      "trained": 73
+    },
+    "startend:quotation": {
+      "attempts": 123,
+      "base": 120,
+      "both": 120,
+      "neither": 0,
+      "only_base": 0,
+      "only_trained": 3,
+      "trained": 123
+    }
+  },
+  "by_family": {
+    "change_case": {
+      "attempts": 267,
+      "base": 215,
+      "both": 178,
+      "neither": 26,
+      "only_base": 37,
+      "only_trained": 26,
+      "trained": 204
+    },
+    "combination": {
+      "attempts": 195,
+      "base": 174,
+      "both": 162,
+      "neither": 16,
+      "only_base": 12,
+      "only_trained": 5,
+      "trained": 167
+    },
+    "detectable_content": {
+      "attempts": 159,
+      "base": 159,
+      "both": 157,
+      "neither": 0,
+      "only_base": 2,
+      "only_trained": 0,
+      "trained": 157
+    },
+    "detectable_format": {
+      "attempts": 471,
+      "base": 462,
+      "both": 449,
+      "neither": 1,
+      "only_base": 13,
+      "only_trained": 8,
+      "trained": 457
+    },
+    "keywords": {
+      "attempts": 489,
+      "base": 460,
+      "both": 413,
+      "neither": 25,
+      "only_base": 47,
+      "only_trained": 4,
+      "trained": 417
+    },
+    "language": {
+      "attempts": 93,
+      "base": 93,
+      "both": 90,
+      "neither": 0,
+      "only_base": 3,
+      "only_trained": 0,
+      "trained": 90
+    },
+    "length_constraints": {
+      "attempts": 429,
+      "base": 388,
+      "both": 313,
+      "neither": 24,
+      "only_base": 75,
+      "only_trained": 17,
+      "trained": 330
+    },
+    "punctuation": {
+      "attempts": 198,
+      "base": 177,
+      "both": 168,
+      "neither": 13,
+      "only_base": 9,
+      "only_trained": 8,
+      "trained": 176
+    },
+    "startend": {
+      "attempts": 201,
+      "base": 196,
+      "both": 191,
+      "neither": 0,
+      "only_base": 5,
+      "only_trained": 5,
+      "trained": 196
+    }
+  },
+  "prompt_strata": {
+    "both_stopped": {
+      "attempts": 1598,
+      "base": 1454,
+      "both": 1291,
+      "neither": 86,
+      "only_base": 163,
+      "only_trained": 58,
+      "trained": 1349
+    },
+    "length_in_pair": {
+      "attempts": 25,
+      "base": 11,
+      "both": 0,
+      "neither": 12,
+      "only_base": 11,
+      "only_trained": 2,
+      "trained": 2
+    },
+    "one": {
+      "attempts": 915,
+      "base": 861,
+      "both": 790,
+      "neither": 31,
+      "only_base": 71,
+      "only_trained": 23,
+      "trained": 813
+    },
+    "several": {
+      "attempts": 708,
+      "base": 604,
+      "both": 501,
+      "neither": 67,
+      "only_base": 103,
+      "only_trained": 37,
+      "trained": 538
+    }
+  }
+}

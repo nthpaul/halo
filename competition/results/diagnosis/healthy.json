@@ -1,0 +1,47 @@
+{
+  "0.25": {
+    "applied": 1,
+    "avoided_falls": 0,
+    "baseline_falls": 0,
+    "called": 1,
+    "ci95_false_call_rate": [
+      0.0014725557333420938,
+      0.045696291245049675
+    ],
+    "exposure_seconds": 7200.0,
+    "in_first_five_seconds": 1,
+    "induced_falls": 1,
+    "monitored_falls": 1,
+    "n": 120
+  },
+  "0.5": {
+    "applied": 0,
+    "avoided_falls": 0,
+    "baseline_falls": 0,
+    "called": 0,
+    "ci95_false_call_rate": [
+      0.0,
+      0.031019166418703486
+    ],
+    "exposure_seconds": 7200.0,
+    "in_first_five_seconds": 0,
+    "induced_falls": 0,
+    "monitored_falls": 0,
+    "n": 120
+  },
+  "0.75": {
+    "applied": 0,
+    "avoided_falls": 0,
+    "baseline_falls": 0,
+    "called": 0,
+    "ci95_false_call_rate": [
+      0.0,
+      0.031019166418703486
+    ],
+    "exposure_seconds": 7200.0,
+    "in_first_five_seconds": 0,
+    "induced_falls": 0,
+    "monitored_falls": 0,
+    "n": 120
+  }
+}

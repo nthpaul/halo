@@ -1,0 +1,247 @@
+{
+  "base_files": [
+    {
+      "file": "chat_template.jinja",
+      "sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
+    },
+    {
+      "file": "config.json",
+      "sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2"
+    },
+    {
+      "file": "generation_config.json",
+      "sha256": "a08737c07a65a8fdf69f7cf086576210e5aad4b241437090b26d7b0c4f7905f7"
+    },
+    {
+      "file": "hf_quant_config.json",
+      "sha256": "7c656207d3ce37879c7be209a036b0dde43bf01f78159bff06880b868ed57143"
+    },
+    {
+      "file": "model-00001-of-00001.safetensors",
+      "sha256": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1"
+    },
+    {
+      "file": "model.safetensors.index.json",
+      "sha256": "c1631065b7b00787993522dddc66a68b3abee869192977fb3dcb796e63bc5838"
+    },
+    {
+      "file": "mtp.safetensors",
+      "sha256": "7c3b651317f01f73bcf4e1dceba66ef8b7e1a1eac6bc171e882e690a4b10a1d2"
+    },
+    {
+      "file": "processor_config.json",
+      "sha256": "d7350adce18c8be4b607f261c8f0f7eabbf720bb7aaf648a43d4f8372bbacc2d"
+    },
+    {
+      "file": "special_tokens_map.json",
+      "sha256": "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0"
+    },
+    {
+      "file": "tiktoken/tokenizer.model",
+      "sha256": "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8"
+    },
+    {
+      "file": "tokenizer.json",
+      "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "sha256": "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636"
+    }
+  ],
+  "changed": [
+    "model.llm.layers.0.attn.wk_dv.weight",
+    "model.llm.layers.0.attn.wo_ud.weight",
+    "model.llm.layers.0.attn.wq_du.weight",
+    "model.llm.layers.0.attn.wr_du.weight",
+    "model.llm.layers.0.attn.wv_dv.weight",
+    "model.llm.layers.1.attn.wk_dv.weight",
+    "model.llm.layers.1.attn.wo_ud.weight",
+    "model.llm.layers.1.attn.wq_du.weight",
+    "model.llm.layers.1.attn.wr_du.weight",
+    "model.llm.layers.1.attn.wv_dv.weight",
+    "model.llm.layers.10.attn.wk_dv.weight",
+    "model.llm.layers.10.attn.wo_ud.weight",
+    "model.llm.layers.10.attn.wq_du.weight",
+    "model.llm.layers.10.attn.wr_du.weight",
+    "model.llm.layers.10.attn.wv_dv.weight",
+    "model.llm.layers.11.attn.wk_dv.weight",
+    "model.llm.layers.11.attn.wo_ud.weight",
+    "model.llm.layers.11.attn.wq_du.weight",
+    "model.llm.layers.11.attn.wr_du.weight",
+    "model.llm.layers.11.attn.wv_dv.weight",
+    "model.llm.layers.12.attn.wk_dv.weight",
+    "model.llm.layers.12.attn.wo_ud.weight",
+    "model.llm.layers.12.attn.wq_du.weight",
+    "model.llm.layers.12.attn.wr_du.weight",
+    "model.llm.layers.12.attn.wv_dv.weight",
+    "model.llm.layers.13.attn.wk_dv.weight",
+    "model.llm.layers.13.attn.wo_ud.weight",
+    "model.llm.layers.13.attn.wq_du.weight",
+    "model.llm.layers.13.attn.wr_du.weight",
+    "model.llm.layers.13.attn.wv_dv.weight",
+    "model.llm.layers.14.attn.wk_dv.weight",
+    "model.llm.layers.14.attn.wo_ud.weight",
+    "model.llm.layers.14.attn.wq_du.weight",
+    "model.llm.layers.14.attn.wr_du.weight",
+    "model.llm.layers.14.attn.wv_dv.weight",
+    "model.llm.layers.15.attn.wk_dv.weight",
+    "model.llm.layers.15.attn.wo_ud.weight",
+    "model.llm.layers.15.attn.wq_du.weight",
+    "model.llm.layers.15.attn.wr_du.weight",
+    "model.llm.layers.15.attn.wv_dv.weight",
+    "model.llm.layers.16.attn.wk_dv.weight",
+    "model.llm.layers.16.attn.wo_ud.weight",
+    "model.llm.layers.16.attn.wq_du.weight",
+    "model.llm.layers.16.attn.wr_du.weight",
+    "model.llm.layers.16.attn.wv_dv.weight",
+    "model.llm.layers.17.attn.wk_dv.weight",
+    "model.llm.layers.17.attn.wo_ud.weight",
+    "model.llm.layers.17.attn.wq_du.weight",
+    "model.llm.layers.17.attn.wr_du.weight",
+    "model.llm.layers.17.attn.wv_dv.weight",
+    "model.llm.layers.18.attn.wk_dv.weight",
+    "model.llm.layers.18.attn.wo_ud.weight",
+    "model.llm.layers.18.attn.wq_du.weight",
+    "model.llm.layers.18.attn.wr_du.weight",
+    "model.llm.layers.18.attn.wv_dv.weight",
+    "model.llm.layers.19.attn.wk_dv.weight",
+    "model.llm.layers.19.attn.wo_ud.weight",
+    "model.llm.layers.19.attn.wq_du.weight",
+    "model.llm.layers.19.attn.wr_du.weight",
+    "model.llm.layers.19.attn.wv_dv.weight",
+    "model.llm.layers.2.attn.wk_dv.weight",
+    "model.llm.layers.2.attn.wo_ud.weight",
+    "model.llm.layers.2.attn.wq_du.weight",
+    "model.llm.layers.2.attn.wr_du.weight",
+    "model.llm.layers.2.attn.wv_dv.weight",
+    "model.llm.layers.20.attn.wk_dv.weight",
+    "model.llm.layers.20.attn.wo_ud.weight",
+    "model.llm.layers.20.attn.wq_du.weight",
+    "model.llm.layers.20.attn.wr_du.weight",
+    "model.llm.layers.20.attn.wv_dv.weight",
+    "model.llm.layers.21.attn.wk_dv.weight",
+    "model.llm.layers.21.attn.wo_ud.weight",
+    "model.llm.layers.21.attn.wq_du.weight",
+    "model.llm.layers.21.attn.wr_du.weight",
+    "model.llm.layers.21.attn.wv_dv.weight",
+    "model.llm.layers.22.attn.wk_dv.weight",
+    "model.llm.layers.22.attn.wo_ud.weight",
+    "model.llm.layers.22.attn.wq_du.weight",
+    "model.llm.layers.22.attn.wr_du.weight",
+    "model.llm.layers.22.attn.wv_dv.weight",
+    "model.llm.layers.23.attn.wk_dv.weight",
+    "model.llm.layers.23.attn.wo_ud.weight",
+    "model.llm.layers.23.attn.wq_du.weight",
+    "model.llm.layers.23.attn.wr_du.weight",
+    "model.llm.layers.23.attn.wv_dv.weight",
+    "model.llm.layers.3.attn.wk_dv.weight",
+    "model.llm.layers.3.attn.wo_ud.weight",
+    "model.llm.layers.3.attn.wq_du.weight",
+    "model.llm.layers.3.attn.wr_du.weight",
+    "model.llm.layers.3.attn.wv_dv.weight",
+    "model.llm.layers.4.attn.wk_dv.weight",
+    "model.llm.layers.4.attn.wo_ud.weight",
+    "model.llm.layers.4.attn.wq_du.weight",
+    "model.llm.layers.4.attn.wr_du.weight",
+    "model.llm.layers.4.attn.wv_dv.weight",
+    "model.llm.layers.5.attn.wk_dv.weight",
+    "model.llm.layers.5.attn.wo_ud.weight",
+    "model.llm.layers.5.attn.wq_du.weight",
+    "model.llm.layers.5.attn.wr_du.weight",
+    "model.llm.layers.5.attn.wv_dv.weight",
+    "model.llm.layers.6.attn.wk_dv.weight",
+    "model.llm.layers.6.attn.wo_ud.weight",
+    "model.llm.layers.6.attn.wq_du.weight",
+    "model.llm.layers.6.attn.wr_du.weight",
+    "model.llm.layers.6.attn.wv_dv.weight",
+    "model.llm.layers.7.attn.wk_dv.weight",
+    "model.llm.layers.7.attn.wo_ud.weight",
+    "model.llm.layers.7.attn.wq_du.weight",
+    "model.llm.layers.7.attn.wr_du.weight",
+    "model.llm.layers.7.attn.wv_dv.weight",
+    "model.llm.layers.8.attn.wk_dv.weight",
+    "model.llm.layers.8.attn.wo_ud.weight",
+    "model.llm.layers.8.attn.wq_du.weight",
+    "model.llm.layers.8.attn.wr_du.weight",
+    "model.llm.layers.8.attn.wv_dv.weight",
+    "model.llm.layers.9.attn.wk_dv.weight",
+    "model.llm.layers.9.attn.wo_ud.weight",
+    "model.llm.layers.9.attn.wq_du.weight",
+    "model.llm.layers.9.attn.wr_du.weight",
+    "model.llm.layers.9.attn.wv_dv.weight"
+  ],
+  "checkpoint": "transfer-logic-v4",
+  "merged_files": [
+    {
+      "file": "chat_template.jinja",
+      "sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
+    },
+    {
+      "file": "config.json",
+      "sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2"
+    },
+    {
+      "file": "generation_config.json",
+      "sha256": "a08737c07a65a8fdf69f7cf086576210e5aad4b241437090b26d7b0c4f7905f7"
+    },
+    {
+      "file": "hf_quant_config.json",
+      "sha256": "7c656207d3ce37879c7be209a036b0dde43bf01f78159bff06880b868ed57143"
+    },
+    {
+      "file": "model-00001-of-00005.safetensors",
+      "sha256": "1674fd56c34d4fa2714c2091ef216da409f937bde7f78e606dffc2ff0356f454"
+    },
+    {
+      "file": "model-00002-of-00005.safetensors",
+      "sha256": "3a61ac78565e2d73228c99a45d4b3f5fa31e4769c4564bc76e339aac08463062"
+    },
+    {
+      "file": "model-00003-of-00005.safetensors",
+      "sha256": "c33b8c376993d451d0286bd51734a49e5ebb1ec2a2292f0b9f32f64af01b912b"
+    },
+    {
+      "file": "model-00004-of-00005.safetensors",
+      "sha256": "ee1e11f04823f9894cee1913ce1ff87863c256e759f02fb5020d5a8804b49276"
+    },
+    {
+      "file": "model-00005-of-00005.safetensors",
+      "sha256": "848120eadb39451921dd9b3d832582ceb255f6e426ffc06a78164bfa2d8cc23e"
+    },
+    {
+      "file": "model.safetensors.index.json",
+      "sha256": "88760edb3f36cdf4d0f7a682f9446ba3f6da2e4c9c1b34a8d322897f6f99b0d7"
+    },
+    {
+      "file": "processor_config.json",
+      "sha256": "d7350adce18c8be4b607f261c8f0f7eabbf720bb7aaf648a43d4f8372bbacc2d"
+    },
+    {
+      "file": "special_tokens_map.json",
+      "sha256": "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0"
+    },
+    {
+      "file": "tiktoken/tokenizer.model",
+      "sha256": "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8"
+    },
+    {
+      "file": "tokenizer.json",
+      "sha256": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "sha256": "0ec7afff08a89d4bba60785d895811bb2687eaa57e3e79afb97076f773129546"
+    }
+  ],
+  "projections": {
+    "wk_dv": 24,
+    "wo_ud": 24,
+    "wq_du": 24,
+    "wr_du": 24,
+    "wv_dv": 24
+  },
+  "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "shape_or_dtype": [],
+  "tensor_count": 1244
+}

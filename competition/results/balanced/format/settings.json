@@ -1,0 +1,76 @@
+{
+  "batches": [
+    {
+      "arm": "table",
+      "seconds": 61.22728489100001,
+      "seed": 0
+    },
+    {
+      "arm": "table_reversed",
+      "seconds": 55.828148639000005,
+      "seed": 0
+    },
+    {
+      "arm": "sentences",
+      "seconds": 51.71373684900004,
+      "seed": 0
+    },
+    {
+      "arm": "sentences_reversed",
+      "seconds": 39.28546934799999,
+      "seed": 0
+    },
+    {
+      "arm": "table_reversed",
+      "seconds": 50.34285598299999,
+      "seed": 1
+    },
+    {
+      "arm": "sentences",
+      "seconds": 38.16737876100001,
+      "seed": 1
+    },
+    {
+      "arm": "sentences_reversed",
+      "seconds": 42.877404204000015,
+      "seed": 1
+    },
+    {
+      "arm": "table",
+      "seconds": 37.98401665799997,
+      "seed": 1
+    },
+    {
+      "arm": "sentences",
+      "seconds": 36.40773780900008,
+      "seed": 2
+    },
+    {
+      "arm": "sentences_reversed",
+      "seconds": 38.799194562000025,
+      "seed": 2
+    },
+    {
+      "arm": "table",
+      "seconds": 36.11349919300005,
+      "seed": 2
+    },
+    {
+      "arm": "table_reversed",
+      "seconds": 36.00602397799992,
+      "seed": 2
+    }
+  ],
+  "item_seed": 32105,
+  "max_tokens": 4096,
+  "model": "nthpaul/Inkling-2-Mini-Rewire-By-Name",
+  "prompts_sha256": "65b77b1ab559855fa8f8e54c6c2d7584a7bc37a48086552d135cfec6ce535fd5",
+  "reasoning_effort": "low",
+  "revision": "9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "temperature": 1.0
+}

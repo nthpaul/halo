@@ -1,0 +1,20 @@
+[
+  {
+    "revision": {
+      "x-revision": "740312add88f781978c0658806c59bc2815b9866"
+    },
+    "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=0&length=100"
+  },
+  {
+    "revision": {
+      "x-revision": "740312add88f781978c0658806c59bc2815b9866"
+    },
+    "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=100&length=100"
+  },
+  {
+    "revision": {
+      "x-revision": "210d026faf9955653af8916fad021475a3f00453"
+    },
+    "url": "https://datasets-server.huggingface.co/rows?dataset=allenai/ai2_arc&config=ARC-Challenge&split=test&offset=0&length=100"
+  }
+]

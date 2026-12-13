@@ -1,0 +1,244 @@
+{
+  "base": {
+    "by_kind": {
+      "healthy": {
+        "correct": 31,
+        "total": 72
+      },
+      "motor": {
+        "correct": 66,
+        "total": 72
+      },
+      "sensor": {
+        "correct": 71,
+        "total": 72
+      }
+    },
+    "correct": 168,
+    "falls_after": 41,
+    "falls_before": 24,
+    "false_repairs": 41,
+    "invalid": 1,
+    "lost": 39,
+    "per_seed": [
+      {
+        "by_kind": {
+          "healthy": {
+            "correct": 10,
+            "total": 24
+          },
+          "motor": {
+            "correct": 22,
+            "total": 24
+          },
+          "sensor": {
+            "correct": 24,
+            "total": 24
+          }
+        },
+        "correct": 56,
+        "falls_after": 13,
+        "falls_before": 8,
+        "false_repairs": 14,
+        "invalid": 0,
+        "lost": 12,
+        "restored": 13,
+        "total": 72,
+        "walks_after": 59,
+        "walks_before": 58
+      },
+      {
+        "by_kind": {
+          "healthy": {
+            "correct": 10,
+            "total": 24
+          },
+          "motor": {
+            "correct": 23,
+            "total": 24
+          },
+          "sensor": {
+            "correct": 24,
+            "total": 24
+          }
+        },
+        "correct": 57,
+        "falls_after": 14,
+        "falls_before": 8,
+        "false_repairs": 14,
+        "invalid": 0,
+        "lost": 14,
+        "restored": 14,
+        "total": 72,
+        "walks_after": 58,
+        "walks_before": 58
+      },
+      {
+        "by_kind": {
+          "healthy": {
+            "correct": 11,
+            "total": 24
+          },
+          "motor": {
+            "correct": 21,
+            "total": 24
+          },
+          "sensor": {
+            "correct": 23,
+            "total": 24
+          }
+        },
+        "correct": 55,
+        "falls_after": 14,
+        "falls_before": 8,
+        "false_repairs": 13,
+        "invalid": 1,
+        "lost": 13,
+        "restored": 13,
+        "total": 72,
+        "walks_after": 58,
+        "walks_before": 58
+      }
+    ],
+    "restored": 40,
+    "total": 216,
+    "walks_after": 175,
+    "walks_before": 174
+  },
+  "cases": 72,
+  "paired": {
+    "after_ok": {
+      "base_only": 49,
+      "both": 126,
+      "neither": 10,
+      "trained_only": 31
+    },
+    "correct": {
+      "base_only": 121,
+      "both": 47,
+      "neither": 47,
+      "trained_only": 1
+    }
+  },
+  "paired_by_case": {
+    "delta": -0.5555555555555556,
+    "interval_95": [
+      -0.6481481481481483,
+      -0.4583333333333333
+    ],
+    "problems_down": 52,
+    "problems_tied": 19,
+    "problems_up": 1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "trained": {
+    "by_kind": {
+      "healthy": {
+        "correct": 0,
+        "total": 72
+      },
+      "motor": {
+        "correct": 8,
+        "total": 72
+      },
+      "sensor": {
+        "correct": 40,
+        "total": 72
+      }
+    },
+    "correct": 48,
+    "falls_after": 44,
+    "falls_before": 24,
+    "false_repairs": 72,
+    "invalid": 0,
+    "lost": 23,
+    "per_seed": [
+      {
+        "by_kind": {
+          "healthy": {
+            "correct": 0,
+            "total": 24
+          },
+          "motor": {
+            "correct": 2,
+            "total": 24
+          },
+          "sensor": {
+            "correct": 16,
+            "total": 24
+          }
+        },
+        "correct": 18,
+        "falls_after": 17,
+        "falls_before": 8,
+        "false_repairs": 24,
+        "invalid": 0,
+        "lost": 9,
+        "restored": 1,
+        "total": 72,
+        "walks_after": 50,
+        "walks_before": 58
+      },
+      {
+        "by_kind": {
+          "healthy": {
+            "correct": 0,
+            "total": 24
+          },
+          "motor": {
+            "correct": 3,
+            "total": 24
+          },
+          "sensor": {
+            "correct": 13,
+            "total": 24
+          }
+        },
+        "correct": 16,
+        "falls_after": 12,
+        "falls_before": 8,
+        "false_repairs": 24,
+        "invalid": 0,
+        "lost": 5,
+        "restored": 2,
+        "total": 72,
+        "walks_after": 55,
+        "walks_before": 58
+      },
+      {
+        "by_kind": {
+          "healthy": {
+            "correct": 0,
+            "total": 24
+          },
+          "motor": {
+            "correct": 3,
+            "total": 24
+          },
+          "sensor": {
+            "correct": 11,
+            "total": 24
+          }
+        },
+        "correct": 14,
+        "falls_after": 15,
+        "falls_before": 8,
+        "false_repairs": 24,
+        "invalid": 0,
+        "lost": 9,
+        "restored": 3,
+        "total": 72,
+        "walks_after": 52,
+        "walks_before": 58
+      }
+    ],
+    "restored": 6,
+    "total": 216,
+    "walks_after": 157,
+    "walks_before": 174
+  }
+}

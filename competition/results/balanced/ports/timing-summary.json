@@ -1,0 +1,2654 @@
+{
+  "manuals": 60,
+  "samples": 3,
+  "seed": 0,
+  "resamples": 10000,
+  "unit": "manual",
+  "base": {
+    "clean": {
+      "n": 540,
+      "unchanged": {
+        "walked": 307,
+        "fell": 123,
+        "short": 56,
+        "unstable": 0,
+        "missing": 54
+      },
+      "weights_200ms": {
+        "walked": 381,
+        "fell": 82,
+        "short": 23,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 41,
+            "lost": 0,
+            "net": 41,
+            "delta": 0.07592592592592592,
+            "interval_95": [
+              0.05555555555555556,
+              0.09629629629629628
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 75,
+            "lost": 1,
+            "net": 74,
+            "delta": 0.13703703703703704,
+            "interval_95": [
+              0.1111111111111111,
+              0.16296296296296298
+            ]
+          }
+        },
+        "vs_signals": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 26,
+            "lost": 5,
+            "net": 21,
+            "delta": 0.03888888888888889,
+            "interval_95": [
+              0.020370370370370372,
+              0.059259259259259255
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 47,
+            "lost": 10,
+            "net": 37,
+            "delta": 0.06851851851851852,
+            "interval_95": [
+              0.03888888888888889,
+              0.10185185185185183
+            ]
+          }
+        },
+        "vs_signals_500ms": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 4,
+            "lost": 19,
+            "net": -15,
+            "delta": -0.027777777777777776,
+            "interval_95": [
+              -0.046296296296296294,
+              -0.00925925925925926
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 12,
+            "lost": 33,
+            "net": -21,
+            "delta": -0.03888888888888889,
+            "interval_95": [
+              -0.06481481481481483,
+              -0.01296296296296296
+            ]
+          }
+        }
+      },
+      "signals_200ms": {
+        "walked": 344,
+        "fell": 103,
+        "short": 39,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 27,
+            "lost": 7,
+            "net": 20,
+            "delta": 0.037037037037037035,
+            "interval_95": [
+              0.01851851851851852,
+              0.05555555555555556
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 49,
+            "lost": 12,
+            "net": 37,
+            "delta": 0.06851851851851852,
+            "interval_95": [
+              0.03703703703703705,
+              0.09814814814814812
+            ]
+          }
+        }
+      },
+      "weights_500ms": {
+        "walked": 401,
+        "fell": 67,
+        "short": 18,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 57,
+            "lost": 1,
+            "net": 56,
+            "delta": 0.1037037037037037,
+            "interval_95": [
+              0.08148148148148146,
+              0.1259259259259259
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 96,
+            "lost": 2,
+            "net": 94,
+            "delta": 0.17407407407407408,
+            "interval_95": [
+              0.14814814814814817,
+              0.19999999999999998
+            ]
+          }
+        },
+        "vs_signals": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 4,
+            "lost": 4,
+            "net": 0,
+            "delta": 0.0,
+            "interval_95": [
+              -0.011111111111111112,
+              0.011111111111111112
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 6,
+            "lost": 7,
+            "net": -1,
+            "delta": -0.001851851851851852,
+            "interval_95": [
+              -0.014814814814814814,
+              0.011111111111111112
+            ]
+          }
+        }
+      },
+      "signals_500ms": {
+        "walked": 402,
+        "fell": 67,
+        "short": 17,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 59,
+            "lost": 3,
+            "net": 56,
+            "delta": 0.1037037037037037,
+            "interval_95": [
+              0.08148148148148147,
+              0.1259259259259259
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 99,
+            "lost": 4,
+            "net": 95,
+            "delta": 0.17592592592592593,
+            "interval_95": [
+              0.1499537037037037,
+              0.20185185185185184
+            ]
+          }
+        }
+      },
+      "by_fault": {
+        "motor": {
+          "n": 180,
+          "unchanged": {
+            "walked": 29,
+            "fell": 81,
+            "short": 52,
+            "unstable": 0,
+            "missing": 18
+          },
+          "weights_200ms": {
+            "walked": 104,
+            "fell": 40,
+            "short": 18,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 41,
+                "lost": 0,
+                "net": 41,
+                "delta": 0.22777777777777777
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 75,
+                "lost": 0,
+                "net": 75,
+                "delta": 0.4166666666666667
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 20,
+                "lost": 5,
+                "net": 15,
+                "delta": 0.08333333333333333
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 36,
+                "lost": 9,
+                "net": 27,
+                "delta": 0.15
+              }
+            },
+            "vs_signals_500ms": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 1,
+                "lost": 19,
+                "net": -18,
+                "delta": -0.1
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 9,
+                "lost": 32,
+                "net": -23,
+                "delta": -0.12777777777777777
+              }
+            }
+          },
+          "signals_200ms": {
+            "walked": 77,
+            "fell": 55,
+            "short": 30,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 27,
+                "lost": 1,
+                "net": 26,
+                "delta": 0.14444444444444443
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 49,
+                "lost": 1,
+                "net": 48,
+                "delta": 0.26666666666666666
+              }
+            }
+          },
+          "weights_500ms": {
+            "walked": 124,
+            "fell": 24,
+            "short": 14,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 57,
+                "lost": 0,
+                "net": 57,
+                "delta": 0.31666666666666665
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 96,
+                "lost": 1,
+                "net": 95,
+                "delta": 0.5277777777777778
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 1,
+                "lost": 3,
+                "net": -2,
+                "delta": -0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 3,
+                "lost": 6,
+                "net": -3,
+                "delta": -0.016666666666666666
+              }
+            }
+          },
+          "signals_500ms": {
+            "walked": 127,
+            "fell": 22,
+            "short": 13,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 59,
+                "lost": 0,
+                "net": 59,
+                "delta": 0.3277777777777778
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 99,
+                "lost": 1,
+                "net": 98,
+                "delta": 0.5444444444444444
+              }
+            }
+          }
+        },
+        "sensor": {
+          "n": 180,
+          "unchanged": {
+            "walked": 139,
+            "fell": 21,
+            "short": 2,
+            "unstable": 0,
+            "missing": 18
+          },
+          "weights_200ms": {
+            "walked": 139,
+            "fell": 21,
+            "short": 2,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 2,
+                "lost": 0,
+                "net": 2,
+                "delta": 0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 3,
+                "lost": 0,
+                "net": 3,
+                "delta": 0.016666666666666666
+              }
+            },
+            "vs_signals_500ms": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            }
+          },
+          "signals_200ms": {
+            "walked": 136,
+            "fell": 23,
+            "short": 3,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 2,
+                "net": -2,
+                "delta": -0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 3,
+                "net": -3,
+                "delta": -0.016666666666666666
+              }
+            }
+          },
+          "weights_500ms": {
+            "walked": 139,
+            "fell": 21,
+            "short": 2,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            }
+          },
+          "signals_500ms": {
+            "walked": 139,
+            "fell": 21,
+            "short": 2,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            }
+          }
+        },
+        "healthy": {
+          "n": 180,
+          "unchanged": {
+            "walked": 139,
+            "fell": 21,
+            "short": 2,
+            "unstable": 0,
+            "missing": 18
+          },
+          "weights_200ms": {
+            "walked": 138,
+            "fell": 21,
+            "short": 3,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 1,
+                "net": -1,
+                "delta": -0.005555555555555556
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 4,
+                "lost": 0,
+                "net": 4,
+                "delta": 0.022222222222222223
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 8,
+                "lost": 1,
+                "net": 7,
+                "delta": 0.03888888888888889
+              }
+            },
+            "vs_signals_500ms": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 3,
+                "lost": 0,
+                "net": 3,
+                "delta": 0.016666666666666666
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 3,
+                "lost": 1,
+                "net": 2,
+                "delta": 0.011111111111111112
+              }
+            }
+          },
+          "signals_200ms": {
+            "walked": 131,
+            "fell": 25,
+            "short": 6,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 4,
+                "net": -4,
+                "delta": -0.022222222222222223
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 8,
+                "net": -8,
+                "delta": -0.044444444444444446
+              }
+            }
+          },
+          "weights_500ms": {
+            "walked": 138,
+            "fell": 22,
+            "short": 2,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 1,
+                "net": -1,
+                "delta": -0.005555555555555556
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 1,
+                "net": -1,
+                "delta": -0.005555555555555556
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 3,
+                "lost": 1,
+                "net": 2,
+                "delta": 0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 3,
+                "lost": 1,
+                "net": 2,
+                "delta": 0.011111111111111112
+              }
+            }
+          },
+          "signals_500ms": {
+            "walked": 136,
+            "fell": 24,
+            "short": 2,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 3,
+                "net": -3,
+                "delta": -0.016666666666666666
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 3,
+                "net": -3,
+                "delta": -0.016666666666666666
+              }
+            }
+          }
+        }
+      }
+    },
+    "pushed": {
+      "n": 540,
+      "unchanged": {
+        "walked": 283,
+        "fell": 164,
+        "short": 39,
+        "unstable": 0,
+        "missing": 54
+      },
+      "weights_200ms": {
+        "walked": 371,
+        "fell": 91,
+        "short": 24,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 73,
+            "lost": 0,
+            "net": 73,
+            "delta": 0.13518518518518519,
+            "interval_95": [
+              0.11111111111111112,
+              0.1574074074074074
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 88,
+            "lost": 0,
+            "net": 88,
+            "delta": 0.16296296296296298,
+            "interval_95": [
+              0.137037037037037,
+              0.18888888888888886
+            ]
+          }
+        },
+        "vs_signals": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 45,
+            "lost": 8,
+            "net": 37,
+            "delta": 0.06851851851851852,
+            "interval_95": [
+              0.04444444444444444,
+              0.09444444444444447
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 51,
+            "lost": 8,
+            "net": 43,
+            "delta": 0.07962962962962963,
+            "interval_95": [
+              0.05000000000000001,
+              0.11296296296296295
+            ]
+          }
+        },
+        "vs_signals_500ms": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 10,
+            "lost": 27,
+            "net": -17,
+            "delta": -0.03148148148148148,
+            "interval_95": [
+              -0.05185185185185185,
+              -0.011111111111111108
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 18,
+            "lost": 34,
+            "net": -16,
+            "delta": -0.02962962962962963,
+            "interval_95": [
+              -0.05555555555555555,
+              -0.0018518518518518508
+            ]
+          }
+        }
+      },
+      "signals_200ms": {
+        "walked": 328,
+        "fell": 128,
+        "short": 30,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 45,
+            "lost": 9,
+            "net": 36,
+            "delta": 0.06666666666666667,
+            "interval_95": [
+              0.0425925925925926,
+              0.08888888888888888
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 58,
+            "lost": 13,
+            "net": 45,
+            "delta": 0.08333333333333333,
+            "interval_95": [
+              0.053703703703703705,
+              0.11111111111111112
+            ]
+          }
+        }
+      },
+      "weights_500ms": {
+        "walked": 388,
+        "fell": 71,
+        "short": 27,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 95,
+            "lost": 2,
+            "net": 93,
+            "delta": 0.17222222222222222,
+            "interval_95": [
+              0.14814814814814808,
+              0.19629629629629627
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 108,
+            "lost": 3,
+            "net": 105,
+            "delta": 0.19444444444444445,
+            "interval_95": [
+              0.16296296296296298,
+              0.22407407407407406
+            ]
+          }
+        },
+        "vs_signals": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 7,
+            "lost": 4,
+            "net": 3,
+            "delta": 0.005555555555555556,
+            "interval_95": [
+              -0.00925925925925926,
+              0.02037037037037037
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 5,
+            "lost": 4,
+            "net": 1,
+            "delta": 0.001851851851851852,
+            "interval_95": [
+              -0.00925925925925926,
+              0.014814814814814814
+            ]
+          }
+        }
+      },
+      "signals_500ms": {
+        "walked": 387,
+        "fell": 74,
+        "short": 25,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 95,
+            "lost": 5,
+            "net": 90,
+            "delta": 0.16666666666666666,
+            "interval_95": [
+              0.13888888888888887,
+              0.1925925925925926
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 111,
+            "lost": 7,
+            "net": 104,
+            "delta": 0.1925925925925926,
+            "interval_95": [
+              0.15925925925925927,
+              0.22407407407407406
+            ]
+          }
+        }
+      },
+      "by_fault": {
+        "motor": {
+          "n": 180,
+          "unchanged": {
+            "walked": 18,
+            "fell": 121,
+            "short": 23,
+            "unstable": 0,
+            "missing": 18
+          },
+          "weights_200ms": {
+            "walked": 97,
+            "fell": 48,
+            "short": 17,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 73,
+                "lost": 0,
+                "net": 73,
+                "delta": 0.40555555555555556
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 79,
+                "lost": 0,
+                "net": 79,
+                "delta": 0.4388888888888889
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 37,
+                "lost": 8,
+                "net": 29,
+                "delta": 0.16111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 39,
+                "lost": 8,
+                "net": 31,
+                "delta": 0.17222222222222222
+              }
+            },
+            "vs_signals_500ms": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 6,
+                "lost": 27,
+                "net": -21,
+                "delta": -0.11666666666666667
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 14,
+                "lost": 33,
+                "net": -19,
+                "delta": -0.10555555555555556
+              }
+            }
+          },
+          "signals_200ms": {
+            "walked": 66,
+            "fell": 77,
+            "short": 19,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 45,
+                "lost": 1,
+                "net": 44,
+                "delta": 0.24444444444444444
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 49,
+                "lost": 1,
+                "net": 48,
+                "delta": 0.26666666666666666
+              }
+            }
+          },
+          "weights_500ms": {
+            "walked": 113,
+            "fell": 27,
+            "short": 22,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 95,
+                "lost": 1,
+                "net": 94,
+                "delta": 0.5222222222222223
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 98,
+                "lost": 3,
+                "net": 95,
+                "delta": 0.5277777777777778
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 3,
+                "lost": 3,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 1,
+                "lost": 4,
+                "net": -3,
+                "delta": -0.016666666666666666
+              }
+            }
+          },
+          "signals_500ms": {
+            "walked": 116,
+            "fell": 27,
+            "short": 19,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 95,
+                "lost": 1,
+                "net": 94,
+                "delta": 0.5222222222222223
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 101,
+                "lost": 3,
+                "net": 98,
+                "delta": 0.5444444444444444
+              }
+            }
+          }
+        },
+        "sensor": {
+          "n": 180,
+          "unchanged": {
+            "walked": 127,
+            "fell": 21,
+            "short": 14,
+            "unstable": 0,
+            "missing": 18
+          },
+          "weights_200ms": {
+            "walked": 136,
+            "fell": 21,
+            "short": 5,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 9,
+                "lost": 0,
+                "net": 9,
+                "delta": 0.05
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 2,
+                "lost": 0,
+                "net": 2,
+                "delta": 0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 3,
+                "lost": 0,
+                "net": 3,
+                "delta": 0.016666666666666666
+              }
+            },
+            "vs_signals_500ms": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 1,
+                "net": -1,
+                "delta": -0.005555555555555556
+              }
+            }
+          },
+          "signals_200ms": {
+            "walked": 133,
+            "fell": 23,
+            "short": 6,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 2,
+                "net": -2,
+                "delta": -0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 9,
+                "lost": 3,
+                "net": 6,
+                "delta": 0.03333333333333333
+              }
+            }
+          },
+          "weights_500ms": {
+            "walked": 137,
+            "fell": 21,
+            "short": 4,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 10,
+                "lost": 0,
+                "net": 10,
+                "delta": 0.05555555555555555
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            }
+          },
+          "signals_500ms": {
+            "walked": 137,
+            "fell": 21,
+            "short": 4,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 10,
+                "lost": 0,
+                "net": 10,
+                "delta": 0.05555555555555555
+              }
+            }
+          }
+        },
+        "healthy": {
+          "n": 180,
+          "unchanged": {
+            "walked": 138,
+            "fell": 22,
+            "short": 2,
+            "unstable": 0,
+            "missing": 18
+          },
+          "weights_200ms": {
+            "walked": 138,
+            "fell": 22,
+            "short": 2,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 6,
+                "lost": 0,
+                "net": 6,
+                "delta": 0.03333333333333333
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 9,
+                "lost": 0,
+                "net": 9,
+                "delta": 0.05
+              }
+            },
+            "vs_signals_500ms": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 4,
+                "lost": 0,
+                "net": 4,
+                "delta": 0.022222222222222223
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 4,
+                "lost": 0,
+                "net": 4,
+                "delta": 0.022222222222222223
+              }
+            }
+          },
+          "signals_200ms": {
+            "walked": 129,
+            "fell": 28,
+            "short": 5,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 6,
+                "net": -6,
+                "delta": -0.03333333333333333
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 9,
+                "net": -9,
+                "delta": -0.05
+              }
+            }
+          },
+          "weights_500ms": {
+            "walked": 138,
+            "fell": 23,
+            "short": 1,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 1,
+                "net": -1,
+                "delta": -0.005555555555555556
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 4,
+                "lost": 1,
+                "net": 3,
+                "delta": 0.016666666666666666
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 4,
+                "lost": 0,
+                "net": 4,
+                "delta": 0.022222222222222223
+              }
+            }
+          },
+          "signals_500ms": {
+            "walked": 134,
+            "fell": 26,
+            "short": 2,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 4,
+                "net": -4,
+                "delta": -0.022222222222222223
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 4,
+                "net": -4,
+                "delta": -0.022222222222222223
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "trained": {
+    "clean": {
+      "n": 540,
+      "unchanged": {
+        "walked": 358,
+        "fell": 72,
+        "short": 56,
+        "unstable": 0,
+        "missing": 54
+      },
+      "weights_200ms": {
+        "walked": 446,
+        "fell": 24,
+        "short": 16,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 48,
+            "lost": 0,
+            "net": 48,
+            "delta": 0.08888888888888889,
+            "interval_95": [
+              0.0685185185185185,
+              0.10925925925925925
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 88,
+            "lost": 0,
+            "net": 88,
+            "delta": 0.16296296296296298,
+            "interval_95": [
+              0.13888888888888887,
+              0.187037037037037
+            ]
+          }
+        },
+        "vs_signals": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 29,
+            "lost": 4,
+            "net": 25,
+            "delta": 0.046296296296296294,
+            "interval_95": [
+              0.025925925925925925,
+              0.06666666666666667
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 49,
+            "lost": 7,
+            "net": 42,
+            "delta": 0.07777777777777778,
+            "interval_95": [
+              0.05185185185185185,
+              0.1074074074074074
+            ]
+          }
+        },
+        "vs_signals_500ms": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 2,
+            "lost": 18,
+            "net": -16,
+            "delta": -0.02962962962962963,
+            "interval_95": [
+              -0.046296296296296294,
+              -0.014814814814814814
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 8,
+            "lost": 33,
+            "net": -25,
+            "delta": -0.046296296296296294,
+            "interval_95": [
+              -0.07037037037037037,
+              -0.022222222222222223
+            ]
+          }
+        }
+      },
+      "signals_200ms": {
+        "walked": 404,
+        "fell": 49,
+        "short": 33,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 29,
+            "lost": 6,
+            "net": 23,
+            "delta": 0.04259259259259259,
+            "interval_95": [
+              0.022222222222222223,
+              0.06296296296296296
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 56,
+            "lost": 10,
+            "net": 46,
+            "delta": 0.08518518518518518,
+            "interval_95": [
+              0.05555555555555556,
+              0.11296296296296296
+            ]
+          }
+        }
+      },
+      "weights_500ms": {
+        "walked": 470,
+        "fell": 6,
+        "short": 10,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 66,
+            "lost": 0,
+            "net": 66,
+            "delta": 0.12222222222222222,
+            "interval_95": [
+              0.10185185185185185,
+              0.14259259259259255
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 112,
+            "lost": 0,
+            "net": 112,
+            "delta": 0.2074074074074074,
+            "interval_95": [
+              0.18518518518518515,
+              0.22962962962962966
+            ]
+          }
+        },
+        "vs_signals": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 2,
+            "lost": 0,
+            "net": 2,
+            "delta": 0.003703703703703704,
+            "interval_95": [
+              0.0,
+              0.00925925925925926
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 4,
+            "lost": 5,
+            "net": -1,
+            "delta": -0.001851851851851852,
+            "interval_95": [
+              -0.01296296296296296,
+              0.00925925925925926
+            ]
+          }
+        }
+      },
+      "signals_500ms": {
+        "walked": 471,
+        "fell": 8,
+        "short": 7,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 66,
+            "lost": 2,
+            "net": 64,
+            "delta": 0.11851851851851852,
+            "interval_95": [
+              0.09814814814814814,
+              0.13888888888888887
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 115,
+            "lost": 2,
+            "net": 113,
+            "delta": 0.20925925925925926,
+            "interval_95": [
+              0.1851851851851852,
+              0.23148148148148148
+            ]
+          }
+        }
+      },
+      "by_fault": {
+        "motor": {
+          "n": 180,
+          "unchanged": {
+            "walked": 38,
+            "fell": 68,
+            "short": 56,
+            "unstable": 0,
+            "missing": 18
+          },
+          "weights_200ms": {
+            "walked": 126,
+            "fell": 20,
+            "short": 16,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 48,
+                "lost": 0,
+                "net": 48,
+                "delta": 0.26666666666666666
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 88,
+                "lost": 0,
+                "net": 88,
+                "delta": 0.4888888888888889
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 24,
+                "lost": 4,
+                "net": 20,
+                "delta": 0.1111111111111111
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 40,
+                "lost": 7,
+                "net": 33,
+                "delta": 0.18333333333333332
+              }
+            },
+            "vs_signals_500ms": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 18,
+                "net": -18,
+                "delta": -0.1
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 6,
+                "lost": 33,
+                "net": -27,
+                "delta": -0.15
+              }
+            }
+          },
+          "signals_200ms": {
+            "walked": 93,
+            "fell": 40,
+            "short": 29,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 29,
+                "lost": 1,
+                "net": 28,
+                "delta": 0.15555555555555556
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 56,
+                "lost": 1,
+                "net": 55,
+                "delta": 0.3055555555555556
+              }
+            }
+          },
+          "weights_500ms": {
+            "walked": 150,
+            "fell": 2,
+            "short": 10,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 66,
+                "lost": 0,
+                "net": 66,
+                "delta": 0.36666666666666664
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 112,
+                "lost": 0,
+                "net": 112,
+                "delta": 0.6222222222222222
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 2,
+                "lost": 5,
+                "net": -3,
+                "delta": -0.016666666666666666
+              }
+            }
+          },
+          "signals_500ms": {
+            "walked": 153,
+            "fell": 2,
+            "short": 7,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 66,
+                "lost": 0,
+                "net": 66,
+                "delta": 0.36666666666666664
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 115,
+                "lost": 0,
+                "net": 115,
+                "delta": 0.6388888888888888
+              }
+            }
+          }
+        },
+        "sensor": {
+          "n": 180,
+          "unchanged": {
+            "walked": 160,
+            "fell": 2,
+            "short": 0,
+            "unstable": 0,
+            "missing": 18
+          },
+          "weights_200ms": {
+            "walked": 160,
+            "fell": 2,
+            "short": 0,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 2,
+                "lost": 0,
+                "net": 2,
+                "delta": 0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 3,
+                "lost": 0,
+                "net": 3,
+                "delta": 0.016666666666666666
+              }
+            },
+            "vs_signals_500ms": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            }
+          },
+          "signals_200ms": {
+            "walked": 157,
+            "fell": 4,
+            "short": 1,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 2,
+                "net": -2,
+                "delta": -0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 3,
+                "net": -3,
+                "delta": -0.016666666666666666
+              }
+            }
+          },
+          "weights_500ms": {
+            "walked": 160,
+            "fell": 2,
+            "short": 0,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            }
+          },
+          "signals_500ms": {
+            "walked": 160,
+            "fell": 2,
+            "short": 0,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            }
+          }
+        },
+        "healthy": {
+          "n": 180,
+          "unchanged": {
+            "walked": 160,
+            "fell": 2,
+            "short": 0,
+            "unstable": 0,
+            "missing": 18
+          },
+          "weights_200ms": {
+            "walked": 160,
+            "fell": 2,
+            "short": 0,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 3,
+                "lost": 0,
+                "net": 3,
+                "delta": 0.016666666666666666
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 6,
+                "lost": 0,
+                "net": 6,
+                "delta": 0.03333333333333333
+              }
+            },
+            "vs_signals_500ms": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 2,
+                "lost": 0,
+                "net": 2,
+                "delta": 0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 2,
+                "lost": 0,
+                "net": 2,
+                "delta": 0.011111111111111112
+              }
+            }
+          },
+          "signals_200ms": {
+            "walked": 154,
+            "fell": 5,
+            "short": 3,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 3,
+                "net": -3,
+                "delta": -0.016666666666666666
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 6,
+                "net": -6,
+                "delta": -0.03333333333333333
+              }
+            }
+          },
+          "weights_500ms": {
+            "walked": 160,
+            "fell": 2,
+            "short": 0,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 2,
+                "lost": 0,
+                "net": 2,
+                "delta": 0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 2,
+                "lost": 0,
+                "net": 2,
+                "delta": 0.011111111111111112
+              }
+            }
+          },
+          "signals_500ms": {
+            "walked": 158,
+            "fell": 4,
+            "short": 0,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 2,
+                "net": -2,
+                "delta": -0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 2,
+                "net": -2,
+                "delta": -0.011111111111111112
+              }
+            }
+          }
+        }
+      }
+    },
+    "pushed": {
+      "n": 540,
+      "unchanged": {
+        "walked": 329,
+        "fell": 116,
+        "short": 41,
+        "unstable": 0,
+        "missing": 54
+      },
+      "weights_200ms": {
+        "walked": 437,
+        "fell": 30,
+        "short": 19,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 86,
+            "lost": 0,
+            "net": 86,
+            "delta": 0.15925925925925927,
+            "interval_95": [
+              0.13518518518518519,
+              0.18333333333333332
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 108,
+            "lost": 0,
+            "net": 108,
+            "delta": 0.2,
+            "interval_95": [
+              0.17037037037037037,
+              0.2296296296296296
+            ]
+          }
+        },
+        "vs_signals": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 52,
+            "lost": 4,
+            "net": 48,
+            "delta": 0.08888888888888889,
+            "interval_95": [
+              0.06481481481481481,
+              0.1148148148148148
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 60,
+            "lost": 6,
+            "net": 54,
+            "delta": 0.1,
+            "interval_95": [
+              0.07037037037037036,
+              0.13148148148148145
+            ]
+          }
+        },
+        "vs_signals_500ms": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 9,
+            "lost": 23,
+            "net": -14,
+            "delta": -0.025925925925925925,
+            "interval_95": [
+              -0.044444444444444446,
+              -0.007407407407407407
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 18,
+            "lost": 34,
+            "net": -16,
+            "delta": -0.02962962962962963,
+            "interval_95": [
+              -0.05370370370370371,
+              -0.0037037037037037034
+            ]
+          }
+        }
+      },
+      "signals_200ms": {
+        "walked": 383,
+        "fell": 78,
+        "short": 25,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 46,
+            "lost": 8,
+            "net": 38,
+            "delta": 0.07037037037037037,
+            "interval_95": [
+              0.046296296296296294,
+              0.09444444444444443
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 65,
+            "lost": 11,
+            "net": 54,
+            "delta": 0.1,
+            "interval_95": [
+              0.0685185185185185,
+              0.12962962962962965
+            ]
+          }
+        }
+      },
+      "weights_500ms": {
+        "walked": 456,
+        "fell": 11,
+        "short": 19,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 106,
+            "lost": 1,
+            "net": 105,
+            "delta": 0.19444444444444445,
+            "interval_95": [
+              0.1703703703703703,
+              0.21851851851851853
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 130,
+            "lost": 3,
+            "net": 127,
+            "delta": 0.2351851851851852,
+            "interval_95": [
+              0.2074074074074074,
+              0.2611111111111111
+            ]
+          }
+        },
+        "vs_signals": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 6,
+            "lost": 1,
+            "net": 5,
+            "delta": 0.009259259259259259,
+            "interval_95": [
+              0.0,
+              0.01851851851851852
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 6,
+            "lost": 3,
+            "net": 3,
+            "delta": 0.005555555555555556,
+            "interval_95": [
+              -0.005555555555555555,
+              0.016666666666666666
+            ]
+          }
+        }
+      },
+      "signals_500ms": {
+        "walked": 453,
+        "fell": 16,
+        "short": 17,
+        "unstable": 0,
+        "missing": 54,
+        "vs_unchanged": {
+          "fall_reduction": {
+            "n": 540,
+            "gained": 104,
+            "lost": 4,
+            "net": 100,
+            "delta": 0.18518518518518517,
+            "interval_95": [
+              0.1592592592592593,
+              0.21111111111111108
+            ]
+          },
+          "walk_change": {
+            "n": 540,
+            "gained": 130,
+            "lost": 6,
+            "net": 124,
+            "delta": 0.22962962962962963,
+            "interval_95": [
+              0.2,
+              0.2574074074074074
+            ]
+          }
+        }
+      },
+      "by_fault": {
+        "motor": {
+          "n": 180,
+          "unchanged": {
+            "walked": 23,
+            "fell": 112,
+            "short": 27,
+            "unstable": 0,
+            "missing": 18
+          },
+          "weights_200ms": {
+            "walked": 119,
+            "fell": 26,
+            "short": 17,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 86,
+                "lost": 0,
+                "net": 86,
+                "delta": 0.4777777777777778
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 96,
+                "lost": 0,
+                "net": 96,
+                "delta": 0.5333333333333333
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 45,
+                "lost": 4,
+                "net": 41,
+                "delta": 0.22777777777777777
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 50,
+                "lost": 6,
+                "net": 44,
+                "delta": 0.24444444444444444
+              }
+            },
+            "vs_signals_500ms": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 6,
+                "lost": 23,
+                "net": -17,
+                "delta": -0.09444444444444444
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 15,
+                "lost": 33,
+                "net": -18,
+                "delta": -0.1
+              }
+            }
+          },
+          "signals_200ms": {
+            "walked": 75,
+            "fell": 67,
+            "short": 20,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 46,
+                "lost": 1,
+                "net": 45,
+                "delta": 0.25
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 53,
+                "lost": 1,
+                "net": 52,
+                "delta": 0.28888888888888886
+              }
+            }
+          },
+          "weights_500ms": {
+            "walked": 137,
+            "fell": 7,
+            "short": 18,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 106,
+                "lost": 1,
+                "net": 105,
+                "delta": 0.5833333333333334
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 117,
+                "lost": 3,
+                "net": 114,
+                "delta": 0.6333333333333333
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 3,
+                "lost": 1,
+                "net": 2,
+                "delta": 0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 3,
+                "lost": 3,
+                "net": 0,
+                "delta": 0.0
+              }
+            }
+          },
+          "signals_500ms": {
+            "walked": 137,
+            "fell": 9,
+            "short": 16,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 104,
+                "lost": 1,
+                "net": 103,
+                "delta": 0.5722222222222222
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 117,
+                "lost": 3,
+                "net": 114,
+                "delta": 0.6333333333333333
+              }
+            }
+          }
+        },
+        "sensor": {
+          "n": 180,
+          "unchanged": {
+            "walked": 146,
+            "fell": 2,
+            "short": 14,
+            "unstable": 0,
+            "missing": 18
+          },
+          "weights_200ms": {
+            "walked": 158,
+            "fell": 2,
+            "short": 2,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 12,
+                "lost": 0,
+                "net": 12,
+                "delta": 0.06666666666666667
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 2,
+                "lost": 0,
+                "net": 2,
+                "delta": 0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 3,
+                "lost": 0,
+                "net": 3,
+                "delta": 0.016666666666666666
+              }
+            },
+            "vs_signals_500ms": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 1,
+                "net": -1,
+                "delta": -0.005555555555555556
+              }
+            }
+          },
+          "signals_200ms": {
+            "walked": 155,
+            "fell": 4,
+            "short": 3,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 2,
+                "net": -2,
+                "delta": -0.011111111111111112
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 12,
+                "lost": 3,
+                "net": 9,
+                "delta": 0.05
+              }
+            }
+          },
+          "weights_500ms": {
+            "walked": 159,
+            "fell": 2,
+            "short": 1,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 13,
+                "lost": 0,
+                "net": 13,
+                "delta": 0.07222222222222222
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            }
+          },
+          "signals_500ms": {
+            "walked": 159,
+            "fell": 2,
+            "short": 1,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 13,
+                "lost": 0,
+                "net": 13,
+                "delta": 0.07222222222222222
+              }
+            }
+          }
+        },
+        "healthy": {
+          "n": 180,
+          "unchanged": {
+            "walked": 160,
+            "fell": 2,
+            "short": 0,
+            "unstable": 0,
+            "missing": 18
+          },
+          "weights_200ms": {
+            "walked": 160,
+            "fell": 2,
+            "short": 0,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 5,
+                "lost": 0,
+                "net": 5,
+                "delta": 0.027777777777777776
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 7,
+                "lost": 0,
+                "net": 7,
+                "delta": 0.03888888888888889
+              }
+            },
+            "vs_signals_500ms": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 3,
+                "lost": 0,
+                "net": 3,
+                "delta": 0.016666666666666666
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 3,
+                "lost": 0,
+                "net": 3,
+                "delta": 0.016666666666666666
+              }
+            }
+          },
+          "signals_200ms": {
+            "walked": 153,
+            "fell": 7,
+            "short": 2,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 5,
+                "net": -5,
+                "delta": -0.027777777777777776
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 7,
+                "net": -7,
+                "delta": -0.03888888888888889
+              }
+            }
+          },
+          "weights_500ms": {
+            "walked": 160,
+            "fell": 2,
+            "short": 0,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 0,
+                "net": 0,
+                "delta": 0.0
+              }
+            },
+            "vs_signals": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 3,
+                "lost": 0,
+                "net": 3,
+                "delta": 0.016666666666666666
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 3,
+                "lost": 0,
+                "net": 3,
+                "delta": 0.016666666666666666
+              }
+            }
+          },
+          "signals_500ms": {
+            "walked": 157,
+            "fell": 5,
+            "short": 0,
+            "unstable": 0,
+            "missing": 18,
+            "vs_unchanged": {
+              "fall_reduction": {
+                "n": 180,
+                "gained": 0,
+                "lost": 3,
+                "net": -3,
+                "delta": -0.016666666666666666
+              },
+              "walk_change": {
+                "n": 180,
+                "gained": 0,
+                "lost": 3,
+                "net": -3,
+                "delta": -0.016666666666666666
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "primary": {
+    "n": 540,
+    "gained": 29,
+    "lost": 4,
+    "net": 25,
+    "delta": 0.046296296296296294,
+    "interval_95": [
+      0.025925925925925925,
+      0.06666666666666667
+    ]
+  }
+}

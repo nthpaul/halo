@@ -1,0 +1,246 @@
+{
+  "orders": {
+    "012": {
+      "base": {
+        "manuals": 60,
+        "attempts": 68,
+        "tokens": 1519180,
+        "passes": 42,
+        "wrong_edits": 18,
+        "no_edit": 0,
+        "walked": 159,
+        "total": 180,
+        "all_three": 53,
+        "status": {
+          "walked": 159,
+          "fell": 21,
+          "short": 0,
+          "missing": 0,
+          "unstable": 0
+        }
+      },
+      "trained": {
+        "manuals": 60,
+        "attempts": 64,
+        "tokens": 129350,
+        "passes": 60,
+        "wrong_edits": 0,
+        "no_edit": 0,
+        "walked": 180,
+        "total": 180,
+        "all_three": 60,
+        "status": {
+          "walked": 180,
+          "fell": 0,
+          "short": 0,
+          "missing": 0,
+          "unstable": 0
+        }
+      },
+      "trained_minus_base_walks": 21
+    },
+    "021": {
+      "base": {
+        "manuals": 60,
+        "attempts": 68,
+        "tokens": 1482473,
+        "passes": 41,
+        "wrong_edits": 19,
+        "no_edit": 0,
+        "walked": 156,
+        "total": 180,
+        "all_three": 52,
+        "status": {
+          "walked": 156,
+          "fell": 24,
+          "short": 0,
+          "missing": 0,
+          "unstable": 0
+        }
+      },
+      "trained": {
+        "manuals": 60,
+        "attempts": 66,
+        "tokens": 133484,
+        "passes": 60,
+        "wrong_edits": 0,
+        "no_edit": 0,
+        "walked": 180,
+        "total": 180,
+        "all_three": 60,
+        "status": {
+          "walked": 180,
+          "fell": 0,
+          "short": 0,
+          "missing": 0,
+          "unstable": 0
+        }
+      },
+      "trained_minus_base_walks": 24
+    },
+    "102": {
+      "base": {
+        "manuals": 60,
+        "attempts": 67,
+        "tokens": 1514951,
+        "passes": 41,
+        "wrong_edits": 19,
+        "no_edit": 0,
+        "walked": 150,
+        "total": 180,
+        "all_three": 50,
+        "status": {
+          "walked": 150,
+          "fell": 27,
+          "short": 3,
+          "missing": 0,
+          "unstable": 0
+        }
+      },
+      "trained": {
+        "manuals": 60,
+        "attempts": 69,
+        "tokens": 139267,
+        "passes": 59,
+        "wrong_edits": 1,
+        "no_edit": 0,
+        "walked": 177,
+        "total": 180,
+        "all_three": 59,
+        "status": {
+          "walked": 177,
+          "fell": 3,
+          "short": 0,
+          "missing": 0,
+          "unstable": 0
+        }
+      },
+      "trained_minus_base_walks": 27
+    },
+    "120": {
+      "base": {
+        "manuals": 60,
+        "attempts": 67,
+        "tokens": 1505111,
+        "passes": 41,
+        "wrong_edits": 19,
+        "no_edit": 0,
+        "walked": 147,
+        "total": 180,
+        "all_three": 49,
+        "status": {
+          "walked": 147,
+          "fell": 27,
+          "short": 6,
+          "missing": 0,
+          "unstable": 0
+        }
+      },
+      "trained": {
+        "manuals": 60,
+        "attempts": 70,
+        "tokens": 141649,
+        "passes": 59,
+        "wrong_edits": 1,
+        "no_edit": 0,
+        "walked": 177,
+        "total": 180,
+        "all_three": 59,
+        "status": {
+          "walked": 177,
+          "fell": 3,
+          "short": 0,
+          "missing": 0,
+          "unstable": 0
+        }
+      },
+      "trained_minus_base_walks": 30
+    },
+    "201": {
+      "base": {
+        "manuals": 60,
+        "attempts": 66,
+        "tokens": 1466568,
+        "passes": 44,
+        "wrong_edits": 16,
+        "no_edit": 0,
+        "walked": 159,
+        "total": 180,
+        "all_three": 53,
+        "status": {
+          "walked": 159,
+          "fell": 18,
+          "short": 3,
+          "missing": 0,
+          "unstable": 0
+        }
+      },
+      "trained": {
+        "manuals": 60,
+        "attempts": 67,
+        "tokens": 135776,
+        "passes": 59,
+        "wrong_edits": 1,
+        "no_edit": 0,
+        "walked": 177,
+        "total": 180,
+        "all_three": 59,
+        "status": {
+          "walked": 177,
+          "fell": 3,
+          "short": 0,
+          "missing": 0,
+          "unstable": 0
+        }
+      },
+      "trained_minus_base_walks": 18
+    },
+    "210": {
+      "base": {
+        "manuals": 60,
+        "attempts": 66,
+        "tokens": 1455298,
+        "passes": 42,
+        "wrong_edits": 18,
+        "no_edit": 0,
+        "walked": 153,
+        "total": 180,
+        "all_three": 51,
+        "status": {
+          "walked": 153,
+          "fell": 24,
+          "short": 3,
+          "missing": 0,
+          "unstable": 0
+        }
+      },
+      "trained": {
+        "manuals": 60,
+        "attempts": 66,
+        "tokens": 133778,
+        "passes": 59,
+        "wrong_edits": 1,
+        "no_edit": 0,
+        "walked": 177,
+        "total": 180,
+        "all_three": 59,
+        "status": {
+          "walked": 177,
+          "fell": 3,
+          "short": 0,
+          "missing": 0,
+          "unstable": 0
+        }
+      },
+      "trained_minus_base_walks": 24
+    }
+  },
+  "manuals": 60,
+  "distinct_launches": 672,
+  "original_012_byte_match": true,
+  "original_012_sha256": "90c3377b01313f9b936b22c088d56acce09338c5edc59ffebe1fa463cb852964",
+  "compact_sha256": "7899918eb91f12e2319e326f5348d091f88dbfb66b7cc47e09c4b7c8bfc80049",
+  "archive_index_sha256": "0417760f6e7c1761ee9db9db96b62fa8d29d2f3a34f203ba3a514c2064785b6d",
+  "measurements_sha256": "715ffef005d218e48562e8f18f29bb3e110662ef253b5805fe41629b17c01b2a",
+  "selected_sha256": "ad06c138891486a72bfa02448f33c6bd268ae60eb6347e2713913b26667ada51"
+}

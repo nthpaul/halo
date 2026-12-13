@@ -1,0 +1,995 @@
+{
+  "miss": 402,
+  "checks": [
+    {
+      "row": 12,
+      "item_id": "surgery-hw-s32106-00013",
+      "sample": 0,
+      "start": 2030002,
+      "restart": 2031002,
+      "push": 0.0,
+      "fault": "motor 1",
+      "port": 1,
+      "coupled": false,
+      "untreated": {
+        "distance": 1.2636833116541182,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.2202523607399947,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "sensor 15",
+          "distance": 0.5858399066688057,
+          "fell_at": 1.3,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "item_id": "surgery-hw-s32106-00013",
+      "sample": 0,
+      "start": 2030002,
+      "restart": 2031002,
+      "push": 0.0,
+      "fault": "sensor 17",
+      "port": 1,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.2010002177870405,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.2202523607399947,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "sensor 15",
+          "distance": 2.2371574895670006,
+          "fell_at": 4.74,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 16,
+      "item_id": "surgery-hw-s32106-00013",
+      "sample": 0,
+      "start": 2030002,
+      "restart": 2031002,
+      "push": -0.4,
+      "fault": "sensor 17",
+      "port": 1,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.065515483055076,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.2202523607399947,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "sensor 15",
+          "distance": 0.44211187042040473,
+          "fell_at": 1.24,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 17,
+      "item_id": "surgery-hw-s32106-00013",
+      "sample": 0,
+      "start": 2030002,
+      "restart": 2031002,
+      "push": -0.4,
+      "fault": "healthy",
+      "port": 1,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.0931900224385016,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.2202523607399947,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "sensor 15",
+          "distance": 0.4523923267706005,
+          "fell_at": 1.26,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 24,
+      "item_id": "surgery-hw-s32106-00022",
+      "sample": 0,
+      "start": 2030004,
+      "restart": 2031004,
+      "push": 0.0,
+      "fault": "motor 11",
+      "port": 11,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.2314954606297004,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.2285512328632215,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "lost_walk",
+          "verdict": "sensor 35",
+          "distance": 1.7836280074880584,
+          "fell_at": null,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 26,
+      "item_id": "surgery-hw-s32106-00022",
+      "sample": 0,
+      "start": 2030004,
+      "restart": 2031004,
+      "push": 0.0,
+      "fault": "healthy",
+      "port": 11,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.2285512328632198,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.2285512328632215,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "lost_walk",
+          "verdict": "sensor 35",
+          "distance": 1.919457537859239,
+          "fell_at": null,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 27,
+      "item_id": "surgery-hw-s32106-00022",
+      "sample": 0,
+      "start": 2030004,
+      "restart": 2031004,
+      "push": 0.4,
+      "fault": "motor 11",
+      "port": 11,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.06648528562399,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.2285512328632215,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "sensor 35",
+          "distance": 0.999930789338898,
+          "fell_at": 2.2600000000000002,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 29,
+      "item_id": "surgery-hw-s32106-00022",
+      "sample": 0,
+      "start": 2030004,
+      "restart": 2031004,
+      "push": 0.4,
+      "fault": "healthy",
+      "port": 11,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.193008184087895,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.2285512328632215,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "lost_walk",
+          "verdict": "sensor 35",
+          "distance": 1.953667486430499,
+          "fell_at": null,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 57,
+      "item_id": "surgery-hw-s32106-00033",
+      "sample": 0,
+      "start": 2030009,
+      "restart": 2031009,
+      "push": 0.4,
+      "fault": "motor 11",
+      "port": 11,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.3087557641819347,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.2137249105720707,
+      "replayed": [
+        {
+          "horizon": "500ms",
+          "method": "weights",
+          "reason": "lost_walk",
+          "verdict": "motor 11",
+          "distance": 1.809425327132838,
+          "fell_at": null,
+          "push_ticks": 5
+        },
+        {
+          "horizon": "500ms",
+          "method": "signals",
+          "reason": "lost_walk",
+          "verdict": "motor 11",
+          "distance": 1.809425327132838,
+          "fell_at": null,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 98,
+      "item_id": "surgery-hw-s32106-00059",
+      "sample": 0,
+      "start": 2030016,
+      "restart": 2031016,
+      "push": 0.0,
+      "fault": "healthy",
+      "port": 4,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.194638059211713,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.1946380592117123,
+      "replayed": [
+        {
+          "horizon": "500ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 6",
+          "distance": 1.2426993252225145,
+          "fell_at": 2.46,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 101,
+      "item_id": "surgery-hw-s32106-00059",
+      "sample": 0,
+      "start": 2030016,
+      "restart": 2031016,
+      "push": 0.4,
+      "fault": "healthy",
+      "port": 4,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.162456030987202,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.1946380592117123,
+      "replayed": [
+        {
+          "horizon": "500ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 6",
+          "distance": 0.6817083510849918,
+          "fell_at": 1.58,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 176,
+      "item_id": "surgery-hw-s32106-00112",
+      "sample": 0,
+      "start": 2030029,
+      "restart": 2031029,
+      "push": 0.0,
+      "fault": "healthy",
+      "port": 11,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.2382291147878903,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.2382291147878837,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "lost_walk",
+          "verdict": "motor 4",
+          "distance": 1.9575206215240306,
+          "fell_at": null,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 179,
+      "item_id": "surgery-hw-s32106-00112",
+      "sample": 0,
+      "start": 2030029,
+      "restart": 2031029,
+      "push": -0.4,
+      "fault": "healthy",
+      "port": 11,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.109777267222734,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.2382291147878837,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 4",
+          "distance": 0.37030279055458115,
+          "fell_at": 1.16,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 402,
+      "item_id": "surgery-hw-s32106-00030",
+      "sample": 1,
+      "start": 2030067,
+      "restart": 2031067,
+      "push": 0.0,
+      "fault": "motor 1",
+      "port": 1,
+      "coupled": true,
+      "untreated": {
+        "distance": 1.5781384969552001,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.2389546848818127,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "weights",
+          "reason": null,
+          "verdict": "healthy",
+          "distance": 1.5781384969552001,
+          "fell_at": null,
+          "push_ticks": 0
+        },
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": null,
+          "verdict": "healthy",
+          "distance": 1.5781384969552001,
+          "fell_at": null,
+          "push_ticks": 0
+        },
+        {
+          "horizon": "500ms",
+          "method": "weights",
+          "reason": null,
+          "verdict": "healthy",
+          "distance": 1.5781384969552001,
+          "fell_at": null,
+          "push_ticks": 0
+        },
+        {
+          "horizon": "500ms",
+          "method": "signals",
+          "reason": null,
+          "verdict": "motor 1",
+          "distance": 2.136841136067582,
+          "fell_at": null,
+          "push_ticks": 0
+        }
+      ],
+      "fresh": {
+        "joints": [
+          "left_ankle_pitch_joint",
+          "left_ankle_roll_joint"
+        ],
+        "calls": {
+          "200ms": {
+            "weights": "healthy",
+            "signals": "healthy",
+            "manual": "healthy",
+            "fallback": "healthy"
+          },
+          "500ms": {
+            "weights": "healthy",
+            "signals": "motor 1",
+            "manual": "healthy",
+            "fallback": "motor 1"
+          },
+          "end": {
+            "weights": "healthy",
+            "signals": "motor 1",
+            "manual": "healthy",
+            "fallback": "motor 1"
+          }
+        },
+        "reference": 2.217517493051894,
+        "restart_without_correction": 1.5735537250540323,
+        "restart_with_correction": 2.2175174930518917,
+        "untreated_ended_upright": true,
+        "required": 1.9957657437467047
+      }
+    },
+    {
+      "row": 446,
+      "item_id": "surgery-hw-s32106-00047",
+      "sample": 1,
+      "start": 2030074,
+      "restart": 2031074,
+      "push": 0.0,
+      "fault": "healthy",
+      "port": 7,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.2551081565930935,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.255108156593098,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 10",
+          "distance": 2.401976755023392,
+          "fell_at": 3.42,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 449,
+      "item_id": "surgery-hw-s32106-00047",
+      "sample": 1,
+      "start": 2030074,
+      "restart": 2031074,
+      "push": 0.4,
+      "fault": "healthy",
+      "port": 7,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.2109277612925884,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.255108156593098,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 10",
+          "distance": 0.9029283815424053,
+          "fell_at": 1.54,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 459,
+      "item_id": "surgery-hw-s32106-00059",
+      "sample": 1,
+      "start": 2030076,
+      "restart": 2031076,
+      "push": 0.4,
+      "fault": "motor 10",
+      "port": 10,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.2068589382750226,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.1920681171543275,
+      "replayed": [
+        {
+          "horizon": "500ms",
+          "method": "weights",
+          "reason": "lost_walk",
+          "verdict": "motor 10",
+          "distance": 1.572822721551991,
+          "fell_at": null,
+          "push_ticks": 5
+        },
+        {
+          "horizon": "500ms",
+          "method": "signals",
+          "reason": "lost_walk",
+          "verdict": "motor 10",
+          "distance": 1.572822721551991,
+          "fell_at": null,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 557,
+      "item_id": "surgery-hw-s32106-00118",
+      "sample": 1,
+      "start": 2030092,
+      "restart": 2031092,
+      "push": 0.4,
+      "fault": "healthy",
+      "port": 1,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.1229203641360743,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.1498200829167433,
+      "replayed": [
+        {
+          "horizon": "500ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 4",
+          "distance": 0.5674762262048507,
+          "fell_at": 1.52,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 560,
+      "item_id": "surgery-hw-s32106-00126",
+      "sample": 1,
+      "start": 2030093,
+      "restart": 2031093,
+      "push": 0.0,
+      "fault": "healthy",
+      "port": 8,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.207533097548896,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.2075330975488936,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 5",
+          "distance": 2.841023366219676,
+          "fell_at": 3.36,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 563,
+      "item_id": "surgery-hw-s32106-00126",
+      "sample": 1,
+      "start": 2030093,
+      "restart": 2031093,
+      "push": 0.4,
+      "fault": "healthy",
+      "port": 8,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.1731488304713817,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.2075330975488936,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 5",
+          "distance": 0.7092448869262665,
+          "fell_at": 1.3800000000000001,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 632,
+      "item_id": "surgery-hw-s32106-00180",
+      "sample": 1,
+      "start": 2030105,
+      "restart": 2031105,
+      "push": 0.0,
+      "fault": "healthy",
+      "port": 3,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.2393576442876295,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.2393576442876264,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 4",
+          "distance": 1.5661297311909232,
+          "fell_at": 2.86,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 635,
+      "item_id": "surgery-hw-s32106-00180",
+      "sample": 1,
+      "start": 2030105,
+      "restart": 2031105,
+      "push": 0.4,
+      "fault": "healthy",
+      "port": 3,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.1936376913298186,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.2393576442876264,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 4",
+          "distance": 1.0157801947978897,
+          "fell_at": 1.4000000000000001,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 733,
+      "item_id": "surgery-hw-s32106-00013",
+      "sample": 2,
+      "start": 2030122,
+      "restart": 2031122,
+      "push": 0.0,
+      "fault": "sensor 27",
+      "port": 11,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.220526703475527,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.2070516438762655,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "sensor 15",
+          "distance": 1.1203698009976342,
+          "fell_at": 1.8,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 736,
+      "item_id": "surgery-hw-s32106-00013",
+      "sample": 2,
+      "start": 2030122,
+      "restart": 2031122,
+      "push": 0.4,
+      "fault": "sensor 27",
+      "port": 11,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.2094759082313344,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.2070516438762655,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "sensor 15",
+          "distance": 1.5152018750535416,
+          "fell_at": 3.04,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 746,
+      "item_id": "surgery-hw-s32106-00022",
+      "sample": 2,
+      "start": 2030124,
+      "restart": 2031124,
+      "push": 0.0,
+      "fault": "healthy",
+      "port": 5,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.191173483696602,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.191173483696602,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "lost_walk",
+          "verdict": "sensor 35",
+          "distance": 1.8971824150224934,
+          "fell_at": null,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 749,
+      "item_id": "surgery-hw-s32106-00022",
+      "sample": 2,
+      "start": 2030124,
+      "restart": 2031124,
+      "push": -0.4,
+      "fault": "healthy",
+      "port": 5,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.0649325461966392,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.191173483696602,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "lost_walk",
+          "verdict": "sensor 35",
+          "distance": 1.7557964491452545,
+          "fell_at": null,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 837,
+      "item_id": "surgery-hw-s32106-00074",
+      "sample": 2,
+      "start": 2030139,
+      "restart": 2031139,
+      "push": -0.4,
+      "fault": "motor 0",
+      "port": 0,
+      "coupled": false,
+      "untreated": {
+        "distance": 0.41216262136232173,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.144372287219618,
+      "replayed": [
+        {
+          "horizon": "500ms",
+          "method": "weights",
+          "reason": "induced_fall",
+          "verdict": "motor 0",
+          "distance": 0.40062309413692015,
+          "fell_at": 1.2,
+          "push_ticks": 5
+        },
+        {
+          "horizon": "500ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 0",
+          "distance": 0.40062309413692015,
+          "fell_at": 1.2,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 842,
+      "item_id": "surgery-hw-s32106-00077",
+      "sample": 2,
+      "start": 2030140,
+      "restart": 2031140,
+      "push": 0.0,
+      "fault": "healthy",
+      "port": 9,
+      "coupled": true,
+      "untreated": {
+        "distance": 2.1855080463393595,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.185508046339361,
+      "replayed": [
+        {
+          "horizon": "500ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 6",
+          "distance": 1.8199193637824984,
+          "fell_at": 2.94,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 845,
+      "item_id": "surgery-hw-s32106-00077",
+      "sample": 2,
+      "start": 2030140,
+      "restart": 2031140,
+      "push": 0.4,
+      "fault": "healthy",
+      "port": 9,
+      "coupled": true,
+      "untreated": {
+        "distance": 2.156490101702097,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.185508046339361,
+      "replayed": [
+        {
+          "horizon": "500ms",
+          "method": "signals",
+          "reason": "induced_fall",
+          "verdict": "motor 6",
+          "distance": 0.6583245135774863,
+          "fell_at": 1.58,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 991,
+      "item_id": "surgery-hw-s32106-00180",
+      "sample": 2,
+      "start": 2030165,
+      "restart": 2031165,
+      "push": 0.0,
+      "fault": "sensor 19",
+      "port": 5,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.2184127237927034,
+        "fell_at": null,
+        "push_ticks": 0
+      },
+      "reference": 2.219219246429776,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "lost_walk",
+          "verdict": "sensor 13",
+          "distance": 1.9540401829796095,
+          "fell_at": null,
+          "push_ticks": 0
+        }
+      ]
+    },
+    {
+      "row": 994,
+      "item_id": "surgery-hw-s32106-00180",
+      "sample": 2,
+      "start": 2030165,
+      "restart": 2031165,
+      "push": -0.4,
+      "fault": "sensor 19",
+      "port": 5,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.1054731610612425,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.219219246429776,
+      "replayed": [
+        {
+          "horizon": "200ms",
+          "method": "signals",
+          "reason": "lost_walk",
+          "verdict": "sensor 13",
+          "distance": 1.9660021206991454,
+          "fell_at": null,
+          "push_ticks": 5
+        }
+      ]
+    },
+    {
+      "row": 1041,
+      "item_id": "surgery-hw-s32106-00211",
+      "sample": 2,
+      "start": 2030173,
+      "restart": 2031173,
+      "push": 0.4,
+      "fault": "motor 8",
+      "port": 8,
+      "coupled": false,
+      "untreated": {
+        "distance": 2.168049809054691,
+        "fell_at": null,
+        "push_ticks": 5
+      },
+      "reference": 2.170294926960094,
+      "replayed": [
+        {
+          "horizon": "500ms",
+          "method": "weights",
+          "reason": "lost_walk",
+          "verdict": "motor 8",
+          "distance": 1.6780568745510342,
+          "fell_at": null,
+          "push_ticks": 5
+        },
+        {
+          "horizon": "500ms",
+          "method": "signals",
+          "reason": "lost_walk",
+          "verdict": "motor 8",
+          "distance": 1.6780568745510342,
+          "fell_at": null,
+          "push_ticks": 5
+        }
+      ]
+    }
+  ]
+}

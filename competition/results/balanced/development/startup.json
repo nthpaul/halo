@@ -1,0 +1,70 @@
+{
+  "cache_step": "export LOOKUP_SHA=9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb\npython3 - <<'PREFETCH'\nimport os\nfrom huggingface_hub import hf_hub_download, snapshot_download\n\nsnapshot_download(\"thinkingmachines/Inkling-2-Mini\", revision=\"5703cc202c340ac1bfcaa761345d5fd4cfc1d21c\", token=False)\nsnapshot_download(\"nthpaul/Inkling-2-Mini-Rewire-By-Name\", revision=os.environ[\"LOOKUP_SHA\"], token=False)\nhf_hub_download(\"nthpaul/inkling-2-mini-rewire-by-name\", \"evaluation.zip\", repo_type=\"dataset\",\n                revision=\"8103d59bdd2ec2965b9a289fb6cd4029ef4aef1d\", token=False)\nPREFETCH\n",
+  "checks": [
+    [
+      "base",
+      "both-arms"
+    ],
+    [
+      "base",
+      "help"
+    ],
+    [
+      "base",
+      "default"
+    ],
+    [
+      "base",
+      "trained"
+    ],
+    [
+      "base",
+      "original"
+    ],
+    [
+      "base",
+      "inline-original"
+    ],
+    [
+      "base",
+      "inline-trained"
+    ],
+    [
+      "change",
+      "both-arms"
+    ],
+    [
+      "change",
+      "help"
+    ],
+    [
+      "change",
+      "default"
+    ],
+    [
+      "change",
+      "trained"
+    ],
+    [
+      "change",
+      "original"
+    ],
+    [
+      "change",
+      "inline-original"
+    ],
+    [
+      "change",
+      "inline-trained"
+    ]
+  ],
+  "command": "bash -eo pipefail -c 'export HF_HUB_DISABLE_IMPLICIT_TOKEN=1; z=$(python3 -c \"from huggingface_hub import hf_hub_download; import sys; print(hf_hub_download(sys.argv[1],sys.argv[2],repo_type=sys.argv[3],revision=sys.argv[4],token=False))\" nthpaul/inkling-2-mini-rewire-by-name evaluation.zip dataset 8103d59bdd2ec2965b9a289fb6cd4029ef4aef1d); echo \"b7e8a942550d56c5eeb747afd4a3da51e6c84f9705a78fd02382025fdbcbd0ed  $z\" | sha256sum -c -; d=$(mktemp -d); python3 -m zipfile -e \"$z\" \"$d\"; python3 \"$d/agentmimic_tasks/surgery/transfer_eval.py\" nthpaul/Inkling-2-Mini-Rewire-By-Name --model-revision 9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb --baseline thinkingmachines/Inkling-2-Mini --item-seed 32106 --variant mixed --prompts-sha256 638f249229a1346aac4c3cdef32ba19a0a7d0e8cb9f11283db653b7de3b9086d'",
+  "dataset_revision": "8103d59bdd2ec2965b9a289fb6cd4029ef4aef1d",
+  "eval_command": "bash -eo pipefail -c 'a=(\"${MODEL:-nthpaul/Inkling-2-Mini-Rewire-By-Name}\"); if [[ \"${a[0]}\" == nthpaul/Inkling-2-Mini-Rewire-By-Name ]]; then a+=(--model-revision 9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb); fi; export HF_HUB_DISABLE_IMPLICIT_TOKEN=1; z=$(python3 -c \"from huggingface_hub import hf_hub_download; import sys; print(hf_hub_download(sys.argv[1],sys.argv[2],repo_type=sys.argv[3],revision=sys.argv[4],token=False))\" nthpaul/inkling-2-mini-rewire-by-name evaluation.zip dataset 8103d59bdd2ec2965b9a289fb6cd4029ef4aef1d); echo \"b7e8a942550d56c5eeb747afd4a3da51e6c84f9705a78fd02382025fdbcbd0ed  $z\" | sha256sum -c -; d=$(mktemp -d); python3 -m zipfile -e \"$z\" \"$d\"; python3 \"$d/agentmimic_tasks/surgery/transfer_eval.py\" \"${a[@]}\" --item-seed 32106 --variant mixed --prompts-sha256 638f249229a1346aac4c3cdef32ba19a0a7d0e8cb9f11283db653b7de3b9086d'",
+  "gpu_inference": false,
+  "image": "1.3.1 vLLM",
+  "model": "nthpaul/Inkling-2-Mini-Rewire-By-Name",
+  "offline": true,
+  "revision": "9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb",
+  "zip_sha256": "b7e8a942550d56c5eeb747afd4a3da51e6c84f9705a78fd02382025fdbcbd0ed"
+}

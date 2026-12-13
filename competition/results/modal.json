@@ -1,0 +1,411 @@
+{
+  "applications": {
+    "base-conventions": {
+      "CPU": "0.04724102",
+      "Memory": "0.04261347",
+      "Network Egress": "9.7E-7",
+      "metered_usd": "0.08985546"
+    },
+    "g1-controller": {
+      "CPU": "0.06381864",
+      "Memory": "0.01000198",
+      "Network Egress": "0.00129633",
+      "metered_usd": "0.07511695"
+    },
+    "halo-private-stage": {
+      "CPU": "0.01828303",
+      "Memory": "0.01235408",
+      "Network Egress": "1.46735009",
+      "metered_usd": "1.49798720"
+    },
+    "inkling-generate": {
+      "CPU": "0.02009132",
+      "H200": "1.28577551",
+      "Memory": "0.00475847",
+      "Network Egress": "0.03610401",
+      "metered_usd": "1.34672931"
+    },
+    "inkling-public-image-source": {
+      "CPU": "0.00018986",
+      "Memory": "0.00006422",
+      "metered_usd": "0.00025408"
+    },
+    "inkling-train": {
+      "CPU": "0.46411127",
+      "H200": "34.83868379",
+      "Memory": "0.23741615",
+      "Network Egress": "0.00048135",
+      "metered_usd": "35.54069256"
+    },
+    "inkling-vllm": {
+      "CPU": "6.04345272",
+      "H200": "127.75311981",
+      "Memory": "1.08270582",
+      "Network Egress": "0.03227545",
+      "metered_usd": "134.91155380"
+    },
+    "rerun-startup-check": {
+      "CPU": "0.00176693",
+      "Memory": "0.00119039",
+      "metered_usd": "0.00295732"
+    },
+    "transfer-balanced-01": {
+      "CPU": "0.48131213",
+      "H200": "3.17355646",
+      "Memory": "0.02300098",
+      "metered_usd": "3.67786957"
+    },
+    "transfer-balanced-02": {
+      "CPU": "0.47236026",
+      "H200": "3.11453187",
+      "Memory": "0.02299935",
+      "metered_usd": "3.60989148"
+    },
+    "transfer-budget-01": {
+      "CPU": "0.18558880",
+      "H200": "1.22368935",
+      "Memory": "0.00840781",
+      "metered_usd": "1.41768596"
+    },
+    "transfer-cache": {
+      "CPU": "0.02295962",
+      "Memory": "0.01551553",
+      "Network Egress": "0.00478060",
+      "metered_usd": "0.04325575"
+    },
+    "transfer-calibration-v6": {
+      "CPU": "0.05712912",
+      "H200": "4.32808133",
+      "Memory": "0.02796782",
+      "metered_usd": "4.41317827"
+    },
+    "transfer-conventions": {
+      "CPU": "0.03784000",
+      "Memory": "0.03413334",
+      "Network Egress": "9.7E-7",
+      "metered_usd": "0.07197431"
+    },
+    "transfer-dev-base": {
+      "CPU": "0.14467102",
+      "H200": "0.95389583",
+      "Memory": "0.00671586",
+      "Network Egress": "0.00010063",
+      "metered_usd": "1.10538334"
+    },
+    "transfer-dev-early-1": {
+      "CPU": "0.04548953",
+      "H200": "0.29988338",
+      "Memory": "0.00168734",
+      "metered_usd": "0.34706025"
+    },
+    "transfer-dev-logic-1": {
+      "CPU": "0.05166355",
+      "H200": "0.34046427",
+      "Memory": "0.00185151",
+      "metered_usd": "0.39397933"
+    },
+    "transfer-dev-mixed-1": {
+      "CPU": "0.04357106",
+      "H200": "0.28683131",
+      "Memory": "0.00164901",
+      "metered_usd": "0.33205138"
+    },
+    "transfer-dev-named-1": {
+      "CPU": "0.04377185",
+      "H200": "0.28861195",
+      "Memory": "0.00170201",
+      "metered_usd": "0.33408581"
+    },
+    "transfer-dev-short-1": {
+      "CPU": "0.11562527",
+      "H200": "0.76238119",
+      "Memory": "0.00528601",
+      "metered_usd": "0.88329247"
+    },
+    "transfer-dev-table-1": {
+      "CPU": "0.13255471",
+      "H200": "0.87400636",
+      "Memory": "0.00623288",
+      "metered_usd": "1.01279395"
+    },
+    "transfer-e1-merge": {
+      "CPU": "0.00705472",
+      "Memory": "0.00952216",
+      "metered_usd": "0.01657688"
+    },
+    "transfer-example-01": {
+      "CPU": "0.35810747",
+      "H200": "2.36120012",
+      "Memory": "0.01758793",
+      "metered_usd": "2.73689552"
+    },
+    "transfer-format-01": {
+      "CPU": "0.15479702",
+      "H200": "1.02066218",
+      "Memory": "0.00709438",
+      "metered_usd": "1.18255358"
+    },
+    "transfer-format-lookup-01": {
+      "CPU": "0.15150108",
+      "H200": "0.99893020",
+      "Memory": "0.00685699",
+      "metered_usd": "1.15728827"
+    },
+    "transfer-hub-read": {
+      "CPU": "0.00002627",
+      "Memory": "0.00000444",
+      "metered_usd": "0.00003071"
+    },
+    "transfer-instructions-01": {
+      "CPU": "0.21992071",
+      "H200": "1.45005858",
+      "Memory": "0.01016520",
+      "metered_usd": "1.68014449"
+    },
+    "transfer-labels-01": {
+      "CPU": "0.11680711",
+      "H200": "0.77017370",
+      "Memory": "0.00492331",
+      "metered_usd": "0.89190412"
+    },
+    "transfer-logic-v4": {
+      "CPU": "0.05612309",
+      "H200": "4.21974626",
+      "Memory": "0.02670525",
+      "Network Egress": "6.6E-7",
+      "metered_usd": "4.30257526"
+    },
+    "transfer-math-01": {
+      "CPU": "0.16622548",
+      "H200": "1.09601628",
+      "Memory": "0.00744856",
+      "metered_usd": "1.26969032"
+    },
+    "transfer-merge-audit": {
+      "CPU": "0.01441451",
+      "Memory": "0.00487594",
+      "metered_usd": "0.01929045"
+    },
+    "transfer-mixed-v3": {
+      "CPU": "0.04986488",
+      "H200": "4.19130622",
+      "Memory": "0.02768476",
+      "Network Egress": "6.7E-7",
+      "metered_usd": "4.26885653"
+    },
+    "transfer-named-v5": {
+      "CPU": "0.05777958",
+      "H200": "4.18357689",
+      "Memory": "0.02981839",
+      "Network Egress": "6.4E-7",
+      "metered_usd": "4.27117550"
+    },
+    "transfer-notes-01": {
+      "CPU": "0.59215107",
+      "H200": "3.90437872",
+      "Memory": "0.02815537",
+      "metered_usd": "4.52468516"
+    },
+    "transfer-offline-check": {
+      "CPU": "0.00129727",
+      "Memory": "0.00086462",
+      "metered_usd": "0.00216189"
+    },
+    "transfer-pair-01": {
+      "CPU": "0.47715131",
+      "H200": "3.14599191",
+      "Memory": "0.02230605",
+      "metered_usd": "3.64544927"
+    },
+    "transfer-private-receipts": {
+      "CPU": "0.00019077",
+      "Memory": "0.00004560",
+      "Network Egress": "0.00000713",
+      "metered_usd": "0.00024350"
+    },
+    "transfer-qa": {
+      "CPU": "0.21829695",
+      "Memory": "0.14755095",
+      "metered_usd": "0.36584790"
+    },
+    "transfer-replay-01": {
+      "CPU": "0.47482400",
+      "H200": "3.13077660",
+      "Memory": "0.02298347",
+      "metered_usd": "3.62858407"
+    },
+    "transfer-screen-01": {
+      "CPU": "0.08305091",
+      "H200": "0.54760050",
+      "Memory": "0.00324938",
+      "metered_usd": "0.63390079"
+    },
+    "transfer-secondary-01": {
+      "CPU": "0.14157380",
+      "H200": "0.93347422",
+      "Memory": "0.00611050",
+      "metered_usd": "1.08115852"
+    },
+    "transfer-short-v1": {
+      "CPU": "0.02178474",
+      "H200": "1.20531796",
+      "Memory": "0.01571142",
+      "Network Egress": "6.4E-7",
+      "metered_usd": "1.24281476"
+    },
+    "transfer-supplement-01": {
+      "CPU": "0.22094904",
+      "H200": "1.45683892",
+      "Memory": "0.01069821",
+      "metered_usd": "1.68848617"
+    },
+    "transfer-table-nll": {
+      "CPU": "0.03167477",
+      "H200": "0.27846568",
+      "Memory": "0.00173039",
+      "metered_usd": "0.31187084"
+    },
+    "transfer-table-probe": {
+      "CPU": "0.06362487",
+      "H200": "0.55900534",
+      "Memory": "0.00458076",
+      "metered_usd": "0.62721097"
+    },
+    "transfer-table-v2": {
+      "CPU": "0.02004896",
+      "H200": "1.23276325",
+      "Memory": "0.01597559",
+      "Network Egress": "7.3E-7",
+      "metered_usd": "1.26878853"
+    },
+    "transfer-template": {
+      "CPU": "0.00052627",
+      "Memory": "0.00034604",
+      "metered_usd": "0.00087231"
+    },
+    "transfer-tokenizer": {
+      "CPU": "0.00073845",
+      "Memory": "0.00049459",
+      "metered_usd": "0.00123304"
+    },
+    "transfer-tokenizer-lookup": {
+      "CPU": "0.00071944",
+      "Memory": "0.00048673",
+      "metered_usd": "0.00120617"
+    },
+    "transfer-v2-numerics": {
+      "CPU": "0.00839519",
+      "H200": "0.10520710",
+      "Memory": "0.00023800",
+      "metered_usd": "0.11384029"
+    },
+    "vllm-mini-probe": {
+      "CPU": "0.00230718",
+      "Memory": "0.00087086",
+      "metered_usd": "0.00317804"
+    },
+    "vllm-mini-src": {
+      "CPU": "0.00023117",
+      "Memory": "0.00015640",
+      "metered_usd": "0.00038757"
+    }
+  },
+  "retrieved_utc": "2026-12-13T07:44:26+00:00",
+  "scope": "Selected Halo project applications in the Modal usage report from 2026-12-11 UTC. Charges before credits. Metering can lag. Subtotals overlap.",
+  "summary": {
+    "additional_evaluations": {
+      "CPU": "2.39067249",
+      "H200": "15.76302277",
+      "Memory": "0.11069764",
+      "metered_usd": "18.26439290"
+    },
+    "all_project_apps": {
+      "CPU": "12.20564979",
+      "H200": "216.31500304",
+      "Memory": "1.98349627",
+      "Network Egress": "1.54240087",
+      "metered_usd": "232.04654997"
+    },
+    "balanced_evaluation": {
+      "CPU": "0.48131213",
+      "H200": "3.17355646",
+      "Memory": "0.02300098",
+      "metered_usd": "3.67786957"
+    },
+    "balanced_repeat": {
+      "CPU": "0.47236026",
+      "H200": "3.11453187",
+      "Memory": "0.02299935",
+      "metered_usd": "3.60989148"
+    },
+    "by_name_formats": {
+      "CPU": "0.15150108",
+      "H200": "0.99893020",
+      "Memory": "0.00685699",
+      "metered_usd": "1.15728827"
+    },
+    "by_name_retention": {
+      "CPU": "0.22094904",
+      "H200": "1.45683892",
+      "Memory": "0.01069821",
+      "metered_usd": "1.68848617"
+    },
+    "by_name_training": {
+      "CPU": "0.05712912",
+      "H200": "4.32808133",
+      "Memory": "0.02796782",
+      "metered_usd": "4.41317827"
+    },
+    "earlier_work": {
+      "CPU": "6.59420216",
+      "H200": "163.87757911",
+      "Memory": "1.33597390",
+      "Network Egress": "0.07015714",
+      "metered_usd": "171.87791231"
+    },
+    "joint_labels": {
+      "CPU": "0.11680711",
+      "H200": "0.77017370",
+      "Memory": "0.00492331",
+      "metered_usd": "0.89190412"
+    },
+    "layout_screen": {
+      "CPU": "0.08305091",
+      "H200": "0.54760050",
+      "Memory": "0.00324938",
+      "metered_usd": "0.63390079"
+    },
+    "main_evaluation": {
+      "CPU": "0.47715131",
+      "H200": "3.14599191",
+      "Memory": "0.02230605",
+      "metered_usd": "3.64544927"
+    },
+    "selected_training": {
+      "CPU": "0.05612309",
+      "H200": "4.21974626",
+      "Memory": "0.02670525",
+      "Network Egress": "6.6E-7",
+      "metered_usd": "4.30257526"
+    },
+    "table_formats": {
+      "CPU": "0.15479702",
+      "H200": "1.02066218",
+      "Memory": "0.00709438",
+      "metered_usd": "1.18255358"
+    },
+    "training_comparisons": {
+      "CPU": "0.26273037",
+      "H200": "19.36079191",
+      "Memory": "0.14386323",
+      "Network Egress": "0.00000334",
+      "metered_usd": "19.76738885"
+    },
+    "verification_evaluation": {
+      "CPU": "0.47482400",
+      "H200": "3.13077660",
+      "Memory": "0.02298347",
+      "metered_usd": "3.62858407"
+    }
+  }
+}

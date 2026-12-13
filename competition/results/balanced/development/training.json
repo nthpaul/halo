@@ -1,0 +1,24 @@
+{
+  "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "changed": {
+    "wk_dv": 24,
+    "wo_ud": 24,
+    "wq_du": 24,
+    "wr_du": 24,
+    "wv_dv": 24
+  },
+  "config": "agentmimic_tasks/configs/mini-transfer-sft.yaml",
+  "epoch": "3",
+  "examples": 630,
+  "generator": "python3 agentmimic_tasks/surgery/by_name.py /tmp/by-name",
+  "num_unmasked_output_tokens_seen": 3287310,
+  "provenance_sha256": "8d67bd2a0bd04df688f4dda43377208ad386cd372002318b8f34398d3b6936a1",
+  "seed": 0,
+  "steps": 249,
+  "tensors": 1244,
+  "train_loss": "0.03434",
+  "train_runtime": "2991",
+  "train_sha256": "7fed09d2432a30e8983086c714a0286a071a593f5e63b4d11f8359f2d03374b5",
+  "trainable_parameters": 15433728,
+  "verification": "python3 agentmimic_tasks/surgery/verify_transfer.py /tmp/by-name --by-name --rows 630"
+}

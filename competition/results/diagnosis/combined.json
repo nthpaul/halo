@@ -1,0 +1,244 @@
+{
+  "base": {
+    "all": {
+      "gained": 67,
+      "induced": 4,
+      "lost": 0,
+      "monitor": {
+        "fell": 66,
+        "missing": 33,
+        "short": 5,
+        "total": 540,
+        "walked": 436
+      },
+      "prevented": 52,
+      "unchanged": {
+        "fell": 114,
+        "missing": 33,
+        "short": 24,
+        "total": 540,
+        "walked": 369
+      }
+    },
+    "healthy": {
+      "gained": 0,
+      "induced": 1,
+      "lost": 0,
+      "monitor": {
+        "fell": 21,
+        "missing": 11,
+        "short": 2,
+        "total": 180,
+        "walked": 146
+      },
+      "prevented": 0,
+      "unchanged": {
+        "fell": 20,
+        "missing": 11,
+        "short": 3,
+        "total": 180,
+        "walked": 146
+      }
+    },
+    "motor": {
+      "gained": 67,
+      "induced": 1,
+      "lost": 0,
+      "monitor": {
+        "fell": 23,
+        "missing": 11,
+        "short": 2,
+        "total": 180,
+        "walked": 144
+      },
+      "prevented": 52,
+      "unchanged": {
+        "fell": 74,
+        "missing": 11,
+        "short": 18,
+        "total": 180,
+        "walked": 77
+      }
+    },
+    "sensor": {
+      "gained": 0,
+      "induced": 2,
+      "lost": 0,
+      "monitor": {
+        "fell": 22,
+        "missing": 11,
+        "short": 1,
+        "total": 180,
+        "walked": 146
+      },
+      "prevented": 0,
+      "unchanged": {
+        "fell": 20,
+        "missing": 11,
+        "short": 3,
+        "total": 180,
+        "walked": 146
+      }
+    }
+  },
+  "monitor_effect": {
+    "delta": 0.12037037037037036,
+    "interval_95": [
+      0.09814814814814814,
+      0.14259259259259255
+    ],
+    "problems_down": 0,
+    "problems_tied": 14,
+    "problems_up": 46
+  },
+  "reference": {
+    "all": {
+      "gained": 84,
+      "induced": 1,
+      "lost": 0,
+      "monitor": {
+        "fell": 1,
+        "total": 540,
+        "walked": 539
+      },
+      "prevented": 65,
+      "unchanged": {
+        "fell": 65,
+        "short": 20,
+        "total": 540,
+        "walked": 455
+      }
+    },
+    "healthy": {
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "monitor": {
+        "total": 180,
+        "walked": 180
+      },
+      "prevented": 0,
+      "unchanged": {
+        "total": 180,
+        "walked": 180
+      }
+    },
+    "motor": {
+      "gained": 84,
+      "induced": 1,
+      "lost": 0,
+      "monitor": {
+        "fell": 1,
+        "total": 180,
+        "walked": 179
+      },
+      "prevented": 65,
+      "unchanged": {
+        "fell": 65,
+        "short": 20,
+        "total": 180,
+        "walked": 95
+      }
+    },
+    "sensor": {
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "monitor": {
+        "total": 180,
+        "walked": 180
+      },
+      "prevented": 0,
+      "unchanged": {
+        "total": 180,
+        "walked": 180
+      }
+    }
+  },
+  "trained": {
+    "all": {
+      "gained": 65,
+      "induced": 1,
+      "lost": 0,
+      "monitor": {
+        "fell": 4,
+        "missing": 126,
+        "total": 540,
+        "walked": 410
+      },
+      "prevented": 51,
+      "unchanged": {
+        "fell": 54,
+        "missing": 126,
+        "short": 15,
+        "total": 540,
+        "walked": 345
+      }
+    },
+    "healthy": {
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "monitor": {
+        "fell": 1,
+        "missing": 42,
+        "total": 180,
+        "walked": 137
+      },
+      "prevented": 0,
+      "unchanged": {
+        "fell": 1,
+        "missing": 42,
+        "total": 180,
+        "walked": 137
+      }
+    },
+    "motor": {
+      "gained": 65,
+      "induced": 1,
+      "lost": 0,
+      "monitor": {
+        "fell": 2,
+        "missing": 42,
+        "total": 180,
+        "walked": 136
+      },
+      "prevented": 51,
+      "unchanged": {
+        "fell": 52,
+        "missing": 42,
+        "short": 15,
+        "total": 180,
+        "walked": 71
+      }
+    },
+    "sensor": {
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "monitor": {
+        "fell": 1,
+        "missing": 42,
+        "total": 180,
+        "walked": 137
+      },
+      "prevented": 0,
+      "unchanged": {
+        "fell": 1,
+        "missing": 42,
+        "total": 180,
+        "walked": 137
+      }
+    }
+  },
+  "trained_vs_base": {
+    "delta": -0.04814814814814815,
+    "interval_95": [
+      -0.15,
+      0.05185185185185185
+    ],
+    "problems_down": 24,
+    "problems_tied": 19,
+    "problems_up": 17
+  }
+}

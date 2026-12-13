@@ -1,0 +1,63 @@
+{
+  "answers_sha256": {
+    "instructions/result/instructions/trained/seed0.jsonl": "31a7566b33e9e1d1631da0b0b3826a86abb96fa78afdd5f32d45b6a8c9e46a95",
+    "instructions/result/instructions/trained/seed1.jsonl": "74bd001fc68cc153b3bdf7aee8d7d0695b3839dfe2ee9f2f1110246aabb3aae9",
+    "instructions/result/instructions/trained/seed2.jsonl": "32aced25c35f49fe055ab9a1bfdc7d322e3c922107b382729c872f8dcb5e0ac1",
+    "math/math/trained/seed0.jsonl": "49bfced0c9c028d122f66e91a3ad24a2e2ab2c30bbbfd45d35a3538ca776fff3",
+    "math/math/trained/seed1.jsonl": "0267f9f47e571997369e1a2e6979ce0e495ff55aa3471d03e096ba50242e684e",
+    "math/math/trained/seed2.jsonl": "c3b2d5108fa4e77e7684d10337f8e0ee5c6919408630e4296fa8715af08a1988",
+    "secondary/diagnosis/trained/seed0.jsonl": "49e8cbb3fc80265d6b82b367b34159ebb82a84f83c2b1067787f60e6d2aef5da",
+    "secondary/diagnosis/trained/seed1.jsonl": "7797d086a7d45f670921ba47713dfae3ffaf0dded80e407f0d5c27c594e1dd7a",
+    "secondary/diagnosis/trained/seed2.jsonl": "0abe8716b4bf3acb075e8632b8d1f1e7c53f5a3aeb7d22a714ff81e34a9edb85",
+    "secondary/math/trained/seed0.jsonl": "df384adc79d58408ca869beb6a6c60ef3f95aea33b46d49148166c27b09bccff",
+    "secondary/math/trained/seed1.jsonl": "b73c1795b6a4e11fcb1800f394cf6b9b2514d5d524106ce45520196a58aa926b",
+    "secondary/math/trained/seed2.jsonl": "5ac279518fd1414d6760aa23fcd6ea4b568f83cf12e722c35fe96512445bf05f",
+    "secondary/science/trained/seed0.jsonl": "296bffde8223d25210117e2a88bdee10d1ce2f1c7a0f67ab25db1a2e89a5c9f3",
+    "secondary/science/trained/seed1.jsonl": "7c2208c1e49c06dbabe84223e0317225d5720bfd33be057d39dfe386bdf26766",
+    "secondary/science/trained/seed2.jsonl": "bd4d23ce37212d7130b864090c6a754ec7240b4c2a4391760f0cde68da687ec4",
+    "secondary/tools/trained/seed0.jsonl": "f7b5862b68e3a49535bd537b6fcb9ad5e9deed4e0bfde34a4a93fe25b1efd111",
+    "secondary/tools/trained/seed1.jsonl": "ef684eb8020370f9c6926d6b53b9a9527dfe469bf797b2446b0cb2521e15a481",
+    "secondary/tools/trained/seed2.jsonl": "b3b1c573ecc16e67619c96ba32de53b86ce8edcc68e2b6a019eece2f7619344f"
+  },
+  "base_model": "thinkingmachines/Inkling-2-Mini",
+  "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "base_sha256": {
+    "instructions/result/instructions/base/seed0.jsonl": "04905ed049c14aeb08ce929f45f37259d963ce2e3273c4a9a335aec7d8c31564",
+    "instructions/result/instructions/base/seed1.jsonl": "3db6f4763b8a01d850e9d4f5a1cc91222280a16cf72345fd659366711cdce136",
+    "instructions/result/instructions/base/seed2.jsonl": "d1833bf8e89d7711c229d527f1a596287a4e27b705db8f7d17422afdcbd1e360",
+    "math/math/base/seed0.jsonl": "79b1b1f8ec333584916c015ad8654f5bc4b4ab1827a568b43dc1ec1c353779e1",
+    "math/math/base/seed1.jsonl": "4c4c6d7ebcf1408a92316c782e781809c07da13fd0ac84a4e744a1f65d2216f4",
+    "math/math/base/seed2.jsonl": "18555ab8fe998bb8989fd891fd3956f583938fe2451746d35e5079454e7de5db",
+    "secondary/diagnosis/base/seed0.jsonl": "361b755682b528854c7b60756e07487ac2d5b877606f0c5fd28bcf5694b04f5e",
+    "secondary/diagnosis/base/seed1.jsonl": "b05c6f281a870a921f5d7352d15604fa61641f42d6d7963238fa8c4a44e09d59",
+    "secondary/diagnosis/base/seed2.jsonl": "7e55c39b277d2dcabbd892a36c3a6460b3c67c557e1b9adb14ad9e6f8d3cc5a2",
+    "secondary/math/base/seed0.jsonl": "74965c946ce05cbe491b548b046ab86eae2a685d0c17fc494e6296968076e3a5",
+    "secondary/math/base/seed1.jsonl": "c18f566f7417b43a25315f27123091fad2b6a4425c7b43a70c69c0f03d89979e",
+    "secondary/math/base/seed2.jsonl": "97136540460d064a6c4512f5f4b899255b6f7a3341fbaa237c0386d0e6d5f562",
+    "secondary/science/base/seed0.jsonl": "45c735513da4cf3d7cdd6830c4ca27074f4b01b167a145ed1fb916180a35e148",
+    "secondary/science/base/seed1.jsonl": "9076687cd94f4e731052acaf3b6bdea7b8e89253fe0f304cc6c75a3756ad8b9d",
+    "secondary/science/base/seed2.jsonl": "d2639c04159328393cc51c8aa3c1505ee1d79c03e2a01b474414cedd207569b4",
+    "secondary/tools/base/seed0.jsonl": "d701d42511a031bfeb4c54fdec5da790a69f2a98220578e7d2220f25a772490d",
+    "secondary/tools/base/seed1.jsonl": "8283274ff05b0be13c8417769305e3ee0c1b83f2add8b879a74e5d9d882aa8a6",
+    "secondary/tools/base/seed2.jsonl": "c825116104bf576135361f759fa6aca5649d3af333aa1a4aa213a879db404b4a"
+  },
+  "baseline": "archived",
+  "effort": "low",
+  "inputs_sha256": {
+    "instructions/result/instructions": "777954f95e45a1e014fc9467f26a26309ba11e8ddae2e76d0c278a7ed62fcbaf",
+    "math/math": "69700247c8689b8f265595dc27116e644ec9e1318c733dc1597e3a5659cfefc5",
+    "secondary/diagnosis": "7927cffd1ead5c2a0a6d9b49c8901b9e71847bb86488ff660afb757e8f5a329e",
+    "secondary/math": "e5681ffe70b3dbafaaac8061808a61cf48ec9b81348e9f78fdc1583f4f773500",
+    "secondary/science": "dcfb9ee780883b86e0c0219b4e7f2170b094dfbc3ff04cbbb1aba0cb2fb1262d",
+    "secondary/tools": "66bcefadc986571b322ec54f333cbf6d98f45738d35c0200809c55d201416f42"
+  },
+  "max_tokens": 4096,
+  "model": "nthpaul/Inkling-2-Mini-Rewire-By-Name",
+  "revision": "9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "temperature": 1.0
+}

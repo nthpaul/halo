@@ -1,0 +1,15 @@
+{
+  "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "checkpoint": "transfer-logic-v4",
+  "dataset_cache_bytes": 356469,
+  "dataset_files": 23,
+  "dataset_revision": "7c1949a3f3eb6ff4d1cf12c608b4ed0059584dec",
+  "model_assets": 15,
+  "model_cache_bytes": 19555788675,
+  "model_files": 18,
+  "model_revision": "c7e084b875ed163b98ead3110ed39b45c7e2b98f",
+  "prompt_sha256": "8e73951a002ea1ab57343653eb5d60685716b895bf7de0c932f27a0979dff7a2",
+  "source": "c5e994766e743c4ee7b57c1c38c554818737b991",
+  "train_sha256": "9285286b47af0162983fb6e5383d0f8883ffe82f82d11fbe893cc6d77f989aad",
+  "zip_sha256": "3ddc4264e586886c61515864258400100cd3e69df5e34e32c004a38d8886621e"
+}

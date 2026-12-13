@@ -1,0 +1,275 @@
+{
+  "0.0": {
+    "confirm": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "action_timing": {
+        "after": 0,
+        "before": 0,
+        "during": 0,
+        "onset": 0
+      },
+      "actions": 0,
+      "applied_condition_only": 0,
+      "applied_twin_only": 0,
+      "at_risk_after_onset": 120,
+      "at_risk_after_pulse": 120,
+      "call_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "call_condition_only": 0,
+      "call_timing": {
+        "after": 0,
+        "before": 0,
+        "during": 0,
+        "onset": 0
+      },
+      "call_twin_only": 0,
+      "calls": 0,
+      "calls_among_unassisted_survivors": 0,
+      "calls_before_fall": 0,
+      "calls_on_fall": 0,
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "last_tick_actions": 0,
+      "lost": 0,
+      "prevented": 0,
+      "walks": 120
+    },
+    "immediate": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "action_timing": {
+        "after": 0,
+        "before": 0,
+        "during": 0,
+        "onset": 0
+      },
+      "actions": 0,
+      "applied_condition_only": 0,
+      "applied_twin_only": 0,
+      "at_risk_after_onset": 120,
+      "at_risk_after_pulse": 120,
+      "call_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "call_condition_only": 0,
+      "call_timing": {
+        "after": 0,
+        "before": 0,
+        "during": 0,
+        "onset": 0
+      },
+      "call_twin_only": 0,
+      "calls": 0,
+      "calls_among_unassisted_survivors": 0,
+      "calls_before_fall": 0,
+      "calls_on_fall": 0,
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "last_tick_actions": 0,
+      "lost": 0,
+      "prevented": 0,
+      "walks": 120
+    },
+    "n": 120,
+    "proposals": 0,
+    "repeated_proposals": 0,
+    "unchanged_falls": 0,
+    "unchanged_walks": 120,
+    "upright_end": 120,
+    "upright_onset": 120,
+    "upright_pulse_end": 120,
+    "vetoes": 0
+  },
+  "0.2": {
+    "confirm": {
+      "action_ci95": [
+        0.15949154668383533,
+        0.30756899484645167
+      ],
+      "action_timing": {
+        "after": 27,
+        "before": 0,
+        "during": 0,
+        "onset": 0
+      },
+      "actions": 27,
+      "applied_condition_only": 27,
+      "applied_twin_only": 0,
+      "at_risk_after_onset": 120,
+      "at_risk_after_pulse": 120,
+      "call_ci95": [
+        0.15949154668383533,
+        0.30756899484645167
+      ],
+      "call_condition_only": 27,
+      "call_timing": {
+        "after": 27,
+        "before": 0,
+        "during": 0,
+        "onset": 0
+      },
+      "call_twin_only": 0,
+      "calls": 27,
+      "calls_among_unassisted_survivors": 27,
+      "calls_before_fall": 0,
+      "calls_on_fall": 0,
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "last_tick_actions": 0,
+      "lost": 0,
+      "prevented": 0,
+      "walks": 120
+    },
+    "immediate": {
+      "action_ci95": [
+        0.2553174050125844,
+        0.42168898379365016
+      ],
+      "action_timing": {
+        "after": 40,
+        "before": 0,
+        "during": 0,
+        "onset": 0
+      },
+      "actions": 40,
+      "applied_condition_only": 40,
+      "applied_twin_only": 0,
+      "at_risk_after_onset": 120,
+      "at_risk_after_pulse": 120,
+      "call_ci95": [
+        0.2553174050125844,
+        0.42168898379365016
+      ],
+      "call_condition_only": 40,
+      "call_timing": {
+        "after": 40,
+        "before": 0,
+        "during": 0,
+        "onset": 0
+      },
+      "call_twin_only": 0,
+      "calls": 40,
+      "calls_among_unassisted_survivors": 40,
+      "calls_before_fall": 0,
+      "calls_on_fall": 0,
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "last_tick_actions": 0,
+      "lost": 0,
+      "prevented": 0,
+      "walks": 120
+    },
+    "n": 120,
+    "proposals": 40,
+    "repeated_proposals": 0,
+    "unchanged_falls": 0,
+    "unchanged_walks": 120,
+    "upright_end": 120,
+    "upright_onset": 120,
+    "upright_pulse_end": 120,
+    "vetoes": 13
+  },
+  "0.4": {
+    "confirm": {
+      "action_ci95": [
+        0.29352429786446804,
+        0.4642304937402079
+      ],
+      "action_timing": {
+        "after": 45,
+        "before": 0,
+        "during": 0,
+        "onset": 0
+      },
+      "actions": 45,
+      "applied_condition_only": 45,
+      "applied_twin_only": 0,
+      "at_risk_after_onset": 120,
+      "at_risk_after_pulse": 120,
+      "call_ci95": [
+        0.29352429786446804,
+        0.4642304937402079
+      ],
+      "call_condition_only": 45,
+      "call_timing": {
+        "after": 45,
+        "before": 0,
+        "during": 0,
+        "onset": 0
+      },
+      "call_twin_only": 0,
+      "calls": 45,
+      "calls_among_unassisted_survivors": 45,
+      "calls_before_fall": 0,
+      "calls_on_fall": 0,
+      "falls": 1,
+      "gained": 0,
+      "induced": 0,
+      "last_tick_actions": 0,
+      "lost": 0,
+      "prevented": 0,
+      "walks": 118
+    },
+    "immediate": {
+      "action_ci95": [
+        0.3958364430105443,
+        0.5718641958700793
+      ],
+      "action_timing": {
+        "after": 58,
+        "before": 0,
+        "during": 0,
+        "onset": 0
+      },
+      "actions": 58,
+      "applied_condition_only": 58,
+      "applied_twin_only": 0,
+      "at_risk_after_onset": 120,
+      "at_risk_after_pulse": 120,
+      "call_ci95": [
+        0.3958364430105443,
+        0.5718641958700793
+      ],
+      "call_condition_only": 58,
+      "call_timing": {
+        "after": 58,
+        "before": 0,
+        "during": 0,
+        "onset": 0
+      },
+      "call_twin_only": 0,
+      "calls": 58,
+      "calls_among_unassisted_survivors": 57,
+      "calls_before_fall": 7,
+      "calls_on_fall": 0,
+      "falls": 7,
+      "gained": 0,
+      "induced": 6,
+      "last_tick_actions": 0,
+      "lost": 9,
+      "prevented": 0,
+      "walks": 109
+    },
+    "n": 120,
+    "proposals": 74,
+    "repeated_proposals": 16,
+    "unchanged_falls": 1,
+    "unchanged_walks": 118,
+    "upright_end": 119,
+    "upright_onset": 120,
+    "upright_pulse_end": 120,
+    "vetoes": 29
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "leg/gsm8k/0/base": {
+    "attempts": 600,
+    "length_stops": 0,
+    "mean_score": 0.9716666666666667,
+    "mean_tokens": 263.6
+  },
+  "leg/gsm8k/0/round3": {
+    "attempts": 600,
+    "length_stops": 0,
+    "mean_score": 0.9666666666666667,
+    "mean_tokens": 260.25333333333333
+  },
+  "leg/retarget/1000/base": {
+    "attempts": 180,
+    "length_stops": 49,
+    "mean_score": 0.6171577676691572,
+    "mean_tokens": 7470.533333333334
+  },
+  "leg/retarget/1000/round3": {
+    "attempts": 180,
+    "length_stops": 29,
+    "mean_score": 0.6759942072643326,
+    "mean_tokens": 6699.622222222222
+  },
+  "leg/retarget/1001/base": {
+    "attempts": 180,
+    "length_stops": 43,
+    "mean_score": 0.6501565066622021,
+    "mean_tokens": 7012.594444444445
+  },
+  "leg/retarget/1001/round3": {
+    "attempts": 180,
+    "length_stops": 24,
+    "mean_score": 0.7394325766679772,
+    "mean_tokens": 6205.038888888889
+  },
+  "leg/retarget/1002/base": {
+    "attempts": 180,
+    "length_stops": 43,
+    "mean_score": 0.6502737896707362,
+    "mean_tokens": 7027.594444444445
+  },
+  "leg/retarget/1002/round3": {
+    "attempts": 180,
+    "length_stops": 25,
+    "mean_score": 0.7373897171016204,
+    "mean_tokens": 6632.7
+  },
+  "leg_filtered/retarget/1100/base": {
+    "attempts": 180,
+    "length_stops": 34,
+    "mean_score": 0.6693630295369247,
+    "mean_tokens": 6827.038888888889
+  },
+  "leg_filtered/retarget/1100/round3": {
+    "attempts": 180,
+    "length_stops": 29,
+    "mean_score": 0.6977058181061367,
+    "mean_tokens": 6285.544444444445
+  },
+  "mixed_controllers/gsm8k/0/round1": {
+    "attempts": 200,
+    "length_stops": 0,
+    "mean_score": 0.975,
+    "mean_tokens": 267.735
+  },
+  "mixed_controllers/gsm8k/0/round2": {
+    "attempts": 200,
+    "length_stops": 0,
+    "mean_score": 0.975,
+    "mean_tokens": 261.865
+  },
+  "mixed_controllers/surgery_hw/1000/base": {
+    "attempts": 180,
+    "length_stops": 2,
+    "mean_score": 0.764190169449422,
+    "mean_tokens": 20588.86111111111,
+    "strict_passes": 129
+  },
+  "mixed_controllers/surgery_hw/1000/round1": {
+    "attempts": 180,
+    "length_stops": 0,
+    "mean_score": 0.7508426429846654,
+    "mean_tokens": 18404.17777777778,
+    "strict_passes": 126
+  },
+  "mixed_controllers/surgery_hw/1000/round2": {
+    "attempts": 180,
+    "length_stops": 1,
+    "mean_score": 0.6859253081567303,
+    "mean_tokens": 18588.37777777778,
+    "strict_passes": 118
+  }
+}

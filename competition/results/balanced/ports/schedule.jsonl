@@ -1,0 +1,1080 @@
+{"item_id": "surgery-hw-s32106-00001", "sample": 0, "start": 2030000, "restart": 2031000, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 0, "start": 2030000, "restart": 2031000, "push": 0.0, "fault": "sensor 9", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 0, "start": 2030000, "restart": 2031000, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 0, "start": 2030000, "restart": 2031000, "push": 0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 0, "start": 2030000, "restart": 2031000, "push": 0.4, "fault": "sensor 9", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 0, "start": 2030000, "restart": 2031000, "push": 0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 0, "start": 2030001, "restart": 2031001, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 0, "start": 2030001, "restart": 2031001, "push": 0.0, "fault": "sensor 35", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 0, "start": 2030001, "restart": 2031001, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 0, "start": 2030001, "restart": 2031001, "push": 0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 0, "start": 2030001, "restart": 2031001, "push": 0.4, "fault": "sensor 35", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 0, "start": 2030001, "restart": 2031001, "push": 0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 0, "start": 2030002, "restart": 2031002, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 0, "start": 2030002, "restart": 2031002, "push": 0.0, "fault": "sensor 17", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 0, "start": 2030002, "restart": 2031002, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 0, "start": 2030002, "restart": 2031002, "push": -0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 0, "start": 2030002, "restart": 2031002, "push": -0.4, "fault": "sensor 17", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 0, "start": 2030002, "restart": 2031002, "push": -0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00021", "sample": 0, "start": 2030003, "restart": 2031003, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00021", "sample": 0, "start": 2030003, "restart": 2031003, "push": 0.0, "fault": "sensor 39", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00021", "sample": 0, "start": 2030003, "restart": 2031003, "push": 0.0, "fault": "healthy", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00021", "sample": 0, "start": 2030003, "restart": 2031003, "push": 0.4, "fault": "motor 4", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00021", "sample": 0, "start": 2030003, "restart": 2031003, "push": 0.4, "fault": "sensor 39", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00021", "sample": 0, "start": 2030003, "restart": 2031003, "push": 0.4, "fault": "healthy", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00022", "sample": 0, "start": 2030004, "restart": 2031004, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 0, "start": 2030004, "restart": 2031004, "push": 0.0, "fault": "sensor 34", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 0, "start": 2030004, "restart": 2031004, "push": 0.0, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 0, "start": 2030004, "restart": 2031004, "push": 0.4, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 0, "start": 2030004, "restart": 2031004, "push": 0.4, "fault": "sensor 34", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 0, "start": 2030004, "restart": 2031004, "push": 0.4, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00024", "sample": 0, "start": 2030005, "restart": 2031005, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00024", "sample": 0, "start": 2030005, "restart": 2031005, "push": 0.0, "fault": "sensor 15", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00024", "sample": 0, "start": 2030005, "restart": 2031005, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00024", "sample": 0, "start": 2030005, "restart": 2031005, "push": -0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00024", "sample": 0, "start": 2030005, "restart": 2031005, "push": -0.4, "fault": "sensor 15", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00024", "sample": 0, "start": 2030005, "restart": 2031005, "push": -0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 0, "start": 2030006, "restart": 2031006, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 0, "start": 2030006, "restart": 2031006, "push": 0.0, "fault": "sensor 36", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 0, "start": 2030006, "restart": 2031006, "push": 0.0, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 0, "start": 2030006, "restart": 2031006, "push": -0.4, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 0, "start": 2030006, "restart": 2031006, "push": -0.4, "fault": "sensor 36", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 0, "start": 2030006, "restart": 2031006, "push": -0.4, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00030", "sample": 0, "start": 2030007, "restart": 2031007, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00030", "sample": 0, "start": 2030007, "restart": 2031007, "push": 0.0, "fault": "sensor 38", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00030", "sample": 0, "start": 2030007, "restart": 2031007, "push": 0.0, "fault": "healthy", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00030", "sample": 0, "start": 2030007, "restart": 2031007, "push": -0.4, "fault": "motor 3", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00030", "sample": 0, "start": 2030007, "restart": 2031007, "push": -0.4, "fault": "sensor 38", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00030", "sample": 0, "start": 2030007, "restart": 2031007, "push": -0.4, "fault": "healthy", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00031", "sample": 0, "start": 2030008, "restart": 2031008, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 0, "start": 2030008, "restart": 2031008, "push": 0.0, "fault": "sensor 39", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 0, "start": 2030008, "restart": 2031008, "push": 0.0, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 0, "start": 2030008, "restart": 2031008, "push": 0.4, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 0, "start": 2030008, "restart": 2031008, "push": 0.4, "fault": "sensor 39", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 0, "start": 2030008, "restart": 2031008, "push": 0.4, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00033", "sample": 0, "start": 2030009, "restart": 2031009, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00033", "sample": 0, "start": 2030009, "restart": 2031009, "push": 0.0, "fault": "sensor 14", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00033", "sample": 0, "start": 2030009, "restart": 2031009, "push": 0.0, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00033", "sample": 0, "start": 2030009, "restart": 2031009, "push": 0.4, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00033", "sample": 0, "start": 2030009, "restart": 2031009, "push": 0.4, "fault": "sensor 14", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00033", "sample": 0, "start": 2030009, "restart": 2031009, "push": 0.4, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 0, "start": 2030010, "restart": 2031010, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 0, "start": 2030010, "restart": 2031010, "push": 0.0, "fault": "sensor 6", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 0, "start": 2030010, "restart": 2031010, "push": 0.0, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 0, "start": 2030010, "restart": 2031010, "push": -0.4, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 0, "start": 2030010, "restart": 2031010, "push": -0.4, "fault": "sensor 6", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 0, "start": 2030010, "restart": 2031010, "push": -0.4, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 0, "start": 2030011, "restart": 2031011, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 0, "start": 2030011, "restart": 2031011, "push": 0.0, "fault": "sensor 7", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 0, "start": 2030011, "restart": 2031011, "push": 0.0, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 0, "start": 2030011, "restart": 2031011, "push": 0.4, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 0, "start": 2030011, "restart": 2031011, "push": 0.4, "fault": "sensor 7", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 0, "start": 2030011, "restart": 2031011, "push": 0.4, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 0, "start": 2030012, "restart": 2031012, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 0, "start": 2030012, "restart": 2031012, "push": 0.0, "fault": "sensor 6", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 0, "start": 2030012, "restart": 2031012, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 0, "start": 2030012, "restart": 2031012, "push": -0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 0, "start": 2030012, "restart": 2031012, "push": -0.4, "fault": "sensor 6", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 0, "start": 2030012, "restart": 2031012, "push": -0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 0, "start": 2030013, "restart": 2031013, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 0, "start": 2030013, "restart": 2031013, "push": 0.0, "fault": "sensor 38", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 0, "start": 2030013, "restart": 2031013, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 0, "start": 2030013, "restart": 2031013, "push": -0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 0, "start": 2030013, "restart": 2031013, "push": -0.4, "fault": "sensor 38", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 0, "start": 2030013, "restart": 2031013, "push": -0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 0, "start": 2030014, "restart": 2031014, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 0, "start": 2030014, "restart": 2031014, "push": 0.0, "fault": "sensor 45", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 0, "start": 2030014, "restart": 2031014, "push": 0.0, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 0, "start": 2030014, "restart": 2031014, "push": 0.4, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 0, "start": 2030014, "restart": 2031014, "push": 0.4, "fault": "sensor 45", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 0, "start": 2030014, "restart": 2031014, "push": 0.4, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 0, "start": 2030015, "restart": 2031015, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00056", "sample": 0, "start": 2030015, "restart": 2031015, "push": 0.0, "fault": "sensor 27", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00056", "sample": 0, "start": 2030015, "restart": 2031015, "push": 0.0, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00056", "sample": 0, "start": 2030015, "restart": 2031015, "push": -0.4, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00056", "sample": 0, "start": 2030015, "restart": 2031015, "push": -0.4, "fault": "sensor 27", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00056", "sample": 0, "start": 2030015, "restart": 2031015, "push": -0.4, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00059", "sample": 0, "start": 2030016, "restart": 2031016, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 0, "start": 2030016, "restart": 2031016, "push": 0.0, "fault": "sensor 28", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 0, "start": 2030016, "restart": 2031016, "push": 0.0, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 0, "start": 2030016, "restart": 2031016, "push": 0.4, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 0, "start": 2030016, "restart": 2031016, "push": 0.4, "fault": "sensor 28", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 0, "start": 2030016, "restart": 2031016, "push": 0.4, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 0, "start": 2030017, "restart": 2031017, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 0, "start": 2030017, "restart": 2031017, "push": 0.0, "fault": "sensor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 0, "start": 2030017, "restart": 2031017, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 0, "start": 2030017, "restart": 2031017, "push": 0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 0, "start": 2030017, "restart": 2031017, "push": 0.4, "fault": "sensor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 0, "start": 2030017, "restart": 2031017, "push": 0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00070", "sample": 0, "start": 2030018, "restart": 2031018, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00070", "sample": 0, "start": 2030018, "restart": 2031018, "push": 0.0, "fault": "sensor 9", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00070", "sample": 0, "start": 2030018, "restart": 2031018, "push": 0.0, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00070", "sample": 0, "start": 2030018, "restart": 2031018, "push": -0.4, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00070", "sample": 0, "start": 2030018, "restart": 2031018, "push": -0.4, "fault": "sensor 9", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00070", "sample": 0, "start": 2030018, "restart": 2031018, "push": -0.4, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 0, "start": 2030019, "restart": 2031019, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 0, "start": 2030019, "restart": 2031019, "push": 0.0, "fault": "sensor 24", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 0, "start": 2030019, "restart": 2031019, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 0, "start": 2030019, "restart": 2031019, "push": 0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 0, "start": 2030019, "restart": 2031019, "push": 0.4, "fault": "sensor 24", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 0, "start": 2030019, "restart": 2031019, "push": 0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00077", "sample": 0, "start": 2030020, "restart": 2031020, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00077", "sample": 0, "start": 2030020, "restart": 2031020, "push": 0.0, "fault": "sensor 23", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00077", "sample": 0, "start": 2030020, "restart": 2031020, "push": 0.0, "fault": "healthy", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00077", "sample": 0, "start": 2030020, "restart": 2031020, "push": -0.4, "fault": "motor 11", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00077", "sample": 0, "start": 2030020, "restart": 2031020, "push": -0.4, "fault": "sensor 23", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00077", "sample": 0, "start": 2030020, "restart": 2031020, "push": -0.4, "fault": "healthy", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00079", "sample": 0, "start": 2030021, "restart": 2031021, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 0, "start": 2030021, "restart": 2031021, "push": 0.0, "fault": "sensor 44", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 0, "start": 2030021, "restart": 2031021, "push": 0.0, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 0, "start": 2030021, "restart": 2031021, "push": 0.4, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 0, "start": 2030021, "restart": 2031021, "push": 0.4, "fault": "sensor 44", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 0, "start": 2030021, "restart": 2031021, "push": 0.4, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 0, "start": 2030022, "restart": 2031022, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 0, "start": 2030022, "restart": 2031022, "push": 0.0, "fault": "sensor 26", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 0, "start": 2030022, "restart": 2031022, "push": 0.0, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 0, "start": 2030022, "restart": 2031022, "push": 0.4, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 0, "start": 2030022, "restart": 2031022, "push": 0.4, "fault": "sensor 26", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 0, "start": 2030022, "restart": 2031022, "push": 0.4, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 0, "start": 2030023, "restart": 2031023, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 0, "start": 2030023, "restart": 2031023, "push": 0.0, "fault": "sensor 41", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 0, "start": 2030023, "restart": 2031023, "push": 0.0, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 0, "start": 2030023, "restart": 2031023, "push": 0.4, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 0, "start": 2030023, "restart": 2031023, "push": 0.4, "fault": "sensor 41", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 0, "start": 2030023, "restart": 2031023, "push": 0.4, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 0, "start": 2030024, "restart": 2031024, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00100", "sample": 0, "start": 2030024, "restart": 2031024, "push": 0.0, "fault": "sensor 10", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00100", "sample": 0, "start": 2030024, "restart": 2031024, "push": 0.0, "fault": "healthy", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00100", "sample": 0, "start": 2030024, "restart": 2031024, "push": -0.4, "fault": "motor 7", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00100", "sample": 0, "start": 2030024, "restart": 2031024, "push": -0.4, "fault": "sensor 10", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00100", "sample": 0, "start": 2030024, "restart": 2031024, "push": -0.4, "fault": "healthy", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00103", "sample": 0, "start": 2030025, "restart": 2031025, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 0, "start": 2030025, "restart": 2031025, "push": 0.0, "fault": "sensor 37", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 0, "start": 2030025, "restart": 2031025, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 0, "start": 2030025, "restart": 2031025, "push": -0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 0, "start": 2030025, "restart": 2031025, "push": -0.4, "fault": "sensor 37", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 0, "start": 2030025, "restart": 2031025, "push": -0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 0, "start": 2030026, "restart": 2031026, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 0, "start": 2030026, "restart": 2031026, "push": 0.0, "fault": "sensor 18", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 0, "start": 2030026, "restart": 2031026, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 0, "start": 2030026, "restart": 2031026, "push": 0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 0, "start": 2030026, "restart": 2031026, "push": 0.4, "fault": "sensor 18", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 0, "start": 2030026, "restart": 2031026, "push": 0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 0, "start": 2030027, "restart": 2031027, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 0, "start": 2030027, "restart": 2031027, "push": 0.0, "fault": "sensor 31", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 0, "start": 2030027, "restart": 2031027, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 0, "start": 2030027, "restart": 2031027, "push": 0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 0, "start": 2030027, "restart": 2031027, "push": 0.4, "fault": "sensor 31", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 0, "start": 2030027, "restart": 2031027, "push": 0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 0, "start": 2030028, "restart": 2031028, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 0, "start": 2030028, "restart": 2031028, "push": 0.0, "fault": "sensor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 0, "start": 2030028, "restart": 2031028, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 0, "start": 2030028, "restart": 2031028, "push": -0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 0, "start": 2030028, "restart": 2031028, "push": -0.4, "fault": "sensor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 0, "start": 2030028, "restart": 2031028, "push": -0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 0, "start": 2030029, "restart": 2031029, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 0, "start": 2030029, "restart": 2031029, "push": 0.0, "fault": "sensor 14", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 0, "start": 2030029, "restart": 2031029, "push": 0.0, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 0, "start": 2030029, "restart": 2031029, "push": -0.4, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 0, "start": 2030029, "restart": 2031029, "push": -0.4, "fault": "sensor 14", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 0, "start": 2030029, "restart": 2031029, "push": -0.4, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 0, "start": 2030030, "restart": 2031030, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 0, "start": 2030030, "restart": 2031030, "push": 0.0, "fault": "sensor 34", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 0, "start": 2030030, "restart": 2031030, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 0, "start": 2030030, "restart": 2031030, "push": -0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 0, "start": 2030030, "restart": 2031030, "push": -0.4, "fault": "sensor 34", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 0, "start": 2030030, "restart": 2031030, "push": -0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 0, "start": 2030031, "restart": 2031031, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00114", "sample": 0, "start": 2030031, "restart": 2031031, "push": 0.0, "fault": "sensor 27", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00114", "sample": 0, "start": 2030031, "restart": 2031031, "push": 0.0, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00114", "sample": 0, "start": 2030031, "restart": 2031031, "push": 0.4, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00114", "sample": 0, "start": 2030031, "restart": 2031031, "push": 0.4, "fault": "sensor 27", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00114", "sample": 0, "start": 2030031, "restart": 2031031, "push": 0.4, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00118", "sample": 0, "start": 2030032, "restart": 2031032, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 0, "start": 2030032, "restart": 2031032, "push": 0.0, "fault": "sensor 39", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 0, "start": 2030032, "restart": 2031032, "push": 0.0, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 0, "start": 2030032, "restart": 2031032, "push": -0.4, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 0, "start": 2030032, "restart": 2031032, "push": -0.4, "fault": "sensor 39", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 0, "start": 2030032, "restart": 2031032, "push": -0.4, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 0, "start": 2030033, "restart": 2031033, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 0, "start": 2030033, "restart": 2031033, "push": 0.0, "fault": "sensor 9", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 0, "start": 2030033, "restart": 2031033, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 0, "start": 2030033, "restart": 2031033, "push": 0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 0, "start": 2030033, "restart": 2031033, "push": 0.4, "fault": "sensor 9", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 0, "start": 2030033, "restart": 2031033, "push": 0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00130", "sample": 0, "start": 2030034, "restart": 2031034, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00130", "sample": 0, "start": 2030034, "restart": 2031034, "push": 0.0, "fault": "sensor 45", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00130", "sample": 0, "start": 2030034, "restart": 2031034, "push": 0.0, "fault": "healthy", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00130", "sample": 0, "start": 2030034, "restart": 2031034, "push": 0.4, "fault": "motor 10", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00130", "sample": 0, "start": 2030034, "restart": 2031034, "push": 0.4, "fault": "sensor 45", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00130", "sample": 0, "start": 2030034, "restart": 2031034, "push": 0.4, "fault": "healthy", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00135", "sample": 0, "start": 2030035, "restart": 2031035, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00135", "sample": 0, "start": 2030035, "restart": 2031035, "push": 0.0, "fault": "sensor 22", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00135", "sample": 0, "start": 2030035, "restart": 2031035, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00135", "sample": 0, "start": 2030035, "restart": 2031035, "push": 0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00135", "sample": 0, "start": 2030035, "restart": 2031035, "push": 0.4, "fault": "sensor 22", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00135", "sample": 0, "start": 2030035, "restart": 2031035, "push": 0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 0, "start": 2030036, "restart": 2031036, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 0, "start": 2030036, "restart": 2031036, "push": 0.0, "fault": "sensor 8", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 0, "start": 2030036, "restart": 2031036, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 0, "start": 2030036, "restart": 2031036, "push": -0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 0, "start": 2030036, "restart": 2031036, "push": -0.4, "fault": "sensor 8", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 0, "start": 2030036, "restart": 2031036, "push": -0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 0, "start": 2030037, "restart": 2031037, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 0, "start": 2030037, "restart": 2031037, "push": 0.0, "fault": "sensor 13", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 0, "start": 2030037, "restart": 2031037, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 0, "start": 2030037, "restart": 2031037, "push": -0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 0, "start": 2030037, "restart": 2031037, "push": -0.4, "fault": "sensor 13", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 0, "start": 2030037, "restart": 2031037, "push": -0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 0, "start": 2030038, "restart": 2031038, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 0, "start": 2030038, "restart": 2031038, "push": 0.0, "fault": "sensor 46", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 0, "start": 2030038, "restart": 2031038, "push": 0.0, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 0, "start": 2030038, "restart": 2031038, "push": -0.4, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 0, "start": 2030038, "restart": 2031038, "push": -0.4, "fault": "sensor 46", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 0, "start": 2030038, "restart": 2031038, "push": -0.4, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 0, "start": 2030039, "restart": 2031039, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00143", "sample": 0, "start": 2030039, "restart": 2031039, "push": 0.0, "fault": "sensor 40", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00143", "sample": 0, "start": 2030039, "restart": 2031039, "push": 0.0, "fault": "healthy", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00143", "sample": 0, "start": 2030039, "restart": 2031039, "push": 0.4, "fault": "motor 3", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00143", "sample": 0, "start": 2030039, "restart": 2031039, "push": 0.4, "fault": "sensor 40", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00143", "sample": 0, "start": 2030039, "restart": 2031039, "push": 0.4, "fault": "healthy", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00151", "sample": 0, "start": 2030040, "restart": 2031040, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00151", "sample": 0, "start": 2030040, "restart": 2031040, "push": 0.0, "fault": "sensor 43", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00151", "sample": 0, "start": 2030040, "restart": 2031040, "push": 0.0, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00151", "sample": 0, "start": 2030040, "restart": 2031040, "push": 0.4, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00151", "sample": 0, "start": 2030040, "restart": 2031040, "push": 0.4, "fault": "sensor 43", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00151", "sample": 0, "start": 2030040, "restart": 2031040, "push": 0.4, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 0, "start": 2030041, "restart": 2031041, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 0, "start": 2030041, "restart": 2031041, "push": 0.0, "fault": "sensor 26", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 0, "start": 2030041, "restart": 2031041, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 0, "start": 2030041, "restart": 2031041, "push": -0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 0, "start": 2030041, "restart": 2031041, "push": -0.4, "fault": "sensor 26", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 0, "start": 2030041, "restart": 2031041, "push": -0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00159", "sample": 0, "start": 2030042, "restart": 2031042, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00159", "sample": 0, "start": 2030042, "restart": 2031042, "push": 0.0, "fault": "sensor 25", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00159", "sample": 0, "start": 2030042, "restart": 2031042, "push": 0.0, "fault": "healthy", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00159", "sample": 0, "start": 2030042, "restart": 2031042, "push": -0.4, "fault": "motor 10", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00159", "sample": 0, "start": 2030042, "restart": 2031042, "push": -0.4, "fault": "sensor 25", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00159", "sample": 0, "start": 2030042, "restart": 2031042, "push": -0.4, "fault": "healthy", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00169", "sample": 0, "start": 2030043, "restart": 2031043, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 0, "start": 2030043, "restart": 2031043, "push": 0.0, "fault": "sensor 36", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 0, "start": 2030043, "restart": 2031043, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 0, "start": 2030043, "restart": 2031043, "push": 0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 0, "start": 2030043, "restart": 2031043, "push": 0.4, "fault": "sensor 36", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 0, "start": 2030043, "restart": 2031043, "push": 0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 0, "start": 2030044, "restart": 2031044, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 0, "start": 2030044, "restart": 2031044, "push": 0.0, "fault": "sensor 2", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 0, "start": 2030044, "restart": 2031044, "push": 0.0, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 0, "start": 2030044, "restart": 2031044, "push": 0.4, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 0, "start": 2030044, "restart": 2031044, "push": 0.4, "fault": "sensor 2", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 0, "start": 2030044, "restart": 2031044, "push": 0.4, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 0, "start": 2030045, "restart": 2031045, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 0, "start": 2030045, "restart": 2031045, "push": 0.0, "fault": "sensor 24", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 0, "start": 2030045, "restart": 2031045, "push": 0.0, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 0, "start": 2030045, "restart": 2031045, "push": -0.4, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 0, "start": 2030045, "restart": 2031045, "push": -0.4, "fault": "sensor 24", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 0, "start": 2030045, "restart": 2031045, "push": -0.4, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 0, "start": 2030046, "restart": 2031046, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 0, "start": 2030046, "restart": 2031046, "push": 0.0, "fault": "sensor 38", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 0, "start": 2030046, "restart": 2031046, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 0, "start": 2030046, "restart": 2031046, "push": 0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 0, "start": 2030046, "restart": 2031046, "push": 0.4, "fault": "sensor 38", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 0, "start": 2030046, "restart": 2031046, "push": 0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00186", "sample": 0, "start": 2030047, "restart": 2031047, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00186", "sample": 0, "start": 2030047, "restart": 2031047, "push": 0.0, "fault": "sensor 10", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00186", "sample": 0, "start": 2030047, "restart": 2031047, "push": 0.0, "fault": "healthy", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00186", "sample": 0, "start": 2030047, "restart": 2031047, "push": 0.4, "fault": "motor 7", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00186", "sample": 0, "start": 2030047, "restart": 2031047, "push": 0.4, "fault": "sensor 10", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00186", "sample": 0, "start": 2030047, "restart": 2031047, "push": 0.4, "fault": "healthy", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00190", "sample": 0, "start": 2030048, "restart": 2031048, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 0, "start": 2030048, "restart": 2031048, "push": 0.0, "fault": "sensor 26", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 0, "start": 2030048, "restart": 2031048, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 0, "start": 2030048, "restart": 2031048, "push": -0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 0, "start": 2030048, "restart": 2031048, "push": -0.4, "fault": "sensor 26", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 0, "start": 2030048, "restart": 2031048, "push": -0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 0, "start": 2030049, "restart": 2031049, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 0, "start": 2030049, "restart": 2031049, "push": 0.0, "fault": "sensor 14", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 0, "start": 2030049, "restart": 2031049, "push": 0.0, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 0, "start": 2030049, "restart": 2031049, "push": -0.4, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 0, "start": 2030049, "restart": 2031049, "push": -0.4, "fault": "sensor 14", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 0, "start": 2030049, "restart": 2031049, "push": -0.4, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 0, "start": 2030050, "restart": 2031050, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 0, "start": 2030050, "restart": 2031050, "push": 0.0, "fault": "sensor 10", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 0, "start": 2030050, "restart": 2031050, "push": 0.0, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 0, "start": 2030050, "restart": 2031050, "push": -0.4, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 0, "start": 2030050, "restart": 2031050, "push": -0.4, "fault": "sensor 10", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 0, "start": 2030050, "restart": 2031050, "push": -0.4, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 0, "start": 2030051, "restart": 2031051, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 0, "start": 2030051, "restart": 2031051, "push": 0.0, "fault": "sensor 22", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 0, "start": 2030051, "restart": 2031051, "push": 0.0, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 0, "start": 2030051, "restart": 2031051, "push": -0.4, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 0, "start": 2030051, "restart": 2031051, "push": -0.4, "fault": "sensor 22", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 0, "start": 2030051, "restart": 2031051, "push": -0.4, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 0, "start": 2030052, "restart": 2031052, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 0, "start": 2030052, "restart": 2031052, "push": 0.0, "fault": "sensor 40", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 0, "start": 2030052, "restart": 2031052, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 0, "start": 2030052, "restart": 2031052, "push": -0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 0, "start": 2030052, "restart": 2031052, "push": -0.4, "fault": "sensor 40", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 0, "start": 2030052, "restart": 2031052, "push": -0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 0, "start": 2030053, "restart": 2031053, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00211", "sample": 0, "start": 2030053, "restart": 2031053, "push": 0.0, "fault": "sensor 24", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00211", "sample": 0, "start": 2030053, "restart": 2031053, "push": 0.0, "fault": "healthy", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00211", "sample": 0, "start": 2030053, "restart": 2031053, "push": -0.4, "fault": "motor 4", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00211", "sample": 0, "start": 2030053, "restart": 2031053, "push": -0.4, "fault": "sensor 24", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00211", "sample": 0, "start": 2030053, "restart": 2031053, "push": -0.4, "fault": "healthy", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00212", "sample": 0, "start": 2030054, "restart": 2031054, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00212", "sample": 0, "start": 2030054, "restart": 2031054, "push": 0.0, "fault": "sensor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00212", "sample": 0, "start": 2030054, "restart": 2031054, "push": 0.0, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00212", "sample": 0, "start": 2030054, "restart": 2031054, "push": 0.4, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00212", "sample": 0, "start": 2030054, "restart": 2031054, "push": 0.4, "fault": "sensor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00212", "sample": 0, "start": 2030054, "restart": 2031054, "push": 0.4, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 0, "start": 2030055, "restart": 2031055, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 0, "start": 2030055, "restart": 2031055, "push": 0.0, "fault": "sensor 15", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 0, "start": 2030055, "restart": 2031055, "push": 0.0, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 0, "start": 2030055, "restart": 2031055, "push": 0.4, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 0, "start": 2030055, "restart": 2031055, "push": 0.4, "fault": "sensor 15", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 0, "start": 2030055, "restart": 2031055, "push": 0.4, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 0, "start": 2030056, "restart": 2031056, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 0, "start": 2030056, "restart": 2031056, "push": 0.0, "fault": "sensor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 0, "start": 2030056, "restart": 2031056, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 0, "start": 2030056, "restart": 2031056, "push": 0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 0, "start": 2030056, "restart": 2031056, "push": 0.4, "fault": "sensor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 0, "start": 2030056, "restart": 2031056, "push": 0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 0, "start": 2030057, "restart": 2031057, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00221", "sample": 0, "start": 2030057, "restart": 2031057, "push": 0.0, "fault": "sensor 43", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00221", "sample": 0, "start": 2030057, "restart": 2031057, "push": 0.0, "fault": "healthy", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00221", "sample": 0, "start": 2030057, "restart": 2031057, "push": 0.4, "fault": "motor 7", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00221", "sample": 0, "start": 2030057, "restart": 2031057, "push": 0.4, "fault": "sensor 43", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00221", "sample": 0, "start": 2030057, "restart": 2031057, "push": 0.4, "fault": "healthy", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00224", "sample": 0, "start": 2030058, "restart": 2031058, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 0, "start": 2030058, "restart": 2031058, "push": 0.0, "fault": "sensor 44", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 0, "start": 2030058, "restart": 2031058, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 0, "start": 2030058, "restart": 2031058, "push": -0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 0, "start": 2030058, "restart": 2031058, "push": -0.4, "fault": "sensor 44", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 0, "start": 2030058, "restart": 2031058, "push": -0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 0, "start": 2030059, "restart": 2031059, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 0, "start": 2030059, "restart": 2031059, "push": 0.0, "fault": "sensor 22", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 0, "start": 2030059, "restart": 2031059, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 0, "start": 2030059, "restart": 2031059, "push": -0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 0, "start": 2030059, "restart": 2031059, "push": -0.4, "fault": "sensor 22", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 0, "start": 2030059, "restart": 2031059, "push": -0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 1, "start": 2030060, "restart": 2031060, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 1, "start": 2030060, "restart": 2031060, "push": 0.0, "fault": "sensor 13", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 1, "start": 2030060, "restart": 2031060, "push": 0.0, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 1, "start": 2030060, "restart": 2031060, "push": -0.4, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 1, "start": 2030060, "restart": 2031060, "push": -0.4, "fault": "sensor 13", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 1, "start": 2030060, "restart": 2031060, "push": -0.4, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 1, "start": 2030061, "restart": 2031061, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 1, "start": 2030061, "restart": 2031061, "push": 0.0, "fault": "sensor 40", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 1, "start": 2030061, "restart": 2031061, "push": 0.0, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 1, "start": 2030061, "restart": 2031061, "push": 0.4, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 1, "start": 2030061, "restart": 2031061, "push": 0.4, "fault": "sensor 40", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 1, "start": 2030061, "restart": 2031061, "push": 0.4, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 1, "start": 2030062, "restart": 2031062, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 1, "start": 2030062, "restart": 2031062, "push": 0.0, "fault": "sensor 24", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 1, "start": 2030062, "restart": 2031062, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 1, "start": 2030062, "restart": 2031062, "push": -0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 1, "start": 2030062, "restart": 2031062, "push": -0.4, "fault": "sensor 24", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 1, "start": 2030062, "restart": 2031062, "push": -0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00021", "sample": 1, "start": 2030063, "restart": 2031063, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00021", "sample": 1, "start": 2030063, "restart": 2031063, "push": 0.0, "fault": "sensor 45", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00021", "sample": 1, "start": 2030063, "restart": 2031063, "push": 0.0, "fault": "healthy", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00021", "sample": 1, "start": 2030063, "restart": 2031063, "push": 0.4, "fault": "motor 10", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00021", "sample": 1, "start": 2030063, "restart": 2031063, "push": 0.4, "fault": "sensor 45", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00021", "sample": 1, "start": 2030063, "restart": 2031063, "push": 0.4, "fault": "healthy", "port": 10, "coupled": true}
+{"item_id": "surgery-hw-s32106-00022", "sample": 1, "start": 2030064, "restart": 2031064, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 1, "start": 2030064, "restart": 2031064, "push": 0.0, "fault": "sensor 32", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 1, "start": 2030064, "restart": 2031064, "push": 0.0, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 1, "start": 2030064, "restart": 2031064, "push": 0.4, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 1, "start": 2030064, "restart": 2031064, "push": 0.4, "fault": "sensor 32", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 1, "start": 2030064, "restart": 2031064, "push": 0.4, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00024", "sample": 1, "start": 2030065, "restart": 2031065, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00024", "sample": 1, "start": 2030065, "restart": 2031065, "push": 0.0, "fault": "sensor 16", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00024", "sample": 1, "start": 2030065, "restart": 2031065, "push": 0.0, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00024", "sample": 1, "start": 2030065, "restart": 2031065, "push": 0.4, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00024", "sample": 1, "start": 2030065, "restart": 2031065, "push": 0.4, "fault": "sensor 16", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00024", "sample": 1, "start": 2030065, "restart": 2031065, "push": 0.4, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00026", "sample": 1, "start": 2030066, "restart": 2031066, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 1, "start": 2030066, "restart": 2031066, "push": 0.0, "fault": "sensor 44", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 1, "start": 2030066, "restart": 2031066, "push": 0.0, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 1, "start": 2030066, "restart": 2031066, "push": -0.4, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 1, "start": 2030066, "restart": 2031066, "push": -0.4, "fault": "sensor 44", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 1, "start": 2030066, "restart": 2031066, "push": -0.4, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00030", "sample": 1, "start": 2030067, "restart": 2031067, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": true}
+{"item_id": "surgery-hw-s32106-00030", "sample": 1, "start": 2030067, "restart": 2031067, "push": 0.0, "fault": "sensor 36", "port": 1, "coupled": true}
+{"item_id": "surgery-hw-s32106-00030", "sample": 1, "start": 2030067, "restart": 2031067, "push": 0.0, "fault": "healthy", "port": 1, "coupled": true}
+{"item_id": "surgery-hw-s32106-00030", "sample": 1, "start": 2030067, "restart": 2031067, "push": 0.4, "fault": "motor 1", "port": 1, "coupled": true}
+{"item_id": "surgery-hw-s32106-00030", "sample": 1, "start": 2030067, "restart": 2031067, "push": 0.4, "fault": "sensor 36", "port": 1, "coupled": true}
+{"item_id": "surgery-hw-s32106-00030", "sample": 1, "start": 2030067, "restart": 2031067, "push": 0.4, "fault": "healthy", "port": 1, "coupled": true}
+{"item_id": "surgery-hw-s32106-00031", "sample": 1, "start": 2030068, "restart": 2031068, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 1, "start": 2030068, "restart": 2031068, "push": 0.0, "fault": "sensor 36", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 1, "start": 2030068, "restart": 2031068, "push": 0.0, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 1, "start": 2030068, "restart": 2031068, "push": -0.4, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 1, "start": 2030068, "restart": 2031068, "push": -0.4, "fault": "sensor 36", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 1, "start": 2030068, "restart": 2031068, "push": -0.4, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00033", "sample": 1, "start": 2030069, "restart": 2031069, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00033", "sample": 1, "start": 2030069, "restart": 2031069, "push": 0.0, "fault": "sensor 10", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00033", "sample": 1, "start": 2030069, "restart": 2031069, "push": 0.0, "fault": "healthy", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00033", "sample": 1, "start": 2030069, "restart": 2031069, "push": 0.4, "fault": "motor 7", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00033", "sample": 1, "start": 2030069, "restart": 2031069, "push": 0.4, "fault": "sensor 10", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00033", "sample": 1, "start": 2030069, "restart": 2031069, "push": 0.4, "fault": "healthy", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00034", "sample": 1, "start": 2030070, "restart": 2031070, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 1, "start": 2030070, "restart": 2031070, "push": 0.0, "fault": "sensor 11", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 1, "start": 2030070, "restart": 2031070, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 1, "start": 2030070, "restart": 2031070, "push": 0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 1, "start": 2030070, "restart": 2031070, "push": 0.4, "fault": "sensor 11", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 1, "start": 2030070, "restart": 2031070, "push": 0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 1, "start": 2030071, "restart": 2031071, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 1, "start": 2030071, "restart": 2031071, "push": 0.0, "fault": "sensor 11", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 1, "start": 2030071, "restart": 2031071, "push": 0.0, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 1, "start": 2030071, "restart": 2031071, "push": 0.4, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 1, "start": 2030071, "restart": 2031071, "push": 0.4, "fault": "sensor 11", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 1, "start": 2030071, "restart": 2031071, "push": 0.4, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 1, "start": 2030072, "restart": 2031072, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 1, "start": 2030072, "restart": 2031072, "push": 0.0, "fault": "sensor 9", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 1, "start": 2030072, "restart": 2031072, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 1, "start": 2030072, "restart": 2031072, "push": -0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 1, "start": 2030072, "restart": 2031072, "push": -0.4, "fault": "sensor 9", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 1, "start": 2030072, "restart": 2031072, "push": -0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 1, "start": 2030073, "restart": 2031073, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00045", "sample": 1, "start": 2030073, "restart": 2031073, "push": 0.0, "fault": "sensor 30", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00045", "sample": 1, "start": 2030073, "restart": 2031073, "push": 0.0, "fault": "healthy", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00045", "sample": 1, "start": 2030073, "restart": 2031073, "push": -0.4, "fault": "motor 0", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00045", "sample": 1, "start": 2030073, "restart": 2031073, "push": -0.4, "fault": "sensor 30", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00045", "sample": 1, "start": 2030073, "restart": 2031073, "push": -0.4, "fault": "healthy", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00047", "sample": 1, "start": 2030074, "restart": 2031074, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 1, "start": 2030074, "restart": 2031074, "push": 0.0, "fault": "sensor 45", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 1, "start": 2030074, "restart": 2031074, "push": 0.0, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 1, "start": 2030074, "restart": 2031074, "push": 0.4, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 1, "start": 2030074, "restart": 2031074, "push": 0.4, "fault": "sensor 45", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 1, "start": 2030074, "restart": 2031074, "push": 0.4, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 1, "start": 2030075, "restart": 2031075, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 1, "start": 2030075, "restart": 2031075, "push": 0.0, "fault": "sensor 25", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 1, "start": 2030075, "restart": 2031075, "push": 0.0, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 1, "start": 2030075, "restart": 2031075, "push": -0.4, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 1, "start": 2030075, "restart": 2031075, "push": -0.4, "fault": "sensor 25", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 1, "start": 2030075, "restart": 2031075, "push": -0.4, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 1, "start": 2030076, "restart": 2031076, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 1, "start": 2030076, "restart": 2031076, "push": 0.0, "fault": "sensor 34", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 1, "start": 2030076, "restart": 2031076, "push": 0.0, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 1, "start": 2030076, "restart": 2031076, "push": 0.4, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 1, "start": 2030076, "restart": 2031076, "push": 0.4, "fault": "sensor 34", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 1, "start": 2030076, "restart": 2031076, "push": 0.4, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 1, "start": 2030077, "restart": 2031077, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00068", "sample": 1, "start": 2030077, "restart": 2031077, "push": 0.0, "fault": "sensor 3", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00068", "sample": 1, "start": 2030077, "restart": 2031077, "push": 0.0, "fault": "healthy", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00068", "sample": 1, "start": 2030077, "restart": 2031077, "push": -0.4, "fault": "motor 3", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00068", "sample": 1, "start": 2030077, "restart": 2031077, "push": -0.4, "fault": "sensor 3", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00068", "sample": 1, "start": 2030077, "restart": 2031077, "push": -0.4, "fault": "healthy", "port": 3, "coupled": true}
+{"item_id": "surgery-hw-s32106-00070", "sample": 1, "start": 2030078, "restart": 2031078, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00070", "sample": 1, "start": 2030078, "restart": 2031078, "push": 0.0, "fault": "sensor 6", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00070", "sample": 1, "start": 2030078, "restart": 2031078, "push": 0.0, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00070", "sample": 1, "start": 2030078, "restart": 2031078, "push": 0.4, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00070", "sample": 1, "start": 2030078, "restart": 2031078, "push": 0.4, "fault": "sensor 6", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00070", "sample": 1, "start": 2030078, "restart": 2031078, "push": 0.4, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 1, "start": 2030079, "restart": 2031079, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 1, "start": 2030079, "restart": 2031079, "push": 0.0, "fault": "sensor 24", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 1, "start": 2030079, "restart": 2031079, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 1, "start": 2030079, "restart": 2031079, "push": -0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 1, "start": 2030079, "restart": 2031079, "push": -0.4, "fault": "sensor 24", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 1, "start": 2030079, "restart": 2031079, "push": -0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00077", "sample": 1, "start": 2030080, "restart": 2031080, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00077", "sample": 1, "start": 2030080, "restart": 2031080, "push": 0.0, "fault": "sensor 14", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00077", "sample": 1, "start": 2030080, "restart": 2031080, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00077", "sample": 1, "start": 2030080, "restart": 2031080, "push": 0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00077", "sample": 1, "start": 2030080, "restart": 2031080, "push": 0.4, "fault": "sensor 14", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00077", "sample": 1, "start": 2030080, "restart": 2031080, "push": 0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 1, "start": 2030081, "restart": 2031081, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 1, "start": 2030081, "restart": 2031081, "push": 0.0, "fault": "sensor 37", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 1, "start": 2030081, "restart": 2031081, "push": 0.0, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 1, "start": 2030081, "restart": 2031081, "push": 0.4, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 1, "start": 2030081, "restart": 2031081, "push": 0.4, "fault": "sensor 37", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 1, "start": 2030081, "restart": 2031081, "push": 0.4, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 1, "start": 2030082, "restart": 2031082, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 1, "start": 2030082, "restart": 2031082, "push": 0.0, "fault": "sensor 27", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 1, "start": 2030082, "restart": 2031082, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 1, "start": 2030082, "restart": 2031082, "push": 0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 1, "start": 2030082, "restart": 2031082, "push": 0.4, "fault": "sensor 27", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 1, "start": 2030082, "restart": 2031082, "push": 0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 1, "start": 2030083, "restart": 2031083, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 1, "start": 2030083, "restart": 2031083, "push": 0.0, "fault": "sensor 32", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 1, "start": 2030083, "restart": 2031083, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 1, "start": 2030083, "restart": 2031083, "push": -0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 1, "start": 2030083, "restart": 2031083, "push": -0.4, "fault": "sensor 32", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 1, "start": 2030083, "restart": 2031083, "push": -0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 1, "start": 2030084, "restart": 2031084, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 1, "start": 2030084, "restart": 2031084, "push": 0.0, "fault": "sensor 8", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 1, "start": 2030084, "restart": 2031084, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 1, "start": 2030084, "restart": 2031084, "push": -0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 1, "start": 2030084, "restart": 2031084, "push": -0.4, "fault": "sensor 8", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 1, "start": 2030084, "restart": 2031084, "push": -0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 1, "start": 2030085, "restart": 2031085, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 1, "start": 2030085, "restart": 2031085, "push": 0.0, "fault": "sensor 32", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 1, "start": 2030085, "restart": 2031085, "push": 0.0, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 1, "start": 2030085, "restart": 2031085, "push": -0.4, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 1, "start": 2030085, "restart": 2031085, "push": -0.4, "fault": "sensor 32", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 1, "start": 2030085, "restart": 2031085, "push": -0.4, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 1, "start": 2030086, "restart": 2031086, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00104", "sample": 1, "start": 2030086, "restart": 2031086, "push": 0.0, "fault": "sensor 26", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00104", "sample": 1, "start": 2030086, "restart": 2031086, "push": 0.0, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00104", "sample": 1, "start": 2030086, "restart": 2031086, "push": 0.4, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00104", "sample": 1, "start": 2030086, "restart": 2031086, "push": 0.4, "fault": "sensor 26", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00104", "sample": 1, "start": 2030086, "restart": 2031086, "push": 0.4, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00106", "sample": 1, "start": 2030087, "restart": 2031087, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 1, "start": 2030087, "restart": 2031087, "push": 0.0, "fault": "sensor 28", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 1, "start": 2030087, "restart": 2031087, "push": 0.0, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 1, "start": 2030087, "restart": 2031087, "push": -0.4, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 1, "start": 2030087, "restart": 2031087, "push": -0.4, "fault": "sensor 28", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 1, "start": 2030087, "restart": 2031087, "push": -0.4, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 1, "start": 2030088, "restart": 2031088, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 1, "start": 2030088, "restart": 2031088, "push": 0.0, "fault": "sensor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 1, "start": 2030088, "restart": 2031088, "push": 0.0, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 1, "start": 2030088, "restart": 2031088, "push": 0.4, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 1, "start": 2030088, "restart": 2031088, "push": 0.4, "fault": "sensor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 1, "start": 2030088, "restart": 2031088, "push": 0.4, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 1, "start": 2030089, "restart": 2031089, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": true}
+{"item_id": "surgery-hw-s32106-00112", "sample": 1, "start": 2030089, "restart": 2031089, "push": 0.0, "fault": "sensor 9", "port": 6, "coupled": true}
+{"item_id": "surgery-hw-s32106-00112", "sample": 1, "start": 2030089, "restart": 2031089, "push": 0.0, "fault": "healthy", "port": 6, "coupled": true}
+{"item_id": "surgery-hw-s32106-00112", "sample": 1, "start": 2030089, "restart": 2031089, "push": 0.4, "fault": "motor 6", "port": 6, "coupled": true}
+{"item_id": "surgery-hw-s32106-00112", "sample": 1, "start": 2030089, "restart": 2031089, "push": 0.4, "fault": "sensor 9", "port": 6, "coupled": true}
+{"item_id": "surgery-hw-s32106-00112", "sample": 1, "start": 2030089, "restart": 2031089, "push": 0.4, "fault": "healthy", "port": 6, "coupled": true}
+{"item_id": "surgery-hw-s32106-00113", "sample": 1, "start": 2030090, "restart": 2031090, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 1, "start": 2030090, "restart": 2031090, "push": 0.0, "fault": "sensor 42", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 1, "start": 2030090, "restart": 2031090, "push": 0.0, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 1, "start": 2030090, "restart": 2031090, "push": -0.4, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 1, "start": 2030090, "restart": 2031090, "push": -0.4, "fault": "sensor 42", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 1, "start": 2030090, "restart": 2031090, "push": -0.4, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 1, "start": 2030091, "restart": 2031091, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 1, "start": 2030091, "restart": 2031091, "push": 0.0, "fault": "sensor 29", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 1, "start": 2030091, "restart": 2031091, "push": 0.0, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 1, "start": 2030091, "restart": 2031091, "push": 0.4, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 1, "start": 2030091, "restart": 2031091, "push": 0.4, "fault": "sensor 29", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 1, "start": 2030091, "restart": 2031091, "push": 0.4, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 1, "start": 2030092, "restart": 2031092, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 1, "start": 2030092, "restart": 2031092, "push": 0.0, "fault": "sensor 36", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 1, "start": 2030092, "restart": 2031092, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 1, "start": 2030092, "restart": 2031092, "push": 0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 1, "start": 2030092, "restart": 2031092, "push": 0.4, "fault": "sensor 36", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 1, "start": 2030092, "restart": 2031092, "push": 0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 1, "start": 2030093, "restart": 2031093, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 1, "start": 2030093, "restart": 2031093, "push": 0.0, "fault": "sensor 12", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 1, "start": 2030093, "restart": 2031093, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 1, "start": 2030093, "restart": 2031093, "push": 0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 1, "start": 2030093, "restart": 2031093, "push": 0.4, "fault": "sensor 12", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 1, "start": 2030093, "restart": 2031093, "push": 0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00130", "sample": 1, "start": 2030094, "restart": 2031094, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00130", "sample": 1, "start": 2030094, "restart": 2031094, "push": 0.0, "fault": "sensor 46", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00130", "sample": 1, "start": 2030094, "restart": 2031094, "push": 0.0, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00130", "sample": 1, "start": 2030094, "restart": 2031094, "push": -0.4, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00130", "sample": 1, "start": 2030094, "restart": 2031094, "push": -0.4, "fault": "sensor 46", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00130", "sample": 1, "start": 2030094, "restart": 2031094, "push": -0.4, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00135", "sample": 1, "start": 2030095, "restart": 2031095, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00135", "sample": 1, "start": 2030095, "restart": 2031095, "push": 0.0, "fault": "sensor 24", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00135", "sample": 1, "start": 2030095, "restart": 2031095, "push": 0.0, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00135", "sample": 1, "start": 2030095, "restart": 2031095, "push": -0.4, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00135", "sample": 1, "start": 2030095, "restart": 2031095, "push": -0.4, "fault": "sensor 24", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00135", "sample": 1, "start": 2030095, "restart": 2031095, "push": -0.4, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 1, "start": 2030096, "restart": 2031096, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 1, "start": 2030096, "restart": 2031096, "push": 0.0, "fault": "sensor 8", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 1, "start": 2030096, "restart": 2031096, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 1, "start": 2030096, "restart": 2031096, "push": -0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 1, "start": 2030096, "restart": 2031096, "push": -0.4, "fault": "sensor 8", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 1, "start": 2030096, "restart": 2031096, "push": -0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 1, "start": 2030097, "restart": 2031097, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": true}
+{"item_id": "surgery-hw-s32106-00141", "sample": 1, "start": 2030097, "restart": 2031097, "push": 0.0, "fault": "sensor 10", "port": 2, "coupled": true}
+{"item_id": "surgery-hw-s32106-00141", "sample": 1, "start": 2030097, "restart": 2031097, "push": 0.0, "fault": "healthy", "port": 2, "coupled": true}
+{"item_id": "surgery-hw-s32106-00141", "sample": 1, "start": 2030097, "restart": 2031097, "push": -0.4, "fault": "motor 2", "port": 2, "coupled": true}
+{"item_id": "surgery-hw-s32106-00141", "sample": 1, "start": 2030097, "restart": 2031097, "push": -0.4, "fault": "sensor 10", "port": 2, "coupled": true}
+{"item_id": "surgery-hw-s32106-00141", "sample": 1, "start": 2030097, "restart": 2031097, "push": -0.4, "fault": "healthy", "port": 2, "coupled": true}
+{"item_id": "surgery-hw-s32106-00142", "sample": 1, "start": 2030098, "restart": 2031098, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 1, "start": 2030098, "restart": 2031098, "push": 0.0, "fault": "sensor 37", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 1, "start": 2030098, "restart": 2031098, "push": 0.0, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 1, "start": 2030098, "restart": 2031098, "push": 0.4, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 1, "start": 2030098, "restart": 2031098, "push": 0.4, "fault": "sensor 37", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 1, "start": 2030098, "restart": 2031098, "push": 0.4, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 1, "start": 2030099, "restart": 2031099, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 1, "start": 2030099, "restart": 2031099, "push": 0.0, "fault": "sensor 41", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 1, "start": 2030099, "restart": 2031099, "push": 0.0, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 1, "start": 2030099, "restart": 2031099, "push": -0.4, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 1, "start": 2030099, "restart": 2031099, "push": -0.4, "fault": "sensor 41", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 1, "start": 2030099, "restart": 2031099, "push": -0.4, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00151", "sample": 1, "start": 2030100, "restart": 2031100, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00151", "sample": 1, "start": 2030100, "restart": 2031100, "push": 0.0, "fault": "sensor 41", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00151", "sample": 1, "start": 2030100, "restart": 2031100, "push": 0.0, "fault": "healthy", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00151", "sample": 1, "start": 2030100, "restart": 2031100, "push": -0.4, "fault": "motor 7", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00151", "sample": 1, "start": 2030100, "restart": 2031100, "push": -0.4, "fault": "sensor 41", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00151", "sample": 1, "start": 2030100, "restart": 2031100, "push": -0.4, "fault": "healthy", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00152", "sample": 1, "start": 2030101, "restart": 2031101, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 1, "start": 2030101, "restart": 2031101, "push": 0.0, "fault": "sensor 26", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 1, "start": 2030101, "restart": 2031101, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 1, "start": 2030101, "restart": 2031101, "push": -0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 1, "start": 2030101, "restart": 2031101, "push": -0.4, "fault": "sensor 26", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 1, "start": 2030101, "restart": 2031101, "push": -0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00159", "sample": 1, "start": 2030102, "restart": 2031102, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00159", "sample": 1, "start": 2030102, "restart": 2031102, "push": 0.0, "fault": "sensor 15", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00159", "sample": 1, "start": 2030102, "restart": 2031102, "push": 0.0, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00159", "sample": 1, "start": 2030102, "restart": 2031102, "push": 0.4, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00159", "sample": 1, "start": 2030102, "restart": 2031102, "push": 0.4, "fault": "sensor 15", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00159", "sample": 1, "start": 2030102, "restart": 2031102, "push": 0.4, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 1, "start": 2030103, "restart": 2031103, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 1, "start": 2030103, "restart": 2031103, "push": 0.0, "fault": "sensor 45", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 1, "start": 2030103, "restart": 2031103, "push": 0.0, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 1, "start": 2030103, "restart": 2031103, "push": -0.4, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 1, "start": 2030103, "restart": 2031103, "push": -0.4, "fault": "sensor 45", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 1, "start": 2030103, "restart": 2031103, "push": -0.4, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 1, "start": 2030104, "restart": 2031104, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 1, "start": 2030104, "restart": 2031104, "push": 0.0, "fault": "sensor 3", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 1, "start": 2030104, "restart": 2031104, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 1, "start": 2030104, "restart": 2031104, "push": -0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 1, "start": 2030104, "restart": 2031104, "push": -0.4, "fault": "sensor 3", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 1, "start": 2030104, "restart": 2031104, "push": -0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 1, "start": 2030105, "restart": 2031105, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 1, "start": 2030105, "restart": 2031105, "push": 0.0, "fault": "sensor 17", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 1, "start": 2030105, "restart": 2031105, "push": 0.0, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 1, "start": 2030105, "restart": 2031105, "push": 0.4, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 1, "start": 2030105, "restart": 2031105, "push": 0.4, "fault": "sensor 17", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 1, "start": 2030105, "restart": 2031105, "push": 0.4, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 1, "start": 2030106, "restart": 2031106, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00184", "sample": 1, "start": 2030106, "restart": 2031106, "push": 0.0, "fault": "sensor 39", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00184", "sample": 1, "start": 2030106, "restart": 2031106, "push": 0.0, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00184", "sample": 1, "start": 2030106, "restart": 2031106, "push": -0.4, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00184", "sample": 1, "start": 2030106, "restart": 2031106, "push": -0.4, "fault": "sensor 39", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00184", "sample": 1, "start": 2030106, "restart": 2031106, "push": -0.4, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00186", "sample": 1, "start": 2030107, "restart": 2031107, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00186", "sample": 1, "start": 2030107, "restart": 2031107, "push": 0.0, "fault": "sensor 14", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00186", "sample": 1, "start": 2030107, "restart": 2031107, "push": 0.0, "fault": "healthy", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00186", "sample": 1, "start": 2030107, "restart": 2031107, "push": 0.4, "fault": "motor 11", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00186", "sample": 1, "start": 2030107, "restart": 2031107, "push": 0.4, "fault": "sensor 14", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00186", "sample": 1, "start": 2030107, "restart": 2031107, "push": 0.4, "fault": "healthy", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00190", "sample": 1, "start": 2030108, "restart": 2031108, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 1, "start": 2030108, "restart": 2031108, "push": 0.0, "fault": "sensor 21", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 1, "start": 2030108, "restart": 2031108, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 1, "start": 2030108, "restart": 2031108, "push": 0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 1, "start": 2030108, "restart": 2031108, "push": 0.4, "fault": "sensor 21", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 1, "start": 2030108, "restart": 2031108, "push": 0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 1, "start": 2030109, "restart": 2031109, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 1, "start": 2030109, "restart": 2031109, "push": 0.0, "fault": "sensor 13", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 1, "start": 2030109, "restart": 2031109, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 1, "start": 2030109, "restart": 2031109, "push": -0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 1, "start": 2030109, "restart": 2031109, "push": -0.4, "fault": "sensor 13", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 1, "start": 2030109, "restart": 2031109, "push": -0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 1, "start": 2030110, "restart": 2031110, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 1, "start": 2030110, "restart": 2031110, "push": 0.0, "fault": "sensor 12", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 1, "start": 2030110, "restart": 2031110, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 1, "start": 2030110, "restart": 2031110, "push": -0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 1, "start": 2030110, "restart": 2031110, "push": -0.4, "fault": "sensor 12", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 1, "start": 2030110, "restart": 2031110, "push": -0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 1, "start": 2030111, "restart": 2031111, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": true}
+{"item_id": "surgery-hw-s32106-00199", "sample": 1, "start": 2030111, "restart": 2031111, "push": 0.0, "fault": "sensor 14", "port": 2, "coupled": true}
+{"item_id": "surgery-hw-s32106-00199", "sample": 1, "start": 2030111, "restart": 2031111, "push": 0.0, "fault": "healthy", "port": 2, "coupled": true}
+{"item_id": "surgery-hw-s32106-00199", "sample": 1, "start": 2030111, "restart": 2031111, "push": 0.4, "fault": "motor 2", "port": 2, "coupled": true}
+{"item_id": "surgery-hw-s32106-00199", "sample": 1, "start": 2030111, "restart": 2031111, "push": 0.4, "fault": "sensor 14", "port": 2, "coupled": true}
+{"item_id": "surgery-hw-s32106-00199", "sample": 1, "start": 2030111, "restart": 2031111, "push": 0.4, "fault": "healthy", "port": 2, "coupled": true}
+{"item_id": "surgery-hw-s32106-00209", "sample": 1, "start": 2030112, "restart": 2031112, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 1, "start": 2030112, "restart": 2031112, "push": 0.0, "fault": "sensor 36", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 1, "start": 2030112, "restart": 2031112, "push": 0.0, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 1, "start": 2030112, "restart": 2031112, "push": -0.4, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 1, "start": 2030112, "restart": 2031112, "push": -0.4, "fault": "sensor 36", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 1, "start": 2030112, "restart": 2031112, "push": -0.4, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 1, "start": 2030113, "restart": 2031113, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 1, "start": 2030113, "restart": 2031113, "push": 0.0, "fault": "sensor 26", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 1, "start": 2030113, "restart": 2031113, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 1, "start": 2030113, "restart": 2031113, "push": 0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 1, "start": 2030113, "restart": 2031113, "push": 0.4, "fault": "sensor 26", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 1, "start": 2030113, "restart": 2031113, "push": 0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00212", "sample": 1, "start": 2030114, "restart": 2031114, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00212", "sample": 1, "start": 2030114, "restart": 2031114, "push": 0.0, "fault": "sensor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00212", "sample": 1, "start": 2030114, "restart": 2031114, "push": 0.0, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00212", "sample": 1, "start": 2030114, "restart": 2031114, "push": 0.4, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00212", "sample": 1, "start": 2030114, "restart": 2031114, "push": 0.4, "fault": "sensor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00212", "sample": 1, "start": 2030114, "restart": 2031114, "push": 0.4, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00213", "sample": 1, "start": 2030115, "restart": 2031115, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 1, "start": 2030115, "restart": 2031115, "push": 0.0, "fault": "sensor 18", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 1, "start": 2030115, "restart": 2031115, "push": 0.0, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 1, "start": 2030115, "restart": 2031115, "push": -0.4, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 1, "start": 2030115, "restart": 2031115, "push": -0.4, "fault": "sensor 18", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 1, "start": 2030115, "restart": 2031115, "push": -0.4, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 1, "start": 2030116, "restart": 2031116, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 1, "start": 2030116, "restart": 2031116, "push": 0.0, "fault": "sensor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 1, "start": 2030116, "restart": 2031116, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 1, "start": 2030116, "restart": 2031116, "push": 0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 1, "start": 2030116, "restart": 2031116, "push": 0.4, "fault": "sensor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 1, "start": 2030116, "restart": 2031116, "push": 0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 1, "start": 2030117, "restart": 2031117, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 1, "start": 2030117, "restart": 2031117, "push": 0.0, "fault": "sensor 41", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 1, "start": 2030117, "restart": 2031117, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 1, "start": 2030117, "restart": 2031117, "push": 0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 1, "start": 2030117, "restart": 2031117, "push": 0.4, "fault": "sensor 41", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 1, "start": 2030117, "restart": 2031117, "push": 0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 1, "start": 2030118, "restart": 2031118, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 1, "start": 2030118, "restart": 2031118, "push": 0.0, "fault": "sensor 40", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 1, "start": 2030118, "restart": 2031118, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 1, "start": 2030118, "restart": 2031118, "push": -0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 1, "start": 2030118, "restart": 2031118, "push": -0.4, "fault": "sensor 40", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 1, "start": 2030118, "restart": 2031118, "push": -0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 1, "start": 2030119, "restart": 2031119, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 1, "start": 2030119, "restart": 2031119, "push": 0.0, "fault": "sensor 25", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 1, "start": 2030119, "restart": 2031119, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 1, "start": 2030119, "restart": 2031119, "push": -0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 1, "start": 2030119, "restart": 2031119, "push": -0.4, "fault": "sensor 25", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 1, "start": 2030119, "restart": 2031119, "push": -0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 2, "start": 2030120, "restart": 2031120, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 2, "start": 2030120, "restart": 2031120, "push": 0.0, "fault": "sensor 8", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 2, "start": 2030120, "restart": 2031120, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 2, "start": 2030120, "restart": 2031120, "push": 0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 2, "start": 2030120, "restart": 2031120, "push": 0.4, "fault": "sensor 8", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00001", "sample": 2, "start": 2030120, "restart": 2031120, "push": 0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00002", "sample": 2, "start": 2030121, "restart": 2031121, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00002", "sample": 2, "start": 2030121, "restart": 2031121, "push": 0.0, "fault": "sensor 33", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00002", "sample": 2, "start": 2030121, "restart": 2031121, "push": 0.0, "fault": "healthy", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00002", "sample": 2, "start": 2030121, "restart": 2031121, "push": -0.4, "fault": "motor 0", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00002", "sample": 2, "start": 2030121, "restart": 2031121, "push": -0.4, "fault": "sensor 33", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00002", "sample": 2, "start": 2030121, "restart": 2031121, "push": -0.4, "fault": "healthy", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00013", "sample": 2, "start": 2030122, "restart": 2031122, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 2, "start": 2030122, "restart": 2031122, "push": 0.0, "fault": "sensor 27", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 2, "start": 2030122, "restart": 2031122, "push": 0.0, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 2, "start": 2030122, "restart": 2031122, "push": 0.4, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 2, "start": 2030122, "restart": 2031122, "push": 0.4, "fault": "sensor 27", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00013", "sample": 2, "start": 2030122, "restart": 2031122, "push": 0.4, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00021", "sample": 2, "start": 2030123, "restart": 2031123, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00021", "sample": 2, "start": 2030123, "restart": 2031123, "push": 0.0, "fault": "sensor 43", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00021", "sample": 2, "start": 2030123, "restart": 2031123, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00021", "sample": 2, "start": 2030123, "restart": 2031123, "push": -0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00021", "sample": 2, "start": 2030123, "restart": 2031123, "push": -0.4, "fault": "sensor 43", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00021", "sample": 2, "start": 2030123, "restart": 2031123, "push": -0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 2, "start": 2030124, "restart": 2031124, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 2, "start": 2030124, "restart": 2031124, "push": 0.0, "fault": "sensor 28", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 2, "start": 2030124, "restart": 2031124, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 2, "start": 2030124, "restart": 2031124, "push": -0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 2, "start": 2030124, "restart": 2031124, "push": -0.4, "fault": "sensor 28", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00022", "sample": 2, "start": 2030124, "restart": 2031124, "push": -0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00024", "sample": 2, "start": 2030125, "restart": 2031125, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": true}
+{"item_id": "surgery-hw-s32106-00024", "sample": 2, "start": 2030125, "restart": 2031125, "push": 0.0, "fault": "sensor 12", "port": 5, "coupled": true}
+{"item_id": "surgery-hw-s32106-00024", "sample": 2, "start": 2030125, "restart": 2031125, "push": 0.0, "fault": "healthy", "port": 5, "coupled": true}
+{"item_id": "surgery-hw-s32106-00024", "sample": 2, "start": 2030125, "restart": 2031125, "push": -0.4, "fault": "motor 5", "port": 5, "coupled": true}
+{"item_id": "surgery-hw-s32106-00024", "sample": 2, "start": 2030125, "restart": 2031125, "push": -0.4, "fault": "sensor 12", "port": 5, "coupled": true}
+{"item_id": "surgery-hw-s32106-00024", "sample": 2, "start": 2030125, "restart": 2031125, "push": -0.4, "fault": "healthy", "port": 5, "coupled": true}
+{"item_id": "surgery-hw-s32106-00026", "sample": 2, "start": 2030126, "restart": 2031126, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 2, "start": 2030126, "restart": 2031126, "push": 0.0, "fault": "sensor 36", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 2, "start": 2030126, "restart": 2031126, "push": 0.0, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 2, "start": 2030126, "restart": 2031126, "push": 0.4, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 2, "start": 2030126, "restart": 2031126, "push": 0.4, "fault": "sensor 36", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00026", "sample": 2, "start": 2030126, "restart": 2031126, "push": 0.4, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00030", "sample": 2, "start": 2030127, "restart": 2031127, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00030", "sample": 2, "start": 2030127, "restart": 2031127, "push": 0.0, "fault": "sensor 40", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00030", "sample": 2, "start": 2030127, "restart": 2031127, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00030", "sample": 2, "start": 2030127, "restart": 2031127, "push": 0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00030", "sample": 2, "start": 2030127, "restart": 2031127, "push": 0.4, "fault": "sensor 40", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00030", "sample": 2, "start": 2030127, "restart": 2031127, "push": 0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 2, "start": 2030128, "restart": 2031128, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 2, "start": 2030128, "restart": 2031128, "push": 0.0, "fault": "sensor 34", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 2, "start": 2030128, "restart": 2031128, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 2, "start": 2030128, "restart": 2031128, "push": 0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 2, "start": 2030128, "restart": 2031128, "push": 0.4, "fault": "sensor 34", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00031", "sample": 2, "start": 2030128, "restart": 2031128, "push": 0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00033", "sample": 2, "start": 2030129, "restart": 2031129, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00033", "sample": 2, "start": 2030129, "restart": 2031129, "push": 0.0, "fault": "sensor 3", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00033", "sample": 2, "start": 2030129, "restart": 2031129, "push": 0.0, "fault": "healthy", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00033", "sample": 2, "start": 2030129, "restart": 2031129, "push": -0.4, "fault": "motor 0", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00033", "sample": 2, "start": 2030129, "restart": 2031129, "push": -0.4, "fault": "sensor 3", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00033", "sample": 2, "start": 2030129, "restart": 2031129, "push": -0.4, "fault": "healthy", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00034", "sample": 2, "start": 2030130, "restart": 2031130, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 2, "start": 2030130, "restart": 2031130, "push": 0.0, "fault": "sensor 6", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 2, "start": 2030130, "restart": 2031130, "push": 0.0, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 2, "start": 2030130, "restart": 2031130, "push": -0.4, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 2, "start": 2030130, "restart": 2031130, "push": -0.4, "fault": "sensor 6", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00034", "sample": 2, "start": 2030130, "restart": 2031130, "push": -0.4, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 2, "start": 2030131, "restart": 2031131, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 2, "start": 2030131, "restart": 2031131, "push": 0.0, "fault": "sensor 16", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 2, "start": 2030131, "restart": 2031131, "push": 0.0, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 2, "start": 2030131, "restart": 2031131, "push": -0.4, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 2, "start": 2030131, "restart": 2031131, "push": -0.4, "fault": "sensor 16", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00038", "sample": 2, "start": 2030131, "restart": 2031131, "push": -0.4, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 2, "start": 2030132, "restart": 2031132, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 2, "start": 2030132, "restart": 2031132, "push": 0.0, "fault": "sensor 13", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 2, "start": 2030132, "restart": 2031132, "push": 0.0, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 2, "start": 2030132, "restart": 2031132, "push": -0.4, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 2, "start": 2030132, "restart": 2031132, "push": -0.4, "fault": "sensor 13", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00039", "sample": 2, "start": 2030132, "restart": 2031132, "push": -0.4, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 2, "start": 2030133, "restart": 2031133, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 2, "start": 2030133, "restart": 2031133, "push": 0.0, "fault": "sensor 34", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 2, "start": 2030133, "restart": 2031133, "push": 0.0, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 2, "start": 2030133, "restart": 2031133, "push": -0.4, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 2, "start": 2030133, "restart": 2031133, "push": -0.4, "fault": "sensor 34", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00045", "sample": 2, "start": 2030133, "restart": 2031133, "push": -0.4, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 2, "start": 2030134, "restart": 2031134, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 2, "start": 2030134, "restart": 2031134, "push": 0.0, "fault": "sensor 48", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 2, "start": 2030134, "restart": 2031134, "push": 0.0, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 2, "start": 2030134, "restart": 2031134, "push": 0.4, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 2, "start": 2030134, "restart": 2031134, "push": 0.4, "fault": "sensor 48", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00047", "sample": 2, "start": 2030134, "restart": 2031134, "push": 0.4, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 2, "start": 2030135, "restart": 2031135, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 2, "start": 2030135, "restart": 2031135, "push": 0.0, "fault": "sensor 25", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 2, "start": 2030135, "restart": 2031135, "push": 0.0, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 2, "start": 2030135, "restart": 2031135, "push": -0.4, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 2, "start": 2030135, "restart": 2031135, "push": -0.4, "fault": "sensor 25", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00056", "sample": 2, "start": 2030135, "restart": 2031135, "push": -0.4, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 2, "start": 2030136, "restart": 2031136, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 2, "start": 2030136, "restart": 2031136, "push": 0.0, "fault": "sensor 25", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 2, "start": 2030136, "restart": 2031136, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 2, "start": 2030136, "restart": 2031136, "push": -0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 2, "start": 2030136, "restart": 2031136, "push": -0.4, "fault": "sensor 25", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00059", "sample": 2, "start": 2030136, "restart": 2031136, "push": -0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 2, "start": 2030137, "restart": 2031137, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 2, "start": 2030137, "restart": 2031137, "push": 0.0, "fault": "sensor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 2, "start": 2030137, "restart": 2031137, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 2, "start": 2030137, "restart": 2031137, "push": 0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 2, "start": 2030137, "restart": 2031137, "push": 0.4, "fault": "sensor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00068", "sample": 2, "start": 2030137, "restart": 2031137, "push": 0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00070", "sample": 2, "start": 2030138, "restart": 2031138, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00070", "sample": 2, "start": 2030138, "restart": 2031138, "push": 0.0, "fault": "sensor 10", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00070", "sample": 2, "start": 2030138, "restart": 2031138, "push": 0.0, "fault": "healthy", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00070", "sample": 2, "start": 2030138, "restart": 2031138, "push": 0.4, "fault": "motor 4", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00070", "sample": 2, "start": 2030138, "restart": 2031138, "push": 0.4, "fault": "sensor 10", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00070", "sample": 2, "start": 2030138, "restart": 2031138, "push": 0.4, "fault": "healthy", "port": 4, "coupled": true}
+{"item_id": "surgery-hw-s32106-00074", "sample": 2, "start": 2030139, "restart": 2031139, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 2, "start": 2030139, "restart": 2031139, "push": 0.0, "fault": "sensor 18", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 2, "start": 2030139, "restart": 2031139, "push": 0.0, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 2, "start": 2030139, "restart": 2031139, "push": -0.4, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 2, "start": 2030139, "restart": 2031139, "push": -0.4, "fault": "sensor 18", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00074", "sample": 2, "start": 2030139, "restart": 2031139, "push": -0.4, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00077", "sample": 2, "start": 2030140, "restart": 2031140, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00077", "sample": 2, "start": 2030140, "restart": 2031140, "push": 0.0, "fault": "sensor 21", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00077", "sample": 2, "start": 2030140, "restart": 2031140, "push": 0.0, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00077", "sample": 2, "start": 2030140, "restart": 2031140, "push": 0.4, "fault": "motor 9", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00077", "sample": 2, "start": 2030140, "restart": 2031140, "push": 0.4, "fault": "sensor 21", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00077", "sample": 2, "start": 2030140, "restart": 2031140, "push": 0.4, "fault": "healthy", "port": 9, "coupled": true}
+{"item_id": "surgery-hw-s32106-00079", "sample": 2, "start": 2030141, "restart": 2031141, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 2, "start": 2030141, "restart": 2031141, "push": 0.0, "fault": "sensor 42", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 2, "start": 2030141, "restart": 2031141, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 2, "start": 2030141, "restart": 2031141, "push": 0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 2, "start": 2030141, "restart": 2031141, "push": 0.4, "fault": "sensor 42", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00079", "sample": 2, "start": 2030141, "restart": 2031141, "push": 0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 2, "start": 2030142, "restart": 2031142, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 2, "start": 2030142, "restart": 2031142, "push": 0.0, "fault": "sensor 36", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 2, "start": 2030142, "restart": 2031142, "push": 0.0, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 2, "start": 2030142, "restart": 2031142, "push": 0.4, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 2, "start": 2030142, "restart": 2031142, "push": 0.4, "fault": "sensor 36", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00087", "sample": 2, "start": 2030142, "restart": 2031142, "push": 0.4, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 2, "start": 2030143, "restart": 2031143, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 2, "start": 2030143, "restart": 2031143, "push": 0.0, "fault": "sensor 40", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 2, "start": 2030143, "restart": 2031143, "push": 0.0, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 2, "start": 2030143, "restart": 2031143, "push": -0.4, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 2, "start": 2030143, "restart": 2031143, "push": -0.4, "fault": "sensor 40", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00099", "sample": 2, "start": 2030143, "restart": 2031143, "push": -0.4, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 2, "start": 2030144, "restart": 2031144, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 2, "start": 2030144, "restart": 2031144, "push": 0.0, "fault": "sensor 9", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 2, "start": 2030144, "restart": 2031144, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 2, "start": 2030144, "restart": 2031144, "push": -0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 2, "start": 2030144, "restart": 2031144, "push": -0.4, "fault": "sensor 9", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00100", "sample": 2, "start": 2030144, "restart": 2031144, "push": -0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 2, "start": 2030145, "restart": 2031145, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 2, "start": 2030145, "restart": 2031145, "push": 0.0, "fault": "sensor 36", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 2, "start": 2030145, "restart": 2031145, "push": 0.0, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 2, "start": 2030145, "restart": 2031145, "push": 0.4, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 2, "start": 2030145, "restart": 2031145, "push": 0.4, "fault": "sensor 36", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00103", "sample": 2, "start": 2030145, "restart": 2031145, "push": 0.4, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 2, "start": 2030146, "restart": 2031146, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 2, "start": 2030146, "restart": 2031146, "push": 0.0, "fault": "sensor 18", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 2, "start": 2030146, "restart": 2031146, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 2, "start": 2030146, "restart": 2031146, "push": 0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 2, "start": 2030146, "restart": 2031146, "push": 0.4, "fault": "sensor 18", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00104", "sample": 2, "start": 2030146, "restart": 2031146, "push": 0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 2, "start": 2030147, "restart": 2031147, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 2, "start": 2030147, "restart": 2031147, "push": 0.0, "fault": "sensor 32", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 2, "start": 2030147, "restart": 2031147, "push": 0.0, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 2, "start": 2030147, "restart": 2031147, "push": -0.4, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 2, "start": 2030147, "restart": 2031147, "push": -0.4, "fault": "sensor 32", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00106", "sample": 2, "start": 2030147, "restart": 2031147, "push": -0.4, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 2, "start": 2030148, "restart": 2031148, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 2, "start": 2030148, "restart": 2031148, "push": 0.0, "fault": "sensor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 2, "start": 2030148, "restart": 2031148, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 2, "start": 2030148, "restart": 2031148, "push": -0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 2, "start": 2030148, "restart": 2031148, "push": -0.4, "fault": "sensor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00107", "sample": 2, "start": 2030148, "restart": 2031148, "push": -0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 2, "start": 2030149, "restart": 2031149, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 2, "start": 2030149, "restart": 2031149, "push": 0.0, "fault": "sensor 10", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 2, "start": 2030149, "restart": 2031149, "push": 0.0, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 2, "start": 2030149, "restart": 2031149, "push": 0.4, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 2, "start": 2030149, "restart": 2031149, "push": 0.4, "fault": "sensor 10", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00112", "sample": 2, "start": 2030149, "restart": 2031149, "push": 0.4, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 2, "start": 2030150, "restart": 2031150, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 2, "start": 2030150, "restart": 2031150, "push": 0.0, "fault": "sensor 36", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 2, "start": 2030150, "restart": 2031150, "push": 0.0, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 2, "start": 2030150, "restart": 2031150, "push": 0.4, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 2, "start": 2030150, "restart": 2031150, "push": 0.4, "fault": "sensor 36", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00113", "sample": 2, "start": 2030150, "restart": 2031150, "push": 0.4, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 2, "start": 2030151, "restart": 2031151, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 2, "start": 2030151, "restart": 2031151, "push": 0.0, "fault": "sensor 21", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 2, "start": 2030151, "restart": 2031151, "push": 0.0, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 2, "start": 2030151, "restart": 2031151, "push": 0.4, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 2, "start": 2030151, "restart": 2031151, "push": 0.4, "fault": "sensor 21", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00114", "sample": 2, "start": 2030151, "restart": 2031151, "push": 0.4, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 2, "start": 2030152, "restart": 2031152, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 2, "start": 2030152, "restart": 2031152, "push": 0.0, "fault": "sensor 38", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 2, "start": 2030152, "restart": 2031152, "push": 0.0, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 2, "start": 2030152, "restart": 2031152, "push": 0.4, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 2, "start": 2030152, "restart": 2031152, "push": 0.4, "fault": "sensor 38", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00118", "sample": 2, "start": 2030152, "restart": 2031152, "push": 0.4, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 2, "start": 2030153, "restart": 2031153, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 2, "start": 2030153, "restart": 2031153, "push": 0.0, "fault": "sensor 11", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 2, "start": 2030153, "restart": 2031153, "push": 0.0, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 2, "start": 2030153, "restart": 2031153, "push": 0.4, "fault": "motor 7", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 2, "start": 2030153, "restart": 2031153, "push": 0.4, "fault": "sensor 11", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00126", "sample": 2, "start": 2030153, "restart": 2031153, "push": 0.4, "fault": "healthy", "port": 7, "coupled": false}
+{"item_id": "surgery-hw-s32106-00130", "sample": 2, "start": 2030154, "restart": 2031154, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": true}
+{"item_id": "surgery-hw-s32106-00130", "sample": 2, "start": 2030154, "restart": 2031154, "push": 0.0, "fault": "sensor 36", "port": 1, "coupled": true}
+{"item_id": "surgery-hw-s32106-00130", "sample": 2, "start": 2030154, "restart": 2031154, "push": 0.0, "fault": "healthy", "port": 1, "coupled": true}
+{"item_id": "surgery-hw-s32106-00130", "sample": 2, "start": 2030154, "restart": 2031154, "push": -0.4, "fault": "motor 1", "port": 1, "coupled": true}
+{"item_id": "surgery-hw-s32106-00130", "sample": 2, "start": 2030154, "restart": 2031154, "push": -0.4, "fault": "sensor 36", "port": 1, "coupled": true}
+{"item_id": "surgery-hw-s32106-00130", "sample": 2, "start": 2030154, "restart": 2031154, "push": -0.4, "fault": "healthy", "port": 1, "coupled": true}
+{"item_id": "surgery-hw-s32106-00135", "sample": 2, "start": 2030155, "restart": 2031155, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00135", "sample": 2, "start": 2030155, "restart": 2031155, "push": 0.0, "fault": "sensor 20", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00135", "sample": 2, "start": 2030155, "restart": 2031155, "push": 0.0, "fault": "healthy", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00135", "sample": 2, "start": 2030155, "restart": 2031155, "push": -0.4, "fault": "motor 0", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00135", "sample": 2, "start": 2030155, "restart": 2031155, "push": -0.4, "fault": "sensor 20", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00135", "sample": 2, "start": 2030155, "restart": 2031155, "push": -0.4, "fault": "healthy", "port": 0, "coupled": true}
+{"item_id": "surgery-hw-s32106-00138", "sample": 2, "start": 2030156, "restart": 2031156, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 2, "start": 2030156, "restart": 2031156, "push": 0.0, "fault": "sensor 5", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 2, "start": 2030156, "restart": 2031156, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 2, "start": 2030156, "restart": 2031156, "push": -0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 2, "start": 2030156, "restart": 2031156, "push": -0.4, "fault": "sensor 5", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00138", "sample": 2, "start": 2030156, "restart": 2031156, "push": -0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 2, "start": 2030157, "restart": 2031157, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 2, "start": 2030157, "restart": 2031157, "push": 0.0, "fault": "sensor 16", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 2, "start": 2030157, "restart": 2031157, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 2, "start": 2030157, "restart": 2031157, "push": 0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 2, "start": 2030157, "restart": 2031157, "push": 0.4, "fault": "sensor 16", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00141", "sample": 2, "start": 2030157, "restart": 2031157, "push": 0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 2, "start": 2030158, "restart": 2031158, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 2, "start": 2030158, "restart": 2031158, "push": 0.0, "fault": "sensor 46", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 2, "start": 2030158, "restart": 2031158, "push": 0.0, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 2, "start": 2030158, "restart": 2031158, "push": 0.4, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 2, "start": 2030158, "restart": 2031158, "push": 0.4, "fault": "sensor 46", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00142", "sample": 2, "start": 2030158, "restart": 2031158, "push": 0.4, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 2, "start": 2030159, "restart": 2031159, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 2, "start": 2030159, "restart": 2031159, "push": 0.0, "fault": "sensor 38", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 2, "start": 2030159, "restart": 2031159, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 2, "start": 2030159, "restart": 2031159, "push": -0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 2, "start": 2030159, "restart": 2031159, "push": -0.4, "fault": "sensor 38", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00143", "sample": 2, "start": 2030159, "restart": 2031159, "push": -0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00151", "sample": 2, "start": 2030160, "restart": 2031160, "push": 0.0, "fault": "motor 7", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00151", "sample": 2, "start": 2030160, "restart": 2031160, "push": 0.0, "fault": "sensor 41", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00151", "sample": 2, "start": 2030160, "restart": 2031160, "push": 0.0, "fault": "healthy", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00151", "sample": 2, "start": 2030160, "restart": 2031160, "push": 0.4, "fault": "motor 7", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00151", "sample": 2, "start": 2030160, "restart": 2031160, "push": 0.4, "fault": "sensor 41", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00151", "sample": 2, "start": 2030160, "restart": 2031160, "push": 0.4, "fault": "healthy", "port": 7, "coupled": true}
+{"item_id": "surgery-hw-s32106-00152", "sample": 2, "start": 2030161, "restart": 2031161, "push": 0.0, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 2, "start": 2030161, "restart": 2031161, "push": 0.0, "fault": "sensor 21", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 2, "start": 2030161, "restart": 2031161, "push": 0.0, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 2, "start": 2030161, "restart": 2031161, "push": -0.4, "fault": "motor 3", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 2, "start": 2030161, "restart": 2031161, "push": -0.4, "fault": "sensor 21", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00152", "sample": 2, "start": 2030161, "restart": 2031161, "push": -0.4, "fault": "healthy", "port": 3, "coupled": false}
+{"item_id": "surgery-hw-s32106-00159", "sample": 2, "start": 2030162, "restart": 2031162, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00159", "sample": 2, "start": 2030162, "restart": 2031162, "push": 0.0, "fault": "sensor 26", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00159", "sample": 2, "start": 2030162, "restart": 2031162, "push": 0.0, "fault": "healthy", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00159", "sample": 2, "start": 2030162, "restart": 2031162, "push": -0.4, "fault": "motor 11", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00159", "sample": 2, "start": 2030162, "restart": 2031162, "push": -0.4, "fault": "sensor 26", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00159", "sample": 2, "start": 2030162, "restart": 2031162, "push": -0.4, "fault": "healthy", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00169", "sample": 2, "start": 2030163, "restart": 2031163, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 2, "start": 2030163, "restart": 2031163, "push": 0.0, "fault": "sensor 45", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 2, "start": 2030163, "restart": 2031163, "push": 0.0, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 2, "start": 2030163, "restart": 2031163, "push": -0.4, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 2, "start": 2030163, "restart": 2031163, "push": -0.4, "fault": "sensor 45", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00169", "sample": 2, "start": 2030163, "restart": 2031163, "push": -0.4, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 2, "start": 2030164, "restart": 2031164, "push": 0.0, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 2, "start": 2030164, "restart": 2031164, "push": 0.0, "fault": "sensor 3", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 2, "start": 2030164, "restart": 2031164, "push": 0.0, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 2, "start": 2030164, "restart": 2031164, "push": -0.4, "fault": "motor 1", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 2, "start": 2030164, "restart": 2031164, "push": -0.4, "fault": "sensor 3", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00176", "sample": 2, "start": 2030164, "restart": 2031164, "push": -0.4, "fault": "healthy", "port": 1, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 2, "start": 2030165, "restart": 2031165, "push": 0.0, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 2, "start": 2030165, "restart": 2031165, "push": 0.0, "fault": "sensor 19", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 2, "start": 2030165, "restart": 2031165, "push": 0.0, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 2, "start": 2030165, "restart": 2031165, "push": -0.4, "fault": "motor 5", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 2, "start": 2030165, "restart": 2031165, "push": -0.4, "fault": "sensor 19", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00180", "sample": 2, "start": 2030165, "restart": 2031165, "push": -0.4, "fault": "healthy", "port": 5, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 2, "start": 2030166, "restart": 2031166, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 2, "start": 2030166, "restart": 2031166, "push": 0.0, "fault": "sensor 41", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 2, "start": 2030166, "restart": 2031166, "push": 0.0, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 2, "start": 2030166, "restart": 2031166, "push": 0.4, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 2, "start": 2030166, "restart": 2031166, "push": 0.4, "fault": "sensor 41", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00184", "sample": 2, "start": 2030166, "restart": 2031166, "push": 0.4, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00186", "sample": 2, "start": 2030167, "restart": 2031167, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00186", "sample": 2, "start": 2030167, "restart": 2031167, "push": 0.0, "fault": "sensor 11", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00186", "sample": 2, "start": 2030167, "restart": 2031167, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00186", "sample": 2, "start": 2030167, "restart": 2031167, "push": -0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00186", "sample": 2, "start": 2030167, "restart": 2031167, "push": -0.4, "fault": "sensor 11", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00186", "sample": 2, "start": 2030167, "restart": 2031167, "push": -0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 2, "start": 2030168, "restart": 2031168, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 2, "start": 2030168, "restart": 2031168, "push": 0.0, "fault": "sensor 26", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 2, "start": 2030168, "restart": 2031168, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 2, "start": 2030168, "restart": 2031168, "push": 0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 2, "start": 2030168, "restart": 2031168, "push": 0.4, "fault": "sensor 26", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00190", "sample": 2, "start": 2030168, "restart": 2031168, "push": 0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 2, "start": 2030169, "restart": 2031169, "push": 0.0, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 2, "start": 2030169, "restart": 2031169, "push": 0.0, "fault": "sensor 15", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 2, "start": 2030169, "restart": 2031169, "push": 0.0, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 2, "start": 2030169, "restart": 2031169, "push": -0.4, "fault": "motor 10", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 2, "start": 2030169, "restart": 2031169, "push": -0.4, "fault": "sensor 15", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00191", "sample": 2, "start": 2030169, "restart": 2031169, "push": -0.4, "fault": "healthy", "port": 10, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 2, "start": 2030170, "restart": 2031170, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 2, "start": 2030170, "restart": 2031170, "push": 0.0, "fault": "sensor 12", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 2, "start": 2030170, "restart": 2031170, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 2, "start": 2030170, "restart": 2031170, "push": 0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 2, "start": 2030170, "restart": 2031170, "push": 0.4, "fault": "sensor 12", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00193", "sample": 2, "start": 2030170, "restart": 2031170, "push": 0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 2, "start": 2030171, "restart": 2031171, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 2, "start": 2030171, "restart": 2031171, "push": 0.0, "fault": "sensor 23", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 2, "start": 2030171, "restart": 2031171, "push": 0.0, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 2, "start": 2030171, "restart": 2031171, "push": 0.4, "fault": "motor 11", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 2, "start": 2030171, "restart": 2031171, "push": 0.4, "fault": "sensor 23", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00199", "sample": 2, "start": 2030171, "restart": 2031171, "push": 0.4, "fault": "healthy", "port": 11, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 2, "start": 2030172, "restart": 2031172, "push": 0.0, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 2, "start": 2030172, "restart": 2031172, "push": 0.0, "fault": "sensor 32", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 2, "start": 2030172, "restart": 2031172, "push": 0.0, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 2, "start": 2030172, "restart": 2031172, "push": -0.4, "fault": "motor 0", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 2, "start": 2030172, "restart": 2031172, "push": -0.4, "fault": "sensor 32", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00209", "sample": 2, "start": 2030172, "restart": 2031172, "push": -0.4, "fault": "healthy", "port": 0, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 2, "start": 2030173, "restart": 2031173, "push": 0.0, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 2, "start": 2030173, "restart": 2031173, "push": 0.0, "fault": "sensor 28", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 2, "start": 2030173, "restart": 2031173, "push": 0.0, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 2, "start": 2030173, "restart": 2031173, "push": 0.4, "fault": "motor 8", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 2, "start": 2030173, "restart": 2031173, "push": 0.4, "fault": "sensor 28", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00211", "sample": 2, "start": 2030173, "restart": 2031173, "push": 0.4, "fault": "healthy", "port": 8, "coupled": false}
+{"item_id": "surgery-hw-s32106-00212", "sample": 2, "start": 2030174, "restart": 2031174, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00212", "sample": 2, "start": 2030174, "restart": 2031174, "push": 0.0, "fault": "sensor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00212", "sample": 2, "start": 2030174, "restart": 2031174, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00212", "sample": 2, "start": 2030174, "restart": 2031174, "push": 0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00212", "sample": 2, "start": 2030174, "restart": 2031174, "push": 0.4, "fault": "sensor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00212", "sample": 2, "start": 2030174, "restart": 2031174, "push": 0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 2, "start": 2030175, "restart": 2031175, "push": 0.0, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 2, "start": 2030175, "restart": 2031175, "push": 0.0, "fault": "sensor 21", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 2, "start": 2030175, "restart": 2031175, "push": 0.0, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 2, "start": 2030175, "restart": 2031175, "push": 0.4, "fault": "motor 6", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 2, "start": 2030175, "restart": 2031175, "push": 0.4, "fault": "sensor 21", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00213", "sample": 2, "start": 2030175, "restart": 2031175, "push": 0.4, "fault": "healthy", "port": 6, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 2, "start": 2030176, "restart": 2031176, "push": 0.0, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 2, "start": 2030176, "restart": 2031176, "push": 0.0, "fault": "sensor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 2, "start": 2030176, "restart": 2031176, "push": 0.0, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 2, "start": 2030176, "restart": 2031176, "push": 0.4, "fault": "motor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 2, "start": 2030176, "restart": 2031176, "push": 0.4, "fault": "sensor 4", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00216", "sample": 2, "start": 2030176, "restart": 2031176, "push": 0.4, "fault": "healthy", "port": 4, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 2, "start": 2030177, "restart": 2031177, "push": 0.0, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 2, "start": 2030177, "restart": 2031177, "push": 0.0, "fault": "sensor 45", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 2, "start": 2030177, "restart": 2031177, "push": 0.0, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 2, "start": 2030177, "restart": 2031177, "push": 0.4, "fault": "motor 9", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 2, "start": 2030177, "restart": 2031177, "push": 0.4, "fault": "sensor 45", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00221", "sample": 2, "start": 2030177, "restart": 2031177, "push": 0.4, "fault": "healthy", "port": 9, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 2, "start": 2030178, "restart": 2031178, "push": 0.0, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 2, "start": 2030178, "restart": 2031178, "push": 0.0, "fault": "sensor 40", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 2, "start": 2030178, "restart": 2031178, "push": 0.0, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 2, "start": 2030178, "restart": 2031178, "push": -0.4, "fault": "motor 2", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 2, "start": 2030178, "restart": 2031178, "push": -0.4, "fault": "sensor 40", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00224", "sample": 2, "start": 2030178, "restart": 2031178, "push": -0.4, "fault": "healthy", "port": 2, "coupled": false}
+{"item_id": "surgery-hw-s32106-00226", "sample": 2, "start": 2030179, "restart": 2031179, "push": 0.0, "fault": "motor 11", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00226", "sample": 2, "start": 2030179, "restart": 2031179, "push": 0.0, "fault": "sensor 31", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00226", "sample": 2, "start": 2030179, "restart": 2031179, "push": 0.0, "fault": "healthy", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00226", "sample": 2, "start": 2030179, "restart": 2031179, "push": -0.4, "fault": "motor 11", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00226", "sample": 2, "start": 2030179, "restart": 2031179, "push": -0.4, "fault": "sensor 31", "port": 11, "coupled": true}
+{"item_id": "surgery-hw-s32106-00226", "sample": 2, "start": 2030179, "restart": 2031179, "push": -0.4, "fault": "healthy", "port": 11, "coupled": true}

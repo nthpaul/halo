@@ -1,0 +1,145 @@
+{
+  "base": {
+    "attempts": 3357,
+    "correct": 3253,
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "per_seed": [
+      {
+        "correct": 1084,
+        "mean_tokens": 262.48078641644327,
+        "seed": 0,
+        "truncated": 0
+      },
+      {
+        "correct": 1087,
+        "mean_tokens": 259.1644325290438,
+        "seed": 1,
+        "truncated": 0
+      },
+      {
+        "correct": 1082,
+        "mean_tokens": 263.8918677390527,
+        "seed": 2,
+        "truncated": 0
+      }
+    ],
+    "rate": 0.9690199582960977,
+    "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c"
+  },
+  "cases": 1119,
+  "initial_and_followup": {
+    "base": {
+      "attempts": 3957,
+      "correct": 3835
+    },
+    "trained": {
+      "attempts": 3957,
+      "correct": 3778
+    }
+  },
+  "paired": {
+    "delta": -0.01221328567173071,
+    "interval_95": [
+      -0.018468871015787904,
+      -0.005957700327673518
+    ],
+    "problems_down": 44,
+    "problems_tied": 1065,
+    "problems_up": 10
+  },
+  "sha256": "69700247c8689b8f265595dc27116e644ec9e1318c733dc1597e3a5659cfefc5",
+  "source": {
+    "distinct_prompts": 1319,
+    "duplicates": [],
+    "followup": 1119,
+    "followup_sha256": "69700247c8689b8f265595dc27116e644ec9e1318c733dc1597e3a5659cfefc5",
+    "overlap": 0,
+    "pages": [
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=0&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=100&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=200&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=300&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=400&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=500&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=600&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=700&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=800&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=900&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=1000&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=1100&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=1200&length=100"
+      },
+      {
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "url": "https://datasets-server.huggingface.co/rows?dataset=openai/gsm8k&config=main&split=test&offset=1300&length=100"
+      }
+    ],
+    "prefix": 200,
+    "prefix_sha256": "e5681ffe70b3dbafaaac8061808a61cf48ec9b81348e9f78fdc1583f4f773500"
+  },
+  "trained": {
+    "attempts": 3357,
+    "correct": 3212,
+    "model": "nthpaul/Inkling-2-Mini-Rewire",
+    "per_seed": [
+      {
+        "correct": 1073,
+        "mean_tokens": 256.9562109025916,
+        "seed": 0,
+        "truncated": 0
+      },
+      {
+        "correct": 1072,
+        "mean_tokens": 255.8159070598749,
+        "seed": 1,
+        "truncated": 0
+      },
+      {
+        "correct": 1067,
+        "mean_tokens": 247.9034852546917,
+        "seed": 2,
+        "truncated": 0
+      }
+    ],
+    "rate": 0.956806672624367,
+    "revision": "c7e084b875ed163b98ead3110ed39b45c7e2b98f"
+  }
+}

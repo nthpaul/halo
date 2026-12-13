@@ -1,0 +1,1022 @@
+{
+  "both_0.0": {
+    "confirm": {
+      "action_ci95": [
+        0.9543037087549504,
+        0.9985274442666578
+      ],
+      "actions": 119,
+      "calls": 119,
+      "correct": 110,
+      "correct_ci95": [
+        0.8533776783593434,
+        0.9541063496250703
+      ],
+      "falls": 7,
+      "gained": 68,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 180.0,
+      "prevented": 52,
+      "walks": 104,
+      "wrong": 9
+    },
+    "edge": {
+      "action_ci95": [
+        0.9543037087549504,
+        0.9985274442666578
+      ],
+      "actions": 119,
+      "calls": 119,
+      "correct": 119,
+      "correct_ci95": [
+        0.9543037087549504,
+        0.9985274442666578
+      ],
+      "falls": 3,
+      "gained": 76,
+      "induced": 1,
+      "lost": 1,
+      "median_delay_ms": 120.0,
+      "prevented": 57,
+      "walks": 112,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 98,
+      "correct_ci95": [
+        0.7379908648282967,
+        0.8756969964398578
+      ],
+      "falls": 14,
+      "gained": 69,
+      "induced": 4,
+      "lost": 7,
+      "median_delay_ms": 80.0,
+      "prevented": 49,
+      "walks": 99,
+      "wrong": 22
+    },
+    "n": 120,
+    "unchanged_falls": 59,
+    "unchanged_walks": 37
+  },
+  "both_0.01": {
+    "confirm": {
+      "action_ci95": [
+        0.9543037087549504,
+        0.9985274442666578
+      ],
+      "actions": 119,
+      "calls": 119,
+      "correct": 110,
+      "correct_ci95": [
+        0.8533776783593434,
+        0.9541063496250703
+      ],
+      "falls": 7,
+      "gained": 68,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 180.0,
+      "prevented": 52,
+      "walks": 104,
+      "wrong": 9
+    },
+    "edge": {
+      "action_ci95": [
+        0.9543037087549504,
+        0.9985274442666578
+      ],
+      "actions": 119,
+      "calls": 119,
+      "correct": 119,
+      "correct_ci95": [
+        0.9543037087549504,
+        0.9985274442666578
+      ],
+      "falls": 3,
+      "gained": 70,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 160.0,
+      "prevented": 56,
+      "walks": 106,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 98,
+      "correct_ci95": [
+        0.7379908648282967,
+        0.8756969964398578
+      ],
+      "falls": 15,
+      "gained": 69,
+      "induced": 5,
+      "lost": 8,
+      "median_delay_ms": 80.0,
+      "prevented": 49,
+      "walks": 98,
+      "wrong": 22
+    },
+    "n": 120,
+    "unchanged_falls": 59,
+    "unchanged_walks": 37
+  },
+  "both_0.05": {
+    "confirm": {
+      "action_ci95": [
+        0.9543037087549504,
+        0.9985274442666578
+      ],
+      "actions": 119,
+      "calls": 119,
+      "correct": 112,
+      "correct_ci95": [
+        0.8739486959646967,
+        0.9658346931390938
+      ],
+      "falls": 6,
+      "gained": 70,
+      "induced": 1,
+      "lost": 2,
+      "median_delay_ms": 180.0,
+      "prevented": 54,
+      "walks": 105,
+      "wrong": 7
+    },
+    "edge": {
+      "action_ci95": [
+        0.8739486959646967,
+        0.9658346931390938
+      ],
+      "actions": 112,
+      "calls": 112,
+      "correct": 112,
+      "correct_ci95": [
+        0.8739486959646967,
+        0.9658346931390938
+      ],
+      "falls": 12,
+      "gained": 56,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": 530.0,
+      "prevented": 47,
+      "walks": 93,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 100,
+      "correct_ci95": [
+        0.7565471860673771,
+        0.8894400363201539
+      ],
+      "falls": 13,
+      "gained": 70,
+      "induced": 4,
+      "lost": 6,
+      "median_delay_ms": 80.0,
+      "prevented": 50,
+      "walks": 101,
+      "wrong": 20
+    },
+    "n": 120,
+    "unchanged_falls": 59,
+    "unchanged_walks": 37
+  },
+  "bump_0.0": {
+    "confirm": {
+      "action_ci95": [
+        0.2629043836856451,
+        0.4302516856802777
+      ],
+      "actions": 41,
+      "calls": 41,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 1,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 117,
+      "wrong": 41
+    },
+    "edge": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "actions": 0,
+      "calls": 0,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 1,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 117,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.4281358041299209,
+        0.6041635569894558
+      ],
+      "actions": 62,
+      "calls": 62,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 7,
+      "gained": 0,
+      "induced": 6,
+      "lost": 6,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 111,
+      "wrong": 62
+    },
+    "n": 120,
+    "unchanged_falls": 1,
+    "unchanged_walks": 117
+  },
+  "bump_0.01": {
+    "confirm": {
+      "action_ci95": [
+        0.2629043836856451,
+        0.4302516856802777
+      ],
+      "actions": 41,
+      "calls": 41,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 1,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 117,
+      "wrong": 41
+    },
+    "edge": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "actions": 0,
+      "calls": 0,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 1,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 117,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.42002539783666054,
+        0.5961242827230276
+      ],
+      "actions": 61,
+      "calls": 61,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 6,
+      "gained": 0,
+      "induced": 5,
+      "lost": 6,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 111,
+      "wrong": 61
+    },
+    "n": 120,
+    "unchanged_falls": 1,
+    "unchanged_walks": 117
+  },
+  "bump_0.05": {
+    "confirm": {
+      "action_ci95": [
+        0.27051899590285405,
+        0.4387867540227571
+      ],
+      "actions": 42,
+      "calls": 42,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 1,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 117,
+      "wrong": 42
+    },
+    "edge": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "actions": 0,
+      "calls": 0,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 1,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 117,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.4038757172769723,
+        0.5799746021633394
+      ],
+      "actions": 59,
+      "calls": 59,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 6,
+      "gained": 0,
+      "induced": 5,
+      "lost": 4,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 113,
+      "wrong": 59
+    },
+    "n": 120,
+    "unchanged_falls": 1,
+    "unchanged_walks": 117
+  },
+  "healthy_0.0": {
+    "confirm": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "actions": 0,
+      "calls": 0,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 120,
+      "wrong": 0
+    },
+    "edge": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "actions": 0,
+      "calls": 0,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 120,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "actions": 0,
+      "calls": 0,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 120,
+      "wrong": 0
+    },
+    "n": 120,
+    "unchanged_falls": 0,
+    "unchanged_walks": 120
+  },
+  "healthy_0.01": {
+    "confirm": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "actions": 0,
+      "calls": 0,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 120,
+      "wrong": 0
+    },
+    "edge": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "actions": 0,
+      "calls": 0,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 120,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "actions": 0,
+      "calls": 0,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 120,
+      "wrong": 0
+    },
+    "n": 120,
+    "unchanged_falls": 0,
+    "unchanged_walks": 120
+  },
+  "healthy_0.05": {
+    "confirm": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "actions": 0,
+      "calls": 0,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 120,
+      "wrong": 0
+    },
+    "edge": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "actions": 0,
+      "calls": 0,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 120,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "actions": 0,
+      "calls": 0,
+      "correct": 0,
+      "correct_ci95": [
+        0.0,
+        0.031019166418703486
+      ],
+      "falls": 0,
+      "gained": 0,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": null,
+      "prevented": 0,
+      "walks": 120,
+      "wrong": 0
+    },
+    "n": 120,
+    "unchanged_falls": 0,
+    "unchanged_walks": 120
+  },
+  "motor_0.0": {
+    "confirm": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 120,
+      "correct_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "falls": 0,
+      "gained": 54,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 180.0,
+      "prevented": 46,
+      "walks": 116,
+      "wrong": 0
+    },
+    "edge": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 120,
+      "correct_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "falls": 0,
+      "gained": 55,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": 120.0,
+      "prevented": 46,
+      "walks": 118,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 120,
+      "correct_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "falls": 0,
+      "gained": 57,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": 80.0,
+      "prevented": 46,
+      "walks": 120,
+      "wrong": 0
+    },
+    "n": 120,
+    "unchanged_falls": 46,
+    "unchanged_walks": 63
+  },
+  "motor_0.01": {
+    "confirm": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 120,
+      "correct_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "falls": 0,
+      "gained": 54,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 180.0,
+      "prevented": 46,
+      "walks": 116,
+      "wrong": 0
+    },
+    "edge": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 120,
+      "correct_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "falls": 0,
+      "gained": 54,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": 200.0,
+      "prevented": 46,
+      "walks": 117,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 120,
+      "correct_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "falls": 0,
+      "gained": 57,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": 80.0,
+      "prevented": 46,
+      "walks": 120,
+      "wrong": 0
+    },
+    "n": 120,
+    "unchanged_falls": 46,
+    "unchanged_walks": 63
+  },
+  "motor_0.05": {
+    "confirm": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 120,
+      "correct_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "falls": 0,
+      "gained": 54,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 190.0,
+      "prevented": 46,
+      "walks": 116,
+      "wrong": 0
+    },
+    "edge": {
+      "action_ci95": [
+        0.843291530273291,
+        0.9480428171514346
+      ],
+      "actions": 109,
+      "calls": 109,
+      "correct": 109,
+      "correct_ci95": [
+        0.843291530273291,
+        0.9480428171514346
+      ],
+      "falls": 8,
+      "gained": 44,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 540.0,
+      "prevented": 38,
+      "walks": 106,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 120,
+      "correct_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "falls": 0,
+      "gained": 57,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": 80.0,
+      "prevented": 46,
+      "walks": 120,
+      "wrong": 0
+    },
+    "n": 120,
+    "unchanged_falls": 46,
+    "unchanged_walks": 63
+  },
+  "synchronized_0.0": {
+    "confirm": {
+      "action_ci95": [
+        0.9412640370278411,
+        0.9954174354340789
+      ],
+      "actions": 118,
+      "calls": 118,
+      "correct": 117,
+      "correct_ci95": [
+        0.9290699666721339,
+        0.9914618252300977
+      ],
+      "falls": 8,
+      "gained": 71,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 180.0,
+      "prevented": 62,
+      "walks": 103,
+      "wrong": 1
+    },
+    "edge": {
+      "action_ci95": [
+        0.9543037087549504,
+        0.9985274442666578
+      ],
+      "actions": 119,
+      "calls": 119,
+      "correct": 119,
+      "correct_ci95": [
+        0.9543037087549504,
+        0.9985274442666578
+      ],
+      "falls": 4,
+      "gained": 79,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 100.0,
+      "prevented": 66,
+      "walks": 111,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 117,
+      "correct_ci95": [
+        0.9290699666721339,
+        0.9914618252300977
+      ],
+      "falls": 5,
+      "gained": 79,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 80.0,
+      "prevented": 65,
+      "walks": 111,
+      "wrong": 3
+    },
+    "n": 120,
+    "unchanged_falls": 70,
+    "unchanged_walks": 33
+  },
+  "synchronized_0.01": {
+    "confirm": {
+      "action_ci95": [
+        0.9412640370278411,
+        0.9954174354340789
+      ],
+      "actions": 118,
+      "calls": 118,
+      "correct": 117,
+      "correct_ci95": [
+        0.9290699666721339,
+        0.9914618252300977
+      ],
+      "falls": 8,
+      "gained": 71,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 180.0,
+      "prevented": 62,
+      "walks": 103,
+      "wrong": 1
+    },
+    "edge": {
+      "action_ci95": [
+        0.9543037087549504,
+        0.9985274442666578
+      ],
+      "actions": 119,
+      "calls": 119,
+      "correct": 119,
+      "correct_ci95": [
+        0.9543037087549504,
+        0.9985274442666578
+      ],
+      "falls": 7,
+      "gained": 76,
+      "induced": 0,
+      "lost": 0,
+      "median_delay_ms": 180.0,
+      "prevented": 63,
+      "walks": 109,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 117,
+      "correct_ci95": [
+        0.9290699666721339,
+        0.9914618252300977
+      ],
+      "falls": 5,
+      "gained": 79,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 80.0,
+      "prevented": 65,
+      "walks": 111,
+      "wrong": 3
+    },
+    "n": 120,
+    "unchanged_falls": 70,
+    "unchanged_walks": 33
+  },
+  "synchronized_0.05": {
+    "confirm": {
+      "action_ci95": [
+        0.9412640370278411,
+        0.9954174354340789
+      ],
+      "actions": 118,
+      "calls": 118,
+      "correct": 118,
+      "correct_ci95": [
+        0.9412640370278411,
+        0.9954174354340789
+      ],
+      "falls": 7,
+      "gained": 71,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 180.0,
+      "prevented": 63,
+      "walks": 103,
+      "wrong": 0
+    },
+    "edge": {
+      "action_ci95": [
+        0.8739486959646967,
+        0.9658346931390938
+      ],
+      "actions": 112,
+      "calls": 112,
+      "correct": 112,
+      "correct_ci95": [
+        0.8739486959646967,
+        0.9658346931390938
+      ],
+      "falls": 20,
+      "gained": 53,
+      "induced": 0,
+      "lost": 1,
+      "median_delay_ms": 440.0,
+      "prevented": 50,
+      "walks": 85,
+      "wrong": 0
+    },
+    "immediate": {
+      "action_ci95": [
+        0.9689808335812966,
+        1.0
+      ],
+      "actions": 120,
+      "calls": 120,
+      "correct": 117,
+      "correct_ci95": [
+        0.9290699666721339,
+        0.9914618252300977
+      ],
+      "falls": 6,
+      "gained": 79,
+      "induced": 1,
+      "lost": 1,
+      "median_delay_ms": 80.0,
+      "prevented": 65,
+      "walks": 111,
+      "wrong": 3
+    },
+    "n": 120,
+    "unchanged_falls": 70,
+    "unchanged_walks": 33
+  }
+}

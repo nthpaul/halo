@@ -1,0 +1,23 @@
+[
+  {
+    "item_seed": 32103,
+    "min_score": 0.9999999999991732,
+    "n": 60,
+    "passed": 60,
+    "variant": "standard"
+  },
+  {
+    "item_seed": 32103,
+    "min_score": 0.9999999999991732,
+    "n": 60,
+    "passed": 60,
+    "variant": "notes"
+  },
+  {
+    "item_seed": 32104,
+    "min_score": 0.9999999999984294,
+    "n": 60,
+    "passed": 60,
+    "variant": "standard"
+  }
+]

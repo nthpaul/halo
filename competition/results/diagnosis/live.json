@@ -1,0 +1,71 @@
+{
+  "cases": 72,
+  "delays": [
+    {
+      "after_alert_ms": 340,
+      "extra_ms": 0,
+      "known": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 8,
+        "restored": 13,
+        "walks": 71
+      },
+      "rule": {
+        "falls": 1,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 7,
+        "restored": 12,
+        "walks": 70
+      }
+    },
+    {
+      "after_alert_ms": 440,
+      "extra_ms": 100,
+      "known": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 8,
+        "restored": 12,
+        "walks": 70
+      },
+      "rule": {
+        "falls": 1,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 7,
+        "restored": 11,
+        "walks": 69
+      }
+    },
+    {
+      "after_alert_ms": 640,
+      "extra_ms": 300,
+      "known": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 8,
+        "restored": 8,
+        "walks": 66
+      },
+      "rule": {
+        "falls": 1,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 7,
+        "restored": 7,
+        "walks": 65
+      }
+    }
+  ],
+  "example": "256071bb6b91e0a3",
+  "observed_ms": 320,
+  "unchanged": {
+    "falls": 8,
+    "walks": 58
+  }
+}

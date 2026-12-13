@@ -1,0 +1,79 @@
+{
+  "lookup": {
+    "answers": 96,
+    "errors": 7,
+    "formats": {
+      "notes": {
+        "answers": 32,
+        "errors": 4,
+        "mean_completion_tokens": 2030.4375,
+        "mean_score": 0.8749999999998238,
+        "pass_rate": 0.875,
+        "passed": 28,
+        "truncated": 0
+      },
+      "shuffled": {
+        "answers": 32,
+        "errors": 1,
+        "mean_completion_tokens": 2029.125,
+        "mean_score": 0.9687499999998092,
+        "pass_rate": 0.96875,
+        "passed": 31,
+        "truncated": 0
+      },
+      "standard": {
+        "answers": 32,
+        "errors": 2,
+        "mean_completion_tokens": 2031.96875,
+        "mean_score": 0.906249999999817,
+        "pass_rate": 0.90625,
+        "passed": 29,
+        "truncated": 0
+      }
+    },
+    "mean_completion_tokens": 2030.5104166666667,
+    "mean_score": 0.9166666666664834,
+    "pass_rate": 0.9166666666666666,
+    "passed": 88,
+    "truncated": 0
+  },
+  "selected": "lookup",
+  "table": {
+    "answers": 96,
+    "errors": 37,
+    "formats": {
+      "notes": {
+        "answers": 32,
+        "errors": 27,
+        "mean_completion_tokens": 1959.46875,
+        "mean_score": 2.4176431261946566e-26,
+        "pass_rate": 0.0,
+        "passed": 0,
+        "truncated": 1
+      },
+      "shuffled": {
+        "answers": 32,
+        "errors": 4,
+        "mean_completion_tokens": 1909.40625,
+        "mean_score": 5.6762882129433755e-30,
+        "pass_rate": 0.0,
+        "passed": 0,
+        "truncated": 0
+      },
+      "standard": {
+        "answers": 32,
+        "errors": 6,
+        "mean_completion_tokens": 1900.78125,
+        "mean_score": 0.786695760482581,
+        "pass_rate": 0.78125,
+        "passed": 25,
+        "truncated": 0
+      }
+    },
+    "mean_completion_tokens": 1923.21875,
+    "mean_score": 0.26223192016086033,
+    "pass_rate": 0.2604166666666667,
+    "passed": 25,
+    "truncated": 1
+  }
+}

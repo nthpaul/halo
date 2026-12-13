@@ -1,0 +1,426 @@
+{
+  "all": {
+    "active": {
+      "accurate_action": 59,
+      "delay_ms_min_median_max": [
+        60.0,
+        160.0,
+        800.0
+      ],
+      "fell": 1,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 90,
+      "new_falls_vs_immediate": [
+        8003
+      ],
+      "prevented": 10,
+      "vetoes": [
+        8003
+      ],
+      "walked": 89,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": [
+        8003
+      ]
+    },
+    "immediate": {
+      "accurate_action": 60,
+      "delay_ms_min_median_max": [
+        60.0,
+        100.0,
+        700.0
+      ],
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 90,
+      "new_falls_vs_immediate": [],
+      "prevented": 11,
+      "vetoes": [],
+      "walked": 90,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    },
+    "passive": {
+      "accurate_action": 57,
+      "delay_ms_min_median_max": [
+        60.0,
+        160.0,
+        800.0
+      ],
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 90,
+      "new_falls_vs_immediate": [],
+      "prevented": 11,
+      "vetoes": [
+        7003,
+        8032,
+        8059
+      ],
+      "walked": 90,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    },
+    "unchanged": {
+      "accurate_action": 0,
+      "delay_ms_min_median_max": null,
+      "fell": 11,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 90,
+      "new_falls_vs_immediate": [
+        7005,
+        7006,
+        7013,
+        8000,
+        8003,
+        8006,
+        8009,
+        8020,
+        8038,
+        8054,
+        8055
+      ],
+      "prevented": 0,
+      "vetoes": [],
+      "walked": 73,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": [
+        7005,
+        7006,
+        7013,
+        8000,
+        8003,
+        8006,
+        8007,
+        8009,
+        8014,
+        8020,
+        8031,
+        8038,
+        8044,
+        8054,
+        8055,
+        8056,
+        8068
+      ]
+    },
+    "wait": {
+      "accurate_action": 60,
+      "delay_ms_min_median_max": [
+        60.0,
+        160.0,
+        800.0
+      ],
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 90,
+      "new_falls_vs_immediate": [],
+      "prevented": 11,
+      "vetoes": [],
+      "walked": 90,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    }
+  },
+  "dev_motor_max_abs_delta_to_live_rad": [
+    0.40491730340683135,
+    8007
+  ],
+  "healthy": {
+    "active": {
+      "accurate_action": 0,
+      "delay_ms_min_median_max": null,
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 0,
+      "vetoes": [],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    },
+    "immediate": {
+      "accurate_action": 0,
+      "delay_ms_min_median_max": null,
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 0,
+      "vetoes": [],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    },
+    "passive": {
+      "accurate_action": 0,
+      "delay_ms_min_median_max": null,
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 0,
+      "vetoes": [],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    },
+    "unchanged": {
+      "accurate_action": 0,
+      "delay_ms_min_median_max": null,
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 0,
+      "vetoes": [],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    },
+    "wait": {
+      "accurate_action": 0,
+      "delay_ms_min_median_max": null,
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 0,
+      "vetoes": [],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    }
+  },
+  "known_max_abs_delta_to_live_rad": [
+    0.1566362742509391,
+    881116
+  ],
+  "motor": {
+    "active": {
+      "accurate_action": 29,
+      "delay_ms_min_median_max": [
+        160.0,
+        180.0,
+        800.0
+      ],
+      "fell": 1,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [
+        8003
+      ],
+      "prevented": 10,
+      "vetoes": [
+        8003
+      ],
+      "walked": 29,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": [
+        8003
+      ]
+    },
+    "immediate": {
+      "accurate_action": 30,
+      "delay_ms_min_median_max": [
+        60.0,
+        80.0,
+        700.0
+      ],
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 11,
+      "vetoes": [],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    },
+    "passive": {
+      "accurate_action": 27,
+      "delay_ms_min_median_max": [
+        160.0,
+        160.0,
+        800.0
+      ],
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 11,
+      "vetoes": [
+        7003,
+        8032,
+        8059
+      ],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    },
+    "unchanged": {
+      "accurate_action": 0,
+      "delay_ms_min_median_max": null,
+      "fell": 11,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [
+        7005,
+        7006,
+        7013,
+        8000,
+        8003,
+        8006,
+        8009,
+        8020,
+        8038,
+        8054,
+        8055
+      ],
+      "prevented": 0,
+      "vetoes": [],
+      "walked": 13,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": [
+        7005,
+        7006,
+        7013,
+        8000,
+        8003,
+        8006,
+        8007,
+        8009,
+        8014,
+        8020,
+        8031,
+        8038,
+        8044,
+        8054,
+        8055,
+        8056,
+        8068
+      ]
+    },
+    "wait": {
+      "accurate_action": 30,
+      "delay_ms_min_median_max": [
+        160.0,
+        180.0,
+        800.0
+      ],
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 11,
+      "vetoes": [],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    }
+  },
+  "sensor": {
+    "active": {
+      "accurate_action": 30,
+      "delay_ms_min_median_max": [
+        60.0,
+        130.0,
+        360.0
+      ],
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 0,
+      "vetoes": [],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    },
+    "immediate": {
+      "accurate_action": 30,
+      "delay_ms_min_median_max": [
+        60.0,
+        130.0,
+        360.0
+      ],
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 0,
+      "vetoes": [],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    },
+    "passive": {
+      "accurate_action": 30,
+      "delay_ms_min_median_max": [
+        60.0,
+        130.0,
+        360.0
+      ],
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 0,
+      "vetoes": [],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    },
+    "unchanged": {
+      "accurate_action": 0,
+      "delay_ms_min_median_max": null,
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 0,
+      "vetoes": [],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    },
+    "wait": {
+      "accurate_action": 30,
+      "delay_ms_min_median_max": [
+        60.0,
+        130.0,
+        360.0
+      ],
+      "fell": 0,
+      "incomplete": 0,
+      "induced": 0,
+      "n": 30,
+      "new_falls_vs_immediate": [],
+      "prevented": 0,
+      "vetoes": [],
+      "walked": 30,
+      "walks_gained_vs_immediate": [],
+      "walks_lost_vs_immediate": []
+    }
+  }
+}

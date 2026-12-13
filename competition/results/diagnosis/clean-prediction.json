@@ -1,0 +1,172 @@
+{
+  "by_kind": {
+    "healthy": {
+      "diagnoses": {
+        "false_alarm": 1,
+        "quiet": 239
+      },
+      "exact": 239,
+      "known": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 240
+      },
+      "monitor": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 240
+      },
+      "n": 240,
+      "unchanged": {
+        "falls": 0,
+        "walks": 240
+      }
+    },
+    "motor": {
+      "diagnoses": {
+        "late": 12,
+        "timely": 228
+      },
+      "exact": 240,
+      "known": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 87,
+        "restored": 110,
+        "walks": 240
+      },
+      "monitor": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 87,
+        "restored": 110,
+        "walks": 240
+      },
+      "n": 240,
+      "unchanged": {
+        "falls": 87,
+        "walks": 130
+      }
+    },
+    "sensor": {
+      "diagnoses": {
+        "late": 4,
+        "timely": 236
+      },
+      "exact": 240,
+      "known": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 240
+      },
+      "monitor": {
+        "falls": 0,
+        "lost": 0,
+        "new_falls": 0,
+        "prevented": 0,
+        "restored": 0,
+        "walks": 240
+      },
+      "n": 240,
+      "unchanged": {
+        "falls": 0,
+        "walks": 240
+      }
+    }
+  },
+  "ci95": {
+    "exact_rate": [
+      0.9921751346091384,
+      0.9997547849201865
+    ],
+    "fall_rate_change": [
+      -0.13055555555555556,
+      -0.1111111111111111
+    ],
+    "healthy_false_alarm_rate": [
+      0.0007358980250827041,
+      0.023220072583629788
+    ],
+    "walk_rate_change": [
+      0.14305555555555555,
+      0.1625
+    ]
+  },
+  "delay_ms": {
+    "exact_actions": {
+      "max": 820.0,
+      "median": 100.0,
+      "min": 60.0,
+      "n": 480,
+      "p25": 60.0,
+      "p75": 180.0,
+      "p90": 260.0
+    },
+    "exact_calls": {
+      "max": 800.0,
+      "median": 80.0,
+      "min": 40.0,
+      "n": 480,
+      "p25": 40.0,
+      "p75": 160.0,
+      "p90": 240.0
+    },
+    "post_exposure_actions": {
+      "max": 820.0,
+      "median": 100.0,
+      "min": 60.0,
+      "n": 480,
+      "p25": 60.0,
+      "p75": 180.0,
+      "p90": 260.0
+    },
+    "post_exposure_calls": {
+      "max": 800.0,
+      "median": 80.0,
+      "min": 40.0,
+      "n": 480,
+      "p25": 40.0,
+      "p75": 160.0,
+      "p90": 240.0
+    }
+  },
+  "diagnoses": {
+    "false_alarm": 1,
+    "late": 16,
+    "quiet": 239,
+    "timely": 464
+  },
+  "exact": 719,
+  "known": {
+    "falls": 0,
+    "lost": 0,
+    "new_falls": 0,
+    "prevented": 87,
+    "restored": 110,
+    "walks": 720
+  },
+  "monitor": {
+    "falls": 0,
+    "lost": 0,
+    "new_falls": 0,
+    "prevented": 87,
+    "restored": 110,
+    "walks": 720
+  },
+  "n": 720,
+  "unchanged": {
+    "falls": 87,
+    "walks": 610
+  }
+}

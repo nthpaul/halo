@@ -1,0 +1,83 @@
+{
+  "base_sha": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "files": {
+    "chat_template.jinja": [
+      "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+      "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
+    ],
+    "special_tokens_map.json": [
+      "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0",
+      "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0"
+    ],
+    "tiktoken/tokenizer.model": [
+      "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8",
+      "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8"
+    ],
+    "tokenizer.json": [
+      "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6"
+    ],
+    "tokenizer_config.json": [
+      "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636",
+      "0ec7afff08a89d4bba60785d895811bb2687eaa57e3e79afb97076f773129546"
+    ]
+  },
+  "model_sha": "c7e084b875ed163b98ead3110ed39b45c7e2b98f",
+  "sets": {
+    "diagnosis": {
+      "ids_sha256": "c925abfcc860cf88697bcf170d683b83ae31c5279265fdd4c451919c028d7219",
+      "max_tokens": 543,
+      "questions": 72,
+      "text_sha256": "2c549f587e2edd35098d6747ed4c718d4edd1cc8cf127a7fd0b73f59c573cb3f"
+    },
+    "example": {
+      "ids_sha256": "339beae65447f801ca9dc6e5465fd3cb88acb3461871ee27300bb151d1043546",
+      "max_tokens": 6508,
+      "questions": 60,
+      "text_sha256": "61241616ac95dec7d16a768a391d87193fc4ca52c47d3fda063c486da5c29713"
+    },
+    "fresh-example": {
+      "ids_sha256": "d133307f3c9472d1ea414b6d82baa8096d87688992e3065bca42eb706208e427",
+      "max_tokens": 6513,
+      "questions": 60,
+      "text_sha256": "f2be013f81e9848816ada63b0a9364fdd0748d0856d05657ba1e3858157de397"
+    },
+    "fresh-standard": {
+      "ids_sha256": "1ac8dd3208470522ba80056b937590e3dfd90555b8abc5f0708d34794d6baad4",
+      "max_tokens": 2827,
+      "questions": 60,
+      "text_sha256": "82f40361a57604b1f8dbef03335deca6264c1ea238695ba7962f8259a546faa5"
+    },
+    "math": {
+      "ids_sha256": "b48b4cf7becb9c748255cbec7c765e9329c803b8eaa3a658d882abc10f4d4ce1",
+      "max_tokens": 179,
+      "questions": 200,
+      "text_sha256": "330b79e6d71cd95791a62132166f3ea6e413fa2ced0016c451e2ecdcac5f4ee3"
+    },
+    "notes": {
+      "ids_sha256": "8243a9a87999d976e57a5b6ed27143e095509246df08917dbc689fe13e228abf",
+      "max_tokens": 2921,
+      "questions": 60,
+      "text_sha256": "c63a97889f8e4c46b6f0ce444f31b5e24840fa17bab28083cd04f0629215923b"
+    },
+    "science": {
+      "ids_sha256": "62326f5120d909a1b9b7bb0e180a34834d4aa2a988f22dc0f3b1e1e02c7b2709",
+      "max_tokens": 179,
+      "questions": 100,
+      "text_sha256": "6bc802e9a637476c7f3d5d0a19be9c847986a7e7f2801eb5400b9fa598198dda"
+    },
+    "standard": {
+      "ids_sha256": "beba5f695af40ad06846a0b44d42275f63991dcf2b3855a68a89592201008458",
+      "max_tokens": 2822,
+      "questions": 60,
+      "text_sha256": "4b62324b4cc47cf06728912a81afee9a5efe3982906c0a6b8ab0fd91f9390147"
+    },
+    "tools": {
+      "ids_sha256": "a0d55e54fb1f5d2e6c56f8b2af94d4c229a1a0bb2502e0064bee0cf81a839ba1",
+      "max_tokens": 152,
+      "questions": 60,
+      "text_sha256": "94cb5e0e10a33d4124b2fa9ae9fc1fd9b2b61afe051b6e1448c0bbcc1f377bc9"
+    }
+  },
+  "vocabulary_size": 200058
+}

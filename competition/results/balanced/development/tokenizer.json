@@ -1,0 +1,137 @@
+{
+  "base_sha": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+  "files": {
+    "chat_template.jinja": [
+      "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+      "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+      "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
+    ],
+    "special_tokens_map.json": [
+      "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0",
+      "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0",
+      "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0"
+    ],
+    "tiktoken/tokenizer.model": [
+      "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8",
+      "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8",
+      "f170372dd655728909228220d77cf6b8104a59f38a91262a7d2c4027906ec0d8"
+    ],
+    "tokenizer.json": [
+      "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+      "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6"
+    ],
+    "tokenizer_config.json": [
+      "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636",
+      "0ec7afff08a89d4bba60785d895811bb2687eaa57e3e79afb97076f773129546",
+      "79599819c145d8c2d24227e5b0da22b866f3de2d73b96365241da3fd71acafab"
+    ]
+  },
+  "model_sha": "9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb",
+  "sets": {
+    "dev-notes": {
+      "ids_sha256": "e48d9ae39d4c4e37fcb9f3c579558e486438411949df565a07f42c3055debcb7",
+      "max_tokens": 2923,
+      "questions": 32,
+      "text_sha256": "868f97a421012474e07c1e479259553a63a9d9bb42a5f4b0c4527abd857b6a6e"
+    },
+    "dev-shuffled": {
+      "ids_sha256": "fb6f40de4514f6de6564cd437c69c8fef2d6d761549421bec59196d335a440ab",
+      "max_tokens": 2824,
+      "questions": 32,
+      "text_sha256": "66b21ca536b5f6728a0b3ffc1e36b068f24038abf39926a3b316a7a889a9468f"
+    },
+    "dev-standard": {
+      "ids_sha256": "960c9d4cdc2d86a9588db673797f517d149c3e7881d392b6b9ce9edb2875e216",
+      "max_tokens": 2824,
+      "questions": 32,
+      "text_sha256": "9e023b6b9e632e4e346d772f76dccc9856f7d7e0700c0925b5fc5e2bc601f87a"
+    },
+    "format-sentences": {
+      "ids_sha256": "64b7a4451045babedb7b003653a3bd6bb713a274019bebe6d934c8b5208986e9",
+      "max_tokens": 2922,
+      "questions": 60,
+      "text_sha256": "d274e6673a6a003f20b227ab9abde1f65233793beb4d963cf31c4f7ee74d95c2"
+    },
+    "format-sentences_reversed": {
+      "ids_sha256": "4f76c4169deeb8fb35d86be20af4461b79b170cd5e01e649052c4679ac5769c3",
+      "max_tokens": 2922,
+      "questions": 60,
+      "text_sha256": "9fd253998e5a03203645388d29fa5c6723a39f5bbd3d8b5a9e36d94f19176cb4"
+    },
+    "format-table": {
+      "ids_sha256": "fa1c81688f6c92e6090ec97c539d6bca29a329dfd33ad540d9dca69075997b7f",
+      "max_tokens": 2823,
+      "questions": 60,
+      "text_sha256": "6c278fb3ba06472fb5d7c943aa426e2f33ace6572241e69cb61580fadc0d2831"
+    },
+    "format-table_reversed": {
+      "ids_sha256": "972d4604f8a2902fdfd01fc36913f54cf9abf2c775e661635b7d4008b2159ecc",
+      "max_tokens": 2823,
+      "questions": 60,
+      "text_sha256": "8ee984fcc1943670466437c8b9334b6ab35a24af32dd08d622e3df63ecd1cc05"
+    },
+    "instructions/result/instructions": {
+      "ids_sha256": "42b2a63bd6d598207b79da724b5d1e751b60ae430d45aa1ff43b1f233f1f0058",
+      "max_tokens": 388,
+      "questions": 541,
+      "text_sha256": "7e3fb883641627c65781171d1fd7b9779ddb14c55a0144115d13daa84bb44403"
+    },
+    "math/math": {
+      "ids_sha256": "088dcb21dbe7c45024219fca58295be5f721c1e315bf70615d99523afee4e385",
+      "max_tokens": 224,
+      "questions": 1119,
+      "text_sha256": "2be78298b869418b1034e4b076c31e792ed0d9783eab33a9d73117173be9f823"
+    },
+    "mixed": {
+      "ids_sha256": "383362e51050ebf19b4f71671e4cb88362e1d8867a6f58ecd24d17c4c20b98db",
+      "max_tokens": 2921,
+      "questions": 60,
+      "text_sha256": "968d215d1fedc37ab86d375b3b706fa25bd95b7c1fe86203e32656e1802d02e5"
+    },
+    "name-codes": {
+      "ids_sha256": "f76dc2d9af22323c1fea7e06097ddc30b2bf2fc45b68104a97ee25b96f4905f0",
+      "max_tokens": 2633,
+      "questions": 60,
+      "text_sha256": "32cc2a3b975ce5362e7f78e98e225471958791c365485edebfaa837d9f0f494b"
+    },
+    "name-familiar": {
+      "ids_sha256": "b38fc5fd7d467db99808356dea47da23edcbbd97671f7158185d29f1e02cef1c",
+      "max_tokens": 2821,
+      "questions": 60,
+      "text_sha256": "1dd1e4474c046a65b67cc5c9bf98811ee21957b084307182231003529f4624b5"
+    },
+    "name-swapped": {
+      "ids_sha256": "218c6ea8ea6b5c3823383b264264b873136ab4f582be5f0ba5dc073f61334e68",
+      "max_tokens": 2821,
+      "questions": 60,
+      "text_sha256": "cac4f536b0fd9d0c121f086542525a84fa1897a99e2f93cf7a4de23134c10528"
+    },
+    "secondary/diagnosis": {
+      "ids_sha256": "c925abfcc860cf88697bcf170d683b83ae31c5279265fdd4c451919c028d7219",
+      "max_tokens": 543,
+      "questions": 72,
+      "text_sha256": "2c549f587e2edd35098d6747ed4c718d4edd1cc8cf127a7fd0b73f59c573cb3f"
+    },
+    "secondary/math": {
+      "ids_sha256": "b48b4cf7becb9c748255cbec7c765e9329c803b8eaa3a658d882abc10f4d4ce1",
+      "max_tokens": 179,
+      "questions": 200,
+      "text_sha256": "330b79e6d71cd95791a62132166f3ea6e413fa2ced0016c451e2ecdcac5f4ee3"
+    },
+    "secondary/science": {
+      "ids_sha256": "62326f5120d909a1b9b7bb0e180a34834d4aa2a988f22dc0f3b1e1e02c7b2709",
+      "max_tokens": 179,
+      "questions": 100,
+      "text_sha256": "6bc802e9a637476c7f3d5d0a19be9c847986a7e7f2801eb5400b9fa598198dda"
+    },
+    "secondary/tools": {
+      "ids_sha256": "a0d55e54fb1f5d2e6c56f8b2af94d4c229a1a0bb2502e0064bee0cf81a839ba1",
+      "max_tokens": 152,
+      "questions": 60,
+      "text_sha256": "94cb5e0e10a33d4124b2fa9ae9fc1fd9b2b61afe051b6e1448c0bbcc1f377bc9"
+    }
+  },
+  "table_sha": "c7e084b875ed163b98ead3110ed39b45c7e2b98f",
+  "vocabulary_size": 200058
+}

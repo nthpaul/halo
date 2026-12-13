@@ -1,0 +1,80 @@
+{
+  "logic": {
+    "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "changed": {
+      "wk_dv": 24,
+      "wo_ud": 24,
+      "wq_du": 24,
+      "wr_du": 24,
+      "wv_dv": 24
+    },
+    "epoch": "3",
+    "examples": 630,
+    "num_unmasked_output_tokens_seen": 3115617,
+    "steps": 237,
+    "train_loss": "0.03595",
+    "train_runtime": "2918",
+    "train_sha256": "9285286b47af0162983fb6e5383d0f8883ffe82f82d11fbe893cc6d77f989aad"
+  },
+  "mixed": {
+    "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "changed": {
+      "wk_dv": 24,
+      "wo_ud": 24,
+      "wq_du": 24,
+      "wr_du": 24,
+      "wv_dv": 24
+    },
+    "epoch": "3",
+    "examples": 630,
+    "num_unmasked_output_tokens_seen": 2971977,
+    "steps": 237,
+    "train_loss": "0.04033",
+    "train_runtime": "2878",
+    "train_sha256": "288d9b44d78be4f423b37b5957366ecac5f06d0c179c4db45a3e9511184578c4"
+  },
+  "named": {
+    "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "changed": {
+      "wk_dv": 24,
+      "wo_ud": 24,
+      "wq_du": 24,
+      "wr_du": 24,
+      "wv_dv": 24
+    },
+    "epoch": "3",
+    "examples": 630,
+    "num_unmasked_output_tokens_seen": 3052239,
+    "steps": 237,
+    "train_loss": "0.03541",
+    "train_runtime": "2875",
+    "train_sha256": "6698a4c123d7ec3e8c11eeeac2ca71d5a7ae9efab5337f081101a48aa50f3344"
+  },
+  "short": {
+    "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "epoch": "3",
+    "examples": 148,
+    "num_unmasked_output_tokens_seen": 803475,
+    "steps": 60,
+    "train_loss": "0.2224",
+    "train_runtime": "724.2",
+    "train_sha256": "94fd4fbd5a10c74c97df152542a8460c83aea7337ee7916ea453358256a2edf4"
+  },
+  "table": {
+    "base_revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "changed": {
+      "wk_dv": 24,
+      "wo_ud": 24,
+      "wq_du": 24,
+      "wr_du": 24,
+      "wv_dv": 24
+    },
+    "epoch": "3",
+    "examples": 150,
+    "num_unmasked_output_tokens_seen": 705876,
+    "steps": 57,
+    "train_loss": "0.1818",
+    "train_runtime": "729.3",
+    "train_sha256": "7e2acb169199d5a62b54b464ef427501d6a80243ea6cac7b126aa1f15e1be279"
+  }
+}

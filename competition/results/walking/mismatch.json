@@ -1,0 +1,14 @@
+{
+  "base": {
+    "attempts": 180,
+    "matched_passes": 119,
+    "mismatched_passes": 0,
+    "valid": 169
+  },
+  "trained": {
+    "attempts": 180,
+    "matched_passes": 137,
+    "mismatched_passes": 0,
+    "valid": 138
+  }
+}

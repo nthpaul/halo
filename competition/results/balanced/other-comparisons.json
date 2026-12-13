@@ -1,0 +1,2695 @@
+[
+  {
+    "experiment": "Walking",
+    "conditions": "Saved edits from the primary job. Original and lookup on matched starts in one MuJoCo run. Three starts per manual, no retries.",
+    "source": "walking/summary.json",
+    "points": [
+      {
+        "label": "Ten-second walks out of 180 balanced attempts",
+        "baseline": 139,
+        "value": 160
+      },
+      {
+        "label": "Balanced walk outcome, fell",
+        "baseline": 21,
+        "value": 2
+      },
+      {
+        "label": "Balanced walk outcome, missing",
+        "baseline": 18,
+        "value": 18
+      },
+      {
+        "label": "Balanced walk outcome, short",
+        "baseline": 2,
+        "value": 0
+      },
+      {
+        "label": "Balanced walk outcome, walked",
+        "baseline": 139,
+        "value": 160
+      }
+    ]
+  },
+  {
+    "experiment": "Full weights",
+    "conditions": "Saved primary arrays compared with predictions for the physical order and the angle list as printed. Three attempts per case.",
+    "source": "order/summary.json",
+    "points": [
+      {
+        "label": "standard all weights both",
+        "baseline": 15,
+        "value": 39
+      },
+      {
+        "label": "standard all weights printed",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "standard all weights original",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "standard all weights neither",
+        "baseline": 26,
+        "value": 0
+      },
+      {
+        "label": "shuffled all weights both",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "shuffled all weights printed",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "shuffled all weights original",
+        "baseline": 18,
+        "value": 37
+      },
+      {
+        "label": "shuffled all weights neither",
+        "baseline": 22,
+        "value": 1
+      },
+      {
+        "label": "notes all weights both",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "notes all weights printed",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "notes all weights original",
+        "baseline": 15,
+        "value": 41
+      },
+      {
+        "label": "notes all weights neither",
+        "baseline": 25,
+        "value": 0
+      },
+      {
+        "label": "field all weights both",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "field all weights printed",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "field all weights original",
+        "baseline": 17,
+        "value": 43
+      },
+      {
+        "label": "field all weights neither",
+        "baseline": 24,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "experiment": "Installation",
+    "conditions": "First answer and first structurally usable answer replayed on three fixed fresh starts per manual. No additional inference.",
+    "source": "retry/summary.json",
+    "points": [
+      {
+        "label": "Balanced installation first attempts",
+        "baseline": 60,
+        "value": 60
+      },
+      {
+        "label": "Balanced installation first passes",
+        "baseline": 37,
+        "value": 56
+      },
+      {
+        "label": "Balanced installation first tokens",
+        "baseline": 1326605,
+        "value": 121179
+      },
+      {
+        "label": "Balanced installation first wrong_edits",
+        "baseline": 16,
+        "value": 0
+      },
+      {
+        "label": "Balanced installation first no_edit",
+        "baseline": 7,
+        "value": 4
+      },
+      {
+        "label": "Balanced starts first walked",
+        "baseline": 138,
+        "value": 168
+      },
+      {
+        "label": "Balanced starts first all_three",
+        "baseline": 46,
+        "value": 56
+      },
+      {
+        "label": "Balanced installation retry attempts",
+        "baseline": 68,
+        "value": 64
+      },
+      {
+        "label": "Balanced installation retry passes",
+        "baseline": 42,
+        "value": 60
+      },
+      {
+        "label": "Balanced installation retry tokens",
+        "baseline": 1519180,
+        "value": 129350
+      },
+      {
+        "label": "Balanced installation retry wrong_edits",
+        "baseline": 18,
+        "value": 0
+      },
+      {
+        "label": "Balanced installation retry no_edit",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Balanced starts retry walked",
+        "baseline": 159,
+        "value": 180
+      },
+      {
+        "label": "Balanced starts retry all_three",
+        "baseline": 53,
+        "value": 60
+      }
+    ]
+  },
+  {
+    "experiment": "Installation order",
+    "conditions": "Sensitivity to visiting the same three answers in every fixed order after seeing the first retry result. Physical outcomes on matched starts.",
+    "source": "retry/orders/summary.json",
+    "points": [
+      {
+        "label": "Seed order 012 attempts",
+        "baseline": 68,
+        "value": 64
+      },
+      {
+        "label": "Seed order 012 tokens",
+        "baseline": 1519180,
+        "value": 129350
+      },
+      {
+        "label": "Seed order 012 passes",
+        "baseline": 42,
+        "value": 60
+      },
+      {
+        "label": "Seed order 012 wrong_edits",
+        "baseline": 18,
+        "value": 0
+      },
+      {
+        "label": "Seed order 012 walked",
+        "baseline": 159,
+        "value": 180
+      },
+      {
+        "label": "Seed order 012 all_three",
+        "baseline": 53,
+        "value": 60
+      },
+      {
+        "label": "Seed order 021 attempts",
+        "baseline": 68,
+        "value": 66
+      },
+      {
+        "label": "Seed order 021 tokens",
+        "baseline": 1482473,
+        "value": 133484
+      },
+      {
+        "label": "Seed order 021 passes",
+        "baseline": 41,
+        "value": 60
+      },
+      {
+        "label": "Seed order 021 wrong_edits",
+        "baseline": 19,
+        "value": 0
+      },
+      {
+        "label": "Seed order 021 walked",
+        "baseline": 156,
+        "value": 180
+      },
+      {
+        "label": "Seed order 021 all_three",
+        "baseline": 52,
+        "value": 60
+      },
+      {
+        "label": "Seed order 102 attempts",
+        "baseline": 67,
+        "value": 69
+      },
+      {
+        "label": "Seed order 102 tokens",
+        "baseline": 1514951,
+        "value": 139267
+      },
+      {
+        "label": "Seed order 102 passes",
+        "baseline": 41,
+        "value": 59
+      },
+      {
+        "label": "Seed order 102 wrong_edits",
+        "baseline": 19,
+        "value": 1
+      },
+      {
+        "label": "Seed order 102 walked",
+        "baseline": 150,
+        "value": 177
+      },
+      {
+        "label": "Seed order 102 all_three",
+        "baseline": 50,
+        "value": 59
+      },
+      {
+        "label": "Seed order 120 attempts",
+        "baseline": 67,
+        "value": 70
+      },
+      {
+        "label": "Seed order 120 tokens",
+        "baseline": 1505111,
+        "value": 141649
+      },
+      {
+        "label": "Seed order 120 passes",
+        "baseline": 41,
+        "value": 59
+      },
+      {
+        "label": "Seed order 120 wrong_edits",
+        "baseline": 19,
+        "value": 1
+      },
+      {
+        "label": "Seed order 120 walked",
+        "baseline": 147,
+        "value": 177
+      },
+      {
+        "label": "Seed order 120 all_three",
+        "baseline": 49,
+        "value": 59
+      },
+      {
+        "label": "Seed order 201 attempts",
+        "baseline": 66,
+        "value": 67
+      },
+      {
+        "label": "Seed order 201 tokens",
+        "baseline": 1466568,
+        "value": 135776
+      },
+      {
+        "label": "Seed order 201 passes",
+        "baseline": 44,
+        "value": 59
+      },
+      {
+        "label": "Seed order 201 wrong_edits",
+        "baseline": 16,
+        "value": 1
+      },
+      {
+        "label": "Seed order 201 walked",
+        "baseline": 159,
+        "value": 177
+      },
+      {
+        "label": "Seed order 201 all_three",
+        "baseline": 53,
+        "value": 59
+      },
+      {
+        "label": "Seed order 210 attempts",
+        "baseline": 66,
+        "value": 66
+      },
+      {
+        "label": "Seed order 210 tokens",
+        "baseline": 1455298,
+        "value": 133778
+      },
+      {
+        "label": "Seed order 210 passes",
+        "baseline": 42,
+        "value": 59
+      },
+      {
+        "label": "Seed order 210 wrong_edits",
+        "baseline": 18,
+        "value": 1
+      },
+      {
+        "label": "Seed order 210 walked",
+        "baseline": 153,
+        "value": 177
+      },
+      {
+        "label": "Seed order 210 all_three",
+        "baseline": 51,
+        "value": 59
+      }
+    ]
+  },
+  {
+    "experiment": "Find a raw port",
+    "conditions": "Use the same saved edits for both models. Each setting has 540 opportunities. Early and final accuracy and fresh starts are separate outcomes.",
+    "source": "ports/summary.json",
+    "points": [
+      {
+        "label": "Port clean signals correct 200ms",
+        "baseline": 369,
+        "value": 378
+      },
+      {
+        "label": "Port clean signals correct 500ms",
+        "baseline": 467,
+        "value": 480
+      },
+      {
+        "label": "Port clean signals correct end",
+        "baseline": 477,
+        "value": 482
+      },
+      {
+        "label": "Port clean weights correct 200ms",
+        "baseline": 402,
+        "value": 432
+      },
+      {
+        "label": "Port clean weights correct 500ms",
+        "baseline": 449,
+        "value": 479
+      },
+      {
+        "label": "Port clean weights correct end",
+        "baseline": 449,
+        "value": 480
+      },
+      {
+        "label": "Port clean manual correct 200ms",
+        "baseline": 425,
+        "value": 434
+      },
+      {
+        "label": "Port clean manual correct 500ms",
+        "baseline": 474,
+        "value": 481
+      },
+      {
+        "label": "Port clean manual correct end",
+        "baseline": 475,
+        "value": 481
+      },
+      {
+        "label": "Port clean fallback correct 200ms",
+        "baseline": 417,
+        "value": 441
+      },
+      {
+        "label": "Port clean fallback correct 500ms",
+        "baseline": 457,
+        "value": 484
+      },
+      {
+        "label": "Port clean fallback correct end",
+        "baseline": 459,
+        "value": 485
+      },
+      {
+        "label": "Restart clean unchanged walks",
+        "baseline": 302,
+        "value": 353
+      },
+      {
+        "label": "Restart clean unchanged falls",
+        "baseline": 126,
+        "value": 74
+      },
+      {
+        "label": "Restart clean unchanged short",
+        "baseline": 58,
+        "value": 59
+      },
+      {
+        "label": "Restart clean unchanged missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Restart clean oracle walks",
+        "baseline": 417,
+        "value": 480
+      },
+      {
+        "label": "Restart clean oracle falls",
+        "baseline": 63,
+        "value": 6
+      },
+      {
+        "label": "Restart clean oracle short",
+        "baseline": 6,
+        "value": 0
+      },
+      {
+        "label": "Restart clean oracle missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Restart clean signals walks",
+        "baseline": 414,
+        "value": 477
+      },
+      {
+        "label": "Restart clean signals falls",
+        "baseline": 64,
+        "value": 7
+      },
+      {
+        "label": "Restart clean signals short",
+        "baseline": 8,
+        "value": 2
+      },
+      {
+        "label": "Restart clean signals missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Restart clean weights walks",
+        "baseline": 406,
+        "value": 475
+      },
+      {
+        "label": "Restart clean weights falls",
+        "baseline": 70,
+        "value": 6
+      },
+      {
+        "label": "Restart clean weights short",
+        "baseline": 10,
+        "value": 5
+      },
+      {
+        "label": "Restart clean weights missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Restart clean manual walks",
+        "baseline": 413,
+        "value": 475
+      },
+      {
+        "label": "Restart clean manual falls",
+        "baseline": 64,
+        "value": 6
+      },
+      {
+        "label": "Restart clean manual short",
+        "baseline": 9,
+        "value": 5
+      },
+      {
+        "label": "Restart clean manual missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Restart clean fallback walks",
+        "baseline": 410,
+        "value": 480
+      },
+      {
+        "label": "Restart clean fallback falls",
+        "baseline": 69,
+        "value": 6
+      },
+      {
+        "label": "Restart clean fallback short",
+        "baseline": 7,
+        "value": 0
+      },
+      {
+        "label": "Restart clean fallback missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Port pushed signals correct 200ms",
+        "baseline": 369,
+        "value": 378
+      },
+      {
+        "label": "Port pushed signals correct 500ms",
+        "baseline": 468,
+        "value": 476
+      },
+      {
+        "label": "Port pushed signals correct end",
+        "baseline": 478,
+        "value": 483
+      },
+      {
+        "label": "Port pushed weights correct 200ms",
+        "baseline": 402,
+        "value": 432
+      },
+      {
+        "label": "Port pushed weights correct 500ms",
+        "baseline": 449,
+        "value": 478
+      },
+      {
+        "label": "Port pushed weights correct end",
+        "baseline": 442,
+        "value": 472
+      },
+      {
+        "label": "Port pushed manual correct 200ms",
+        "baseline": 425,
+        "value": 434
+      },
+      {
+        "label": "Port pushed manual correct 500ms",
+        "baseline": 475,
+        "value": 480
+      },
+      {
+        "label": "Port pushed manual correct end",
+        "baseline": 467,
+        "value": 474
+      },
+      {
+        "label": "Port pushed fallback correct 200ms",
+        "baseline": 417,
+        "value": 441
+      },
+      {
+        "label": "Port pushed fallback correct 500ms",
+        "baseline": 457,
+        "value": 481
+      },
+      {
+        "label": "Port pushed fallback correct end",
+        "baseline": 457,
+        "value": 484
+      },
+      {
+        "label": "Restart pushed unchanged walks",
+        "baseline": 302,
+        "value": 353
+      },
+      {
+        "label": "Restart pushed unchanged falls",
+        "baseline": 126,
+        "value": 74
+      },
+      {
+        "label": "Restart pushed unchanged short",
+        "baseline": 58,
+        "value": 59
+      },
+      {
+        "label": "Restart pushed unchanged missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Restart pushed oracle walks",
+        "baseline": 417,
+        "value": 480
+      },
+      {
+        "label": "Restart pushed oracle falls",
+        "baseline": 63,
+        "value": 6
+      },
+      {
+        "label": "Restart pushed oracle short",
+        "baseline": 6,
+        "value": 0
+      },
+      {
+        "label": "Restart pushed oracle missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Restart pushed signals walks",
+        "baseline": 415,
+        "value": 478
+      },
+      {
+        "label": "Restart pushed signals falls",
+        "baseline": 63,
+        "value": 7
+      },
+      {
+        "label": "Restart pushed signals short",
+        "baseline": 8,
+        "value": 1
+      },
+      {
+        "label": "Restart pushed signals missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Restart pushed weights walks",
+        "baseline": 400,
+        "value": 468
+      },
+      {
+        "label": "Restart pushed weights falls",
+        "baseline": 68,
+        "value": 6
+      },
+      {
+        "label": "Restart pushed weights short",
+        "baseline": 18,
+        "value": 12
+      },
+      {
+        "label": "Restart pushed weights missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Restart pushed manual walks",
+        "baseline": 405,
+        "value": 468
+      },
+      {
+        "label": "Restart pushed manual falls",
+        "baseline": 64,
+        "value": 6
+      },
+      {
+        "label": "Restart pushed manual short",
+        "baseline": 17,
+        "value": 12
+      },
+      {
+        "label": "Restart pushed manual missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Restart pushed fallback walks",
+        "baseline": 410,
+        "value": 480
+      },
+      {
+        "label": "Restart pushed fallback falls",
+        "baseline": 68,
+        "value": 6
+      },
+      {
+        "label": "Restart pushed fallback short",
+        "baseline": 8,
+        "value": 0
+      },
+      {
+        "label": "Restart pushed fallback missing",
+        "baseline": 54,
+        "value": 54
+      }
+    ]
+  },
+  {
+    "experiment": "When to act",
+    "conditions": "Exploratory timing check on the original starting poses. One intervention permitted at the next tick. Settings scored separately.",
+    "source": "ports/timing-summary.json",
+    "points": [
+      {
+        "label": "During the walk clean unchanged walked",
+        "baseline": 307,
+        "value": 358
+      },
+      {
+        "label": "During the walk clean unchanged fell",
+        "baseline": 123,
+        "value": 72
+      },
+      {
+        "label": "During the walk clean unchanged short",
+        "baseline": 56,
+        "value": 56
+      },
+      {
+        "label": "During the walk clean unchanged missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "During the walk clean weights_200ms walked",
+        "baseline": 381,
+        "value": 446
+      },
+      {
+        "label": "During the walk clean weights_200ms fell",
+        "baseline": 82,
+        "value": 24
+      },
+      {
+        "label": "During the walk clean weights_200ms short",
+        "baseline": 23,
+        "value": 16
+      },
+      {
+        "label": "During the walk clean weights_200ms missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "During the walk clean signals_200ms walked",
+        "baseline": 344,
+        "value": 404
+      },
+      {
+        "label": "During the walk clean signals_200ms fell",
+        "baseline": 103,
+        "value": 49
+      },
+      {
+        "label": "During the walk clean signals_200ms short",
+        "baseline": 39,
+        "value": 33
+      },
+      {
+        "label": "During the walk clean signals_200ms missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "During the walk clean weights_500ms walked",
+        "baseline": 401,
+        "value": 470
+      },
+      {
+        "label": "During the walk clean weights_500ms fell",
+        "baseline": 67,
+        "value": 6
+      },
+      {
+        "label": "During the walk clean weights_500ms short",
+        "baseline": 18,
+        "value": 10
+      },
+      {
+        "label": "During the walk clean weights_500ms missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "During the walk clean signals_500ms walked",
+        "baseline": 402,
+        "value": 471
+      },
+      {
+        "label": "During the walk clean signals_500ms fell",
+        "baseline": 67,
+        "value": 8
+      },
+      {
+        "label": "During the walk clean signals_500ms short",
+        "baseline": 17,
+        "value": 7
+      },
+      {
+        "label": "During the walk clean signals_500ms missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "During the walk pushed unchanged walked",
+        "baseline": 283,
+        "value": 329
+      },
+      {
+        "label": "During the walk pushed unchanged fell",
+        "baseline": 164,
+        "value": 116
+      },
+      {
+        "label": "During the walk pushed unchanged short",
+        "baseline": 39,
+        "value": 41
+      },
+      {
+        "label": "During the walk pushed unchanged missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "During the walk pushed weights_200ms walked",
+        "baseline": 371,
+        "value": 437
+      },
+      {
+        "label": "During the walk pushed weights_200ms fell",
+        "baseline": 91,
+        "value": 30
+      },
+      {
+        "label": "During the walk pushed weights_200ms short",
+        "baseline": 24,
+        "value": 19
+      },
+      {
+        "label": "During the walk pushed weights_200ms missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "During the walk pushed signals_200ms walked",
+        "baseline": 328,
+        "value": 383
+      },
+      {
+        "label": "During the walk pushed signals_200ms fell",
+        "baseline": 128,
+        "value": 78
+      },
+      {
+        "label": "During the walk pushed signals_200ms short",
+        "baseline": 30,
+        "value": 25
+      },
+      {
+        "label": "During the walk pushed signals_200ms missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "During the walk pushed weights_500ms walked",
+        "baseline": 388,
+        "value": 456
+      },
+      {
+        "label": "During the walk pushed weights_500ms fell",
+        "baseline": 71,
+        "value": 11
+      },
+      {
+        "label": "During the walk pushed weights_500ms short",
+        "baseline": 27,
+        "value": 19
+      },
+      {
+        "label": "During the walk pushed weights_500ms missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "During the walk pushed signals_500ms walked",
+        "baseline": 387,
+        "value": 453
+      },
+      {
+        "label": "During the walk pushed signals_500ms fell",
+        "baseline": 74,
+        "value": 16
+      },
+      {
+        "label": "During the walk pushed signals_500ms short",
+        "baseline": 25,
+        "value": 17
+      },
+      {
+        "label": "During the walk pushed signals_500ms missing",
+        "baseline": 54,
+        "value": 54
+      }
+    ]
+  },
+  {
+    "experiment": "Monitoring",
+    "conditions": "After each saved primary edit, try a hidden motor reversal, a velocity reversal and no fault. Compare both systems in one simulation study. 540 opportunities per system.",
+    "source": "diagnosis/combined.json",
+    "points": [
+      {
+        "label": "Combined all unchanged walked",
+        "baseline": 352,
+        "value": 401
+      },
+      {
+        "label": "Combined all unchanged fell",
+        "baseline": 116,
+        "value": 68
+      },
+      {
+        "label": "Combined all unchanged short",
+        "baseline": 18,
+        "value": 17
+      },
+      {
+        "label": "Combined all unchanged missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Combined all unchanged unstable",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined all unchanged invalid",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined all monitor walked",
+        "baseline": 414,
+        "value": 479
+      },
+      {
+        "label": "Combined all monitor fell",
+        "baseline": 66,
+        "value": 7
+      },
+      {
+        "label": "Combined all monitor short",
+        "baseline": 6,
+        "value": 0
+      },
+      {
+        "label": "Combined all monitor missing",
+        "baseline": 54,
+        "value": 54
+      },
+      {
+        "label": "Combined all monitor unstable",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined all monitor invalid",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined all gained",
+        "baseline": 63,
+        "value": 78
+      },
+      {
+        "label": "Combined all lost",
+        "baseline": 1,
+        "value": 0
+      },
+      {
+        "label": "Combined all prevented",
+        "baseline": 52,
+        "value": 62
+      },
+      {
+        "label": "Combined all induced",
+        "baseline": 2,
+        "value": 1
+      },
+      {
+        "label": "Combined motor unchanged walked",
+        "baseline": 75,
+        "value": 81
+      },
+      {
+        "label": "Combined motor unchanged fell",
+        "baseline": 74,
+        "value": 64
+      },
+      {
+        "label": "Combined motor unchanged short",
+        "baseline": 13,
+        "value": 17
+      },
+      {
+        "label": "Combined motor unchanged missing",
+        "baseline": 18,
+        "value": 18
+      },
+      {
+        "label": "Combined motor unchanged unstable",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined motor unchanged invalid",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined motor monitor walked",
+        "baseline": 137,
+        "value": 159
+      },
+      {
+        "label": "Combined motor monitor fell",
+        "baseline": 23,
+        "value": 3
+      },
+      {
+        "label": "Combined motor monitor short",
+        "baseline": 2,
+        "value": 0
+      },
+      {
+        "label": "Combined motor monitor missing",
+        "baseline": 18,
+        "value": 18
+      },
+      {
+        "label": "Combined motor monitor unstable",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined motor monitor invalid",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined motor gained",
+        "baseline": 62,
+        "value": 78
+      },
+      {
+        "label": "Combined motor lost",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined motor prevented",
+        "baseline": 52,
+        "value": 62
+      },
+      {
+        "label": "Combined motor induced",
+        "baseline": 1,
+        "value": 1
+      },
+      {
+        "label": "Combined sensor unchanged walked",
+        "baseline": 138,
+        "value": 160
+      },
+      {
+        "label": "Combined sensor unchanged fell",
+        "baseline": 21,
+        "value": 2
+      },
+      {
+        "label": "Combined sensor unchanged short",
+        "baseline": 3,
+        "value": 0
+      },
+      {
+        "label": "Combined sensor unchanged missing",
+        "baseline": 18,
+        "value": 18
+      },
+      {
+        "label": "Combined sensor unchanged unstable",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined sensor unchanged invalid",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined sensor monitor walked",
+        "baseline": 139,
+        "value": 160
+      },
+      {
+        "label": "Combined sensor monitor fell",
+        "baseline": 21,
+        "value": 2
+      },
+      {
+        "label": "Combined sensor monitor short",
+        "baseline": 2,
+        "value": 0
+      },
+      {
+        "label": "Combined sensor monitor missing",
+        "baseline": 18,
+        "value": 18
+      },
+      {
+        "label": "Combined sensor monitor unstable",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined sensor monitor invalid",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined sensor gained",
+        "baseline": 1,
+        "value": 0
+      },
+      {
+        "label": "Combined sensor lost",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined sensor prevented",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined sensor induced",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined healthy unchanged walked",
+        "baseline": 139,
+        "value": 160
+      },
+      {
+        "label": "Combined healthy unchanged fell",
+        "baseline": 21,
+        "value": 2
+      },
+      {
+        "label": "Combined healthy unchanged short",
+        "baseline": 2,
+        "value": 0
+      },
+      {
+        "label": "Combined healthy unchanged missing",
+        "baseline": 18,
+        "value": 18
+      },
+      {
+        "label": "Combined healthy unchanged unstable",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined healthy unchanged invalid",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined healthy monitor walked",
+        "baseline": 138,
+        "value": 160
+      },
+      {
+        "label": "Combined healthy monitor fell",
+        "baseline": 22,
+        "value": 2
+      },
+      {
+        "label": "Combined healthy monitor short",
+        "baseline": 2,
+        "value": 0
+      },
+      {
+        "label": "Combined healthy monitor missing",
+        "baseline": 18,
+        "value": 18
+      },
+      {
+        "label": "Combined healthy monitor unstable",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined healthy monitor invalid",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined healthy gained",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined healthy lost",
+        "baseline": 1,
+        "value": 0
+      },
+      {
+        "label": "Combined healthy prevented",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Combined healthy induced",
+        "baseline": 1,
+        "value": 0
+      }
+    ]
+  },
+  {
+    "experiment": "Development",
+    "conditions": "Two trained fits, one answer on each of 32 manuals shown three ways. Used for selection only.",
+    "source": "development/screen.json",
+    "points": [
+      {
+        "label": "Development on 96 attempts, table fit vs lookup fit",
+        "baseline": 25,
+        "value": 88
+      },
+      {
+        "label": "Development pass count, table fit vs lookup fit on notes",
+        "baseline": 0,
+        "value": 28
+      },
+      {
+        "label": "Development pass count, table fit vs lookup fit on shuffled",
+        "baseline": 0,
+        "value": 31
+      },
+      {
+        "label": "Development pass count, table fit vs lookup fit on standard",
+        "baseline": 25,
+        "value": 29
+      }
+    ]
+  },
+  {
+    "experiment": "Readers",
+    "conditions": "Two deterministic converters with known formats. The extended reader was built after inspecting the test layout.",
+    "source": "reader.json",
+    "points": [
+      {
+        "label": "Deterministic reader before and after adding two grammars, mixed",
+        "baseline": 30,
+        "value": 60
+      },
+      {
+        "label": "Deterministic reader before and after adding two grammars, all",
+        "baseline": 120,
+        "value": 240
+      }
+    ]
+  },
+  {
+    "experiment": "Other skills",
+    "conditions": "Archived original answers and new lookup answers, matched inputs and three request seeds on separate H200 jobs.",
+    "source": "secondary/matched.json",
+    "points": [
+      {
+        "label": "GSM8K total correct out of 3957",
+        "baseline": 3835,
+        "value": 3784
+      },
+      {
+        "label": "GSM8K first 200 correct",
+        "baseline": 582,
+        "value": 566
+      },
+      {
+        "label": "GSM8K first 200 correct, seed 0",
+        "baseline": 193,
+        "value": 188
+      },
+      {
+        "label": "GSM8K first 200 correct, seed 1",
+        "baseline": 194,
+        "value": 190
+      },
+      {
+        "label": "GSM8K first 200 correct, seed 2",
+        "baseline": 195,
+        "value": 188
+      },
+      {
+        "label": "GSM8K remaining 1119 correct",
+        "baseline": 3253,
+        "value": 3218
+      },
+      {
+        "label": "GSM8K remaining 1119 correct, seed 0",
+        "baseline": 1084,
+        "value": 1071
+      },
+      {
+        "label": "GSM8K remaining 1119 correct, seed 1",
+        "baseline": 1087,
+        "value": 1071
+      },
+      {
+        "label": "GSM8K remaining 1119 correct, seed 2",
+        "baseline": 1082,
+        "value": 1076
+      },
+      {
+        "label": "ARC Challenge first 100 correct",
+        "baseline": 288,
+        "value": 287
+      },
+      {
+        "label": "ARC Challenge first 100 correct, seed 0",
+        "baseline": 97,
+        "value": 96
+      },
+      {
+        "label": "ARC Challenge first 100 correct, seed 1",
+        "baseline": 96,
+        "value": 95
+      },
+      {
+        "label": "ARC Challenge first 100 correct, seed 2",
+        "baseline": 95,
+        "value": 96
+      },
+      {
+        "label": "JSON selection correct",
+        "baseline": 180,
+        "value": 180
+      },
+      {
+        "label": "JSON selection correct, seed 0",
+        "baseline": 60,
+        "value": 60
+      },
+      {
+        "label": "JSON selection correct, seed 1",
+        "baseline": 60,
+        "value": 60
+      },
+      {
+        "label": "JSON selection correct, seed 2",
+        "baseline": 60,
+        "value": 60
+      },
+      {
+        "label": "IFEval strict prompts correct",
+        "baseline": 1465,
+        "value": 1351
+      },
+      {
+        "label": "IFEval strict prompts correct, seed 0",
+        "baseline": 493,
+        "value": 448
+      },
+      {
+        "label": "IFEval strict prompts correct, seed 1",
+        "baseline": 485,
+        "value": 450
+      },
+      {
+        "label": "IFEval strict prompts correct, seed 2",
+        "baseline": 487,
+        "value": 453
+      },
+      {
+        "label": "Alert diagnosis correct",
+        "baseline": 168,
+        "value": 90
+      },
+      {
+        "label": "Alert diagnosis correct, seed 0",
+        "baseline": 56,
+        "value": 33
+      },
+      {
+        "label": "Alert diagnosis correct, seed 1",
+        "baseline": 57,
+        "value": 29
+      },
+      {
+        "label": "Alert diagnosis correct, seed 2",
+        "baseline": 55,
+        "value": 28
+      },
+      {
+        "label": "IFEval individual constraints",
+        "baseline": 2324,
+        "value": 2194
+      },
+      {
+        "label": "IFEval complete passes",
+        "baseline": 1465,
+        "value": 1351
+      },
+      {
+        "label": "IFEval by_family change_case out of 267",
+        "baseline": 215,
+        "value": 204
+      },
+      {
+        "label": "IFEval by_family combination out of 195",
+        "baseline": 174,
+        "value": 167
+      },
+      {
+        "label": "IFEval by_family detectable_content out of 159",
+        "baseline": 159,
+        "value": 157
+      },
+      {
+        "label": "IFEval by_family detectable_format out of 471",
+        "baseline": 462,
+        "value": 457
+      },
+      {
+        "label": "IFEval by_family keywords out of 489",
+        "baseline": 460,
+        "value": 417
+      },
+      {
+        "label": "IFEval by_family language out of 93",
+        "baseline": 93,
+        "value": 90
+      },
+      {
+        "label": "IFEval by_family length_constraints out of 429",
+        "baseline": 388,
+        "value": 330
+      },
+      {
+        "label": "IFEval by_family punctuation out of 198",
+        "baseline": 177,
+        "value": 176
+      },
+      {
+        "label": "IFEval by_family startend out of 201",
+        "baseline": 196,
+        "value": 196
+      },
+      {
+        "label": "IFEval by_condition change_case:capital_word_frequency out of 75",
+        "baseline": 63,
+        "value": 61
+      },
+      {
+        "label": "IFEval by_condition change_case:english_capital out of 75",
+        "baseline": 51,
+        "value": 52
+      },
+      {
+        "label": "IFEval by_condition change_case:english_lowercase out of 117",
+        "baseline": 101,
+        "value": 91
+      },
+      {
+        "label": "IFEval by_condition combination:repeat_prompt out of 123",
+        "baseline": 104,
+        "value": 101
+      },
+      {
+        "label": "IFEval by_condition combination:two_responses out of 72",
+        "baseline": 70,
+        "value": 66
+      },
+      {
+        "label": "IFEval by_condition detectable_content:number_placeholders out of 81",
+        "baseline": 81,
+        "value": 79
+      },
+      {
+        "label": "IFEval by_condition detectable_content:postscript out of 78",
+        "baseline": 78,
+        "value": 78
+      },
+      {
+        "label": "IFEval by_condition detectable_format:constrained_response out of 30",
+        "baseline": 30,
+        "value": 30
+      },
+      {
+        "label": "IFEval by_condition detectable_format:json_format out of 51",
+        "baseline": 51,
+        "value": 50
+      },
+      {
+        "label": "IFEval by_condition detectable_format:multiple_sections out of 42",
+        "baseline": 42,
+        "value": 42
+      },
+      {
+        "label": "IFEval by_condition detectable_format:number_bullet_lists out of 93",
+        "baseline": 88,
+        "value": 89
+      },
+      {
+        "label": "IFEval by_condition detectable_format:number_highlighted_sections out of 144",
+        "baseline": 140,
+        "value": 135
+      },
+      {
+        "label": "IFEval by_condition detectable_format:title out of 111",
+        "baseline": 111,
+        "value": 111
+      },
+      {
+        "label": "IFEval by_condition keywords:existence out of 117",
+        "baseline": 117,
+        "value": 112
+      },
+      {
+        "label": "IFEval by_condition keywords:forbidden_words out of 147",
+        "baseline": 143,
+        "value": 133
+      },
+      {
+        "label": "IFEval by_condition keywords:frequency out of 126",
+        "baseline": 121,
+        "value": 111
+      },
+      {
+        "label": "IFEval by_condition keywords:letter_frequency out of 99",
+        "baseline": 79,
+        "value": 61
+      },
+      {
+        "label": "IFEval by_condition language:response_language out of 93",
+        "baseline": 93,
+        "value": 90
+      },
+      {
+        "label": "IFEval by_condition length_constraints:nth_paragraph_first_word out of 36",
+        "baseline": 32,
+        "value": 22
+      },
+      {
+        "label": "IFEval by_condition length_constraints:number_paragraphs out of 81",
+        "baseline": 66,
+        "value": 56
+      },
+      {
+        "label": "IFEval by_condition length_constraints:number_sentences out of 156",
+        "baseline": 148,
+        "value": 131
+      },
+      {
+        "label": "IFEval by_condition length_constraints:number_words out of 156",
+        "baseline": 142,
+        "value": 121
+      },
+      {
+        "label": "IFEval by_condition punctuation:no_comma out of 198",
+        "baseline": 177,
+        "value": 176
+      },
+      {
+        "label": "IFEval by_condition startend:end_checker out of 78",
+        "baseline": 76,
+        "value": 73
+      },
+      {
+        "label": "IFEval by_condition startend:quotation out of 123",
+        "baseline": 120,
+        "value": 123
+      },
+      {
+        "label": "IFEval prompt_strata both_stopped out of 1598",
+        "baseline": 1454,
+        "value": 1349
+      },
+      {
+        "label": "IFEval prompt_strata length_in_pair out of 25",
+        "baseline": 11,
+        "value": 2
+      },
+      {
+        "label": "IFEval prompt_strata one out of 915",
+        "baseline": 861,
+        "value": 813
+      },
+      {
+        "label": "IFEval prompt_strata several out of 708",
+        "baseline": 604,
+        "value": 538
+      },
+      {
+        "label": "After alert, walks after",
+        "baseline": 175,
+        "value": 161
+      },
+      {
+        "label": "After alert, false repairs",
+        "baseline": 41,
+        "value": 68
+      },
+      {
+        "label": "After alert, falls after",
+        "baseline": 41,
+        "value": 45
+      },
+      {
+        "label": "After alert, invalid",
+        "baseline": 1,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "experiment": "Row order",
+    "conditions": "Two trained checkpoints in separate jobs on the same 60 manuals, four layouts and three seeds per layout. Additional walking trials in MuJoCo.",
+    "source": "format/interaction.json",
+    "points": [
+      {
+        "label": "Table vs lookup fit with sentences, passed",
+        "baseline": 19,
+        "value": 161
+      },
+      {
+        "label": "Table vs lookup fit with sentences, errors",
+        "baseline": 139,
+        "value": 13
+      },
+      {
+        "label": "Table vs lookup fit with sentences, mean completion tokens",
+        "baseline": 2051.311111111111,
+        "value": 2034.2555555555555
+      },
+      {
+        "label": "Table vs lookup fit with sentences, truncated",
+        "baseline": 4,
+        "value": 1
+      },
+      {
+        "label": "Table vs lookup fit, sentences walked",
+        "baseline": 19,
+        "value": 161
+      },
+      {
+        "label": "Table vs lookup fit, sentences fell",
+        "baseline": 22,
+        "value": 6
+      },
+      {
+        "label": "Table vs lookup fit, sentences short",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit, sentences no launch",
+        "baseline": 139,
+        "value": 13
+      },
+      {
+        "label": "Table vs lookup fit, sentences all weights original",
+        "baseline": 19,
+        "value": 161
+      },
+      {
+        "label": "Table vs lookup fit, sentences all weights reversed",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit, sentences all weights neither",
+        "baseline": 22,
+        "value": 6
+      },
+      {
+        "label": "Table vs lookup fit, sentences all weights both",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit with sentences_reversed, passed",
+        "baseline": 0,
+        "value": 155
+      },
+      {
+        "label": "Table vs lookup fit with sentences_reversed, errors",
+        "baseline": 136,
+        "value": 19
+      },
+      {
+        "label": "Table vs lookup fit with sentences_reversed, mean completion tokens",
+        "baseline": 2026.5666666666666,
+        "value": 2025.5055555555555
+      },
+      {
+        "label": "Table vs lookup fit with sentences_reversed, truncated",
+        "baseline": 6,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit, sentences_reversed walked",
+        "baseline": 0,
+        "value": 157
+      },
+      {
+        "label": "Table vs lookup fit, sentences_reversed fell",
+        "baseline": 44,
+        "value": 4
+      },
+      {
+        "label": "Table vs lookup fit, sentences_reversed short",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit, sentences_reversed no launch",
+        "baseline": 136,
+        "value": 19
+      },
+      {
+        "label": "Table vs lookup fit, sentences_reversed all weights original",
+        "baseline": 0,
+        "value": 155
+      },
+      {
+        "label": "Table vs lookup fit, sentences_reversed all weights reversed",
+        "baseline": 9,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit, sentences_reversed all weights neither",
+        "baseline": 35,
+        "value": 6
+      },
+      {
+        "label": "Table vs lookup fit, sentences_reversed all weights both",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit with table, passed",
+        "baseline": 140,
+        "value": 160
+      },
+      {
+        "label": "Table vs lookup fit with table, errors",
+        "baseline": 37,
+        "value": 20
+      },
+      {
+        "label": "Table vs lookup fit with table, mean completion tokens",
+        "baseline": 1904.3055555555557,
+        "value": 2036.8555555555556
+      },
+      {
+        "label": "Table vs lookup fit with table, truncated",
+        "baseline": 1,
+        "value": 1
+      },
+      {
+        "label": "Table vs lookup fit, table walked",
+        "baseline": 140,
+        "value": 160
+      },
+      {
+        "label": "Table vs lookup fit, table fell",
+        "baseline": 1,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit, table short",
+        "baseline": 2,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit, table no launch",
+        "baseline": 37,
+        "value": 20
+      },
+      {
+        "label": "Table vs lookup fit, table all weights original",
+        "baseline": 140,
+        "value": 160
+      },
+      {
+        "label": "Table vs lookup fit, table all weights reversed",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit, table all weights neither",
+        "baseline": 3,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit, table all weights both",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit with table_reversed, passed",
+        "baseline": 0,
+        "value": 155
+      },
+      {
+        "label": "Table vs lookup fit with table_reversed, errors",
+        "baseline": 46,
+        "value": 23
+      },
+      {
+        "label": "Table vs lookup fit with table_reversed, mean completion tokens",
+        "baseline": 1897.388888888889,
+        "value": 2058.6666666666665
+      },
+      {
+        "label": "Table vs lookup fit with table_reversed, truncated",
+        "baseline": 0,
+        "value": 3
+      },
+      {
+        "label": "Table vs lookup fit, table_reversed walked",
+        "baseline": 0,
+        "value": 155
+      },
+      {
+        "label": "Table vs lookup fit, table_reversed fell",
+        "baseline": 134,
+        "value": 2
+      },
+      {
+        "label": "Table vs lookup fit, table_reversed short",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit, table_reversed no launch",
+        "baseline": 46,
+        "value": 23
+      },
+      {
+        "label": "Table vs lookup fit, table_reversed all weights original",
+        "baseline": 0,
+        "value": 155
+      },
+      {
+        "label": "Table vs lookup fit, table_reversed all weights reversed",
+        "baseline": 129,
+        "value": 0
+      },
+      {
+        "label": "Table vs lookup fit, table_reversed all weights neither",
+        "baseline": 5,
+        "value": 2
+      },
+      {
+        "label": "Table vs lookup fit, table_reversed all weights both",
+        "baseline": 0,
+        "value": 0
+      }
+    ]
+  },
+  {
+    "experiment": "Joint names",
+    "conditions": "Lookup fit only, three labels for each of 60 new interfaces, three seeds. Familiar names compared with consistent renamings.",
+    "source": "labels/summary.json",
+    "points": [
+      {
+        "label": "Familiar names vs swapped, passed",
+        "baseline": 156,
+        "value": 145
+      },
+      {
+        "label": "Familiar names vs swapped, errors",
+        "baseline": 23,
+        "value": 33
+      },
+      {
+        "label": "Familiar names vs swapped, mean completion tokens",
+        "baseline": 2018.4833333333333,
+        "value": 2016.2055555555555
+      },
+      {
+        "label": "Familiar names vs swapped, truncated",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "Familiar names vs codes, passed",
+        "baseline": 156,
+        "value": 151
+      },
+      {
+        "label": "Familiar names vs codes, errors",
+        "baseline": 23,
+        "value": 26
+      },
+      {
+        "label": "Familiar names vs codes, mean completion tokens",
+        "baseline": 2018.4833333333333,
+        "value": 1837.9055555555556
+      },
+      {
+        "label": "Familiar names vs codes, truncated",
+        "baseline": 0,
+        "value": 0
+      }
+    ]
+  },
+  {
+    "experiment": "Upstream verification",
+    "conditions": "A second invocation of the same paired command from the clean original Halo tree. A separate job with both original and lookup checkpoints.",
+    "source": "replay.json",
+    "points": [
+      {
+        "label": "Balanced replay passed",
+        "baseline": 118,
+        "value": 160
+      },
+      {
+        "label": "Balanced replay errors",
+        "baseline": 17,
+        "value": 18
+      },
+      {
+        "label": "Balanced replay mean completion tokens",
+        "baseline": 22213.65,
+        "value": 2020.0277777777778
+      },
+      {
+        "label": "Balanced replay truncated",
+        "baseline": 5,
+        "value": 0
+      },
+      {
+        "label": "Balanced replay mean score",
+        "baseline": 0.7386374223865564,
+        "value": 0.8888888888887254
+      },
+      {
+        "label": "Upstream controller replay walked",
+        "baseline": 140,
+        "value": 161
+      },
+      {
+        "label": "Upstream controller replay fell",
+        "baseline": 22,
+        "value": 0
+      },
+      {
+        "label": "Upstream controller replay short",
+        "baseline": 1,
+        "value": 1
+      },
+      {
+        "label": "Upstream controller replay missing",
+        "baseline": 17,
+        "value": 18
+      }
+    ]
+  },
+  {
+    "experiment": "First study",
+    "conditions": "Historical controls, development, baselines and measured outcomes from the first study. Conditions and separate run records are in the linked index.",
+    "source": "../README.md",
+    "points": [
+      {
+        "label": "First study, Primary pass rate, seed 0",
+        "baseline": 0.7166666666666667,
+        "value": 0.7166666666666667
+      },
+      {
+        "label": "First study, Primary pass rate, seed 1",
+        "baseline": 0.7,
+        "value": 0.8
+      },
+      {
+        "label": "First study, Primary pass rate, seed 2",
+        "baseline": 0.5666666666666667,
+        "value": 0.7666666666666667
+      },
+      {
+        "label": "First study, Primary pass rate, direct",
+        "baseline": 0.7843137254901961,
+        "value": 0.7058823529411765
+      },
+      {
+        "label": "First study, Primary pass rate, linkage",
+        "baseline": 0.6124031007751938,
+        "value": 0.7829457364341085
+      },
+      {
+        "label": "First study, Primary pass rate, equal input width",
+        "baseline": 0.55,
+        "value": 0.8
+      },
+      {
+        "label": "First study, Primary mean trajectory score",
+        "baseline": 0.7515497278546314,
+        "value": 0.7611111111109562
+      },
+      {
+        "label": "First study, Primary mean completion tokens",
+        "baseline": 21421.422222222223,
+        "value": 1903.7444444444445
+      },
+      {
+        "label": "First study, Primary invalid outputs",
+        "baseline": 11,
+        "value": 42
+      },
+      {
+        "label": "First study, Primary length stops",
+        "baseline": 1,
+        "value": 0
+      },
+      {
+        "label": "First study, Primary normal stops with a passing edit by 2048 tokens, count",
+        "baseline": 0,
+        "value": 137
+      },
+      {
+        "label": "First study, Primary normal stops with a passing edit by 4096 tokens, count",
+        "baseline": 0,
+        "value": 137
+      },
+      {
+        "label": "First study, Primary normal stops with a passing edit by 8192 tokens, count",
+        "baseline": 0,
+        "value": 137
+      },
+      {
+        "label": "First study, Primary normal stops with a passing edit by 16384 tokens, count",
+        "baseline": 15,
+        "value": 137
+      },
+      {
+        "label": "First study, Primary normal stops with a passing edit by 32000 tokens, count",
+        "baseline": 119,
+        "value": 137
+      },
+      {
+        "label": "First study, Primary generation seconds for 60 requests, seed 0",
+        "baseline": 609.516490914,
+        "value": 48.25725533900004
+      },
+      {
+        "label": "First study, Primary generation seconds for 60 requests, seed 1",
+        "baseline": 588.9011194869998,
+        "value": 34.140512057999786
+      },
+      {
+        "label": "First study, Primary generation seconds for 60 requests, seed 2",
+        "baseline": 608.672529164,
+        "value": 35.62390100099992
+      },
+      {
+        "label": "First study, Manuals passing on all three seeds out of 60",
+        "baseline": 23,
+        "value": 28
+      },
+      {
+        "label": "First study, Pass rate on the upstream checkout",
+        "baseline": 0.65,
+        "value": 0.7944444444444444
+      },
+      {
+        "label": "First study, Pass rate after rewording the manual",
+        "baseline": 0.6222222222222222,
+        "value": 0.0
+      },
+      {
+        "label": "First study, Passes on the wrong same-width manual, out of 180",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "First study, Ten-second walking success rate",
+        "baseline": 0.8111111111111111,
+        "value": 0.7611111111111111
+      },
+      {
+        "label": "First study, GSM8K accuracy at 4096 tokens",
+        "baseline": 0.97,
+        "value": 0.9433333333333334
+      },
+      {
+        "label": "First study, ARC-Challenge accuracy at 4096 tokens",
+        "baseline": 0.96,
+        "value": 0.9566666666666667
+      },
+      {
+        "label": "First study, Structured JSON accuracy at 4096 tokens",
+        "baseline": 1.0,
+        "value": 1.0
+      },
+      {
+        "label": "First study, Fault diagnosis from a short trace, exact labels",
+        "baseline": 168,
+        "value": 48
+      },
+      {
+        "label": "First study, Fault diagnosis from a short trace, invalid responses",
+        "baseline": 1,
+        "value": 0
+      },
+      {
+        "label": "First study, Fault diagnosis from a short trace, false repairs on healthy controls",
+        "baseline": 41,
+        "value": 72
+      },
+      {
+        "label": "First study, Fault diagnosis from a short trace, falls after reset",
+        "baseline": 41,
+        "value": 44
+      },
+      {
+        "label": "First study, Fault diagnosis from a short trace, walks after reset",
+        "baseline": 175,
+        "value": 157
+      },
+      {
+        "label": "First study, Fresh manuals at 4096 tokens, pass rate",
+        "baseline": 0.0,
+        "value": 0.7722222222222223
+      },
+      {
+        "label": "First study, Fresh manuals at 4096 tokens, mean score",
+        "baseline": 0.0,
+        "value": 0.772222222221964
+      },
+      {
+        "label": "First study, Fresh manuals at 4096 tokens, mean completion tokens",
+        "baseline": 4096.0,
+        "value": 1901.1
+      },
+      {
+        "label": "First study, Fresh manuals at 4096 tokens, length stops",
+        "baseline": 180,
+        "value": 1
+      },
+      {
+        "label": "First study, Fresh manuals at 4096 tokens, invalid outputs",
+        "baseline": 180,
+        "value": 39
+      },
+      {
+        "label": "First study, Fresh manuals at 4096 tokens, pass rate for seed 0",
+        "baseline": 0.0,
+        "value": 0.75
+      },
+      {
+        "label": "First study, Fresh manuals at 4096 tokens, pass rate for seed 1",
+        "baseline": 0.0,
+        "value": 0.8
+      },
+      {
+        "label": "First study, Fresh manuals at 4096 tokens, pass rate for seed 2",
+        "baseline": 0.0,
+        "value": 0.7666666666666667
+      },
+      {
+        "label": "First study, Upstream replay passed",
+        "baseline": 117,
+        "value": 143
+      },
+      {
+        "label": "First study, Reworded manual passed",
+        "baseline": 112,
+        "value": 0
+      },
+      {
+        "label": "First study, Upstream replay mean completion tokens",
+        "baseline": 22171.972222222223,
+        "value": 1899.8055555555557
+      },
+      {
+        "label": "First study, Reworded manual mean completion tokens",
+        "baseline": 22502.594444444443,
+        "value": 2739.677777777778
+      },
+      {
+        "label": "First study, Upstream replay errors",
+        "baseline": 12,
+        "value": 35
+      },
+      {
+        "label": "First study, Reworded manual errors",
+        "baseline": 18,
+        "value": 138
+      },
+      {
+        "label": "First study, Upstream replay truncated",
+        "baseline": 5,
+        "value": 0
+      },
+      {
+        "label": "First study, Reworded manual truncated",
+        "baseline": 4,
+        "value": 4
+      },
+      {
+        "label": "First study, Pass count with a worked example for the original model vs the selected model without an example",
+        "baseline": 124,
+        "value": 137
+      },
+      {
+        "label": "First study, Fresh manuals, pass count with a worked example for the original model vs the selected model without an example",
+        "baseline": 0,
+        "value": 139
+      },
+      {
+        "label": "First study, Pass count on the primary 180 attempts",
+        "baseline": 119,
+        "value": 137
+      },
+      {
+        "label": "First study, Walks reaching target on the primary 180 attempts",
+        "baseline": 146,
+        "value": 137
+      },
+      {
+        "label": "First study, Matched reruns, passed both",
+        "baseline": 87,
+        "value": 120
+      },
+      {
+        "label": "First study, Matched reruns, failed both",
+        "baseline": 31,
+        "value": 20
+      },
+      {
+        "label": "First study, Matched reruns, passed primary only",
+        "baseline": 32,
+        "value": 17
+      },
+      {
+        "label": "First study, Matched reruns, passed repeat only",
+        "baseline": 30,
+        "value": 23
+      },
+      {
+        "label": "First study, Matched reruns, same nonempty answer",
+        "baseline": 3,
+        "value": 69
+      },
+      {
+        "label": "First study, Matched reruns, empty both",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "First study, Primary passes after removing command history conversion",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "First study, Five-second walks out of 540 with new faults and controls, unchanged",
+        "baseline": 369,
+        "value": 345
+      },
+      {
+        "label": "First study, Five-second walks out of 540 with new faults and controls, monitor",
+        "baseline": 436,
+        "value": 410
+      },
+      {
+        "label": "First study, math correct, seed 0",
+        "baseline": 193,
+        "value": 188
+      },
+      {
+        "label": "First study, math correct, seed 1",
+        "baseline": 194,
+        "value": 185
+      },
+      {
+        "label": "First study, math correct, seed 2",
+        "baseline": 195,
+        "value": 193
+      },
+      {
+        "label": "First study, math mean tokens per run",
+        "baseline": 270.755,
+        "value": 259.3283333333333
+      },
+      {
+        "label": "First study, math truncated per run",
+        "baseline": 0.0,
+        "value": 0.0
+      },
+      {
+        "label": "First study, science correct, seed 0",
+        "baseline": 97,
+        "value": 93
+      },
+      {
+        "label": "First study, science correct, seed 1",
+        "baseline": 96,
+        "value": 97
+      },
+      {
+        "label": "First study, science correct, seed 2",
+        "baseline": 95,
+        "value": 97
+      },
+      {
+        "label": "First study, science mean tokens per run",
+        "baseline": 115.52999999999999,
+        "value": 121.02
+      },
+      {
+        "label": "First study, science truncated per run",
+        "baseline": 0.0,
+        "value": 0.0
+      },
+      {
+        "label": "First study, tools correct, seed 0",
+        "baseline": 60,
+        "value": 60
+      },
+      {
+        "label": "First study, tools correct, seed 1",
+        "baseline": 60,
+        "value": 60
+      },
+      {
+        "label": "First study, tools correct, seed 2",
+        "baseline": 60,
+        "value": 60
+      },
+      {
+        "label": "First study, tools mean tokens per run",
+        "baseline": 125.01666666666667,
+        "value": 111.87222222222222
+      },
+      {
+        "label": "First study, tools truncated per run",
+        "baseline": 0.0,
+        "value": 0.0
+      },
+      {
+        "label": "First study, replay generation seconds, seed 0",
+        "baseline": 647.168781326,
+        "value": 37.208603448000304
+      },
+      {
+        "label": "First study, replay generation seconds, seed 1",
+        "baseline": 631.7251561369999,
+        "value": 35.07183392500019
+      },
+      {
+        "label": "First study, replay generation seconds, seed 2",
+        "baseline": 611.6655917560001,
+        "value": 41.58020779900016
+      },
+      {
+        "label": "First study, notes generation seconds, seed 0",
+        "baseline": 659.910279961,
+        "value": 62.075016667
+      },
+      {
+        "label": "First study, notes generation seconds, seed 1",
+        "baseline": 635.04442318,
+        "value": 233.208991856
+      },
+      {
+        "label": "First study, notes generation seconds, seed 2",
+        "baseline": 621.3519384380002,
+        "value": 268.356566896
+      },
+      {
+        "label": "First study, budget generation seconds, seed 0",
+        "baseline": 92.52039557399999,
+        "value": 39.45256241200002
+      },
+      {
+        "label": "First study, budget generation seconds, seed 1",
+        "baseline": 83.636248067,
+        "value": 47.639673356
+      },
+      {
+        "label": "First study, budget generation seconds, seed 2",
+        "baseline": 81.17017504300003,
+        "value": 34.628484719000085
+      },
+      {
+        "label": "First study, GSM8K remaining correct responses",
+        "baseline": 3253,
+        "value": 3212
+      },
+      {
+        "label": "First study, GSM8K remaining attempts",
+        "baseline": 3357,
+        "value": 3357
+      },
+      {
+        "label": "First study, GSM8K remaining correct, seed 0",
+        "baseline": 1084,
+        "value": 1073
+      },
+      {
+        "label": "First study, GSM8K remaining correct, seed 1",
+        "baseline": 1087,
+        "value": 1072
+      },
+      {
+        "label": "First study, GSM8K remaining correct, seed 2",
+        "baseline": 1082,
+        "value": 1067
+      },
+      {
+        "label": "First study, IFEval strict correct responses",
+        "baseline": 1465,
+        "value": 1344
+      },
+      {
+        "label": "First study, IFEval strict attempts",
+        "baseline": 1623,
+        "value": 1623
+      },
+      {
+        "label": "First study, IFEval strict correct, seed 0",
+        "baseline": 493,
+        "value": 450
+      },
+      {
+        "label": "First study, IFEval strict correct, seed 1",
+        "baseline": 485,
+        "value": 454
+      },
+      {
+        "label": "First study, IFEval strict correct, seed 2",
+        "baseline": 487,
+        "value": 440
+      },
+      {
+        "label": "First study, IFEval individual constraints met out of 2502",
+        "baseline": 2324,
+        "value": 2194
+      },
+      {
+        "label": "First study, primary after structural retries, passes",
+        "baseline": 44,
+        "value": 58
+      },
+      {
+        "label": "First study, primary after structural retries, attempts",
+        "baseline": 61,
+        "value": 82
+      },
+      {
+        "label": "First study, primary after structural retries, no edit",
+        "baseline": 0,
+        "value": 2
+      },
+      {
+        "label": "First study, primary after structural retries, wrong edits",
+        "baseline": 16,
+        "value": 0
+      },
+      {
+        "label": "First study, primary after structural retries, tokens",
+        "baseline": 1301505,
+        "value": 156777
+      },
+      {
+        "label": "First study, primary fresh pose walks out of 180, first",
+        "baseline": 156,
+        "value": 129
+      },
+      {
+        "label": "First study, primary fresh pose walks out of 180, retry",
+        "baseline": 159,
+        "value": 174
+      },
+      {
+        "label": "First study, replay after structural retries, passes",
+        "baseline": 46,
+        "value": 58
+      },
+      {
+        "label": "First study, replay after structural retries, attempts",
+        "baseline": 65,
+        "value": 74
+      },
+      {
+        "label": "First study, replay after structural retries, no edit",
+        "baseline": 0,
+        "value": 1
+      },
+      {
+        "label": "First study, replay after structural retries, wrong edits",
+        "baseline": 14,
+        "value": 1
+      },
+      {
+        "label": "First study, replay after structural retries, tokens",
+        "baseline": 1461509,
+        "value": 140160
+      },
+      {
+        "label": "First study, replay fresh pose walks out of 180, first",
+        "baseline": 144,
+        "value": 144
+      },
+      {
+        "label": "First study, replay fresh pose walks out of 180, retry",
+        "baseline": 159,
+        "value": 174
+      },
+      {
+        "label": "First study, notes after structural retries, passes",
+        "baseline": 44,
+        "value": 0
+      },
+      {
+        "label": "First study, notes after structural retries, attempts",
+        "baseline": 67,
+        "value": 146
+      },
+      {
+        "label": "First study, notes after structural retries, no edit",
+        "baseline": 0,
+        "value": 29
+      },
+      {
+        "label": "First study, notes after structural retries, wrong edits",
+        "baseline": 16,
+        "value": 31
+      },
+      {
+        "label": "First study, notes after structural retries, tokens",
+        "baseline": 1555747,
+        "value": 419401
+      },
+      {
+        "label": "First study, notes fresh pose walks out of 180, first",
+        "baseline": 138,
+        "value": 0
+      },
+      {
+        "label": "First study, notes fresh pose walks out of 180, retry",
+        "baseline": 156,
+        "value": 0
+      },
+      {
+        "label": "First study, budget after structural retries, passes",
+        "baseline": 0,
+        "value": 60
+      },
+      {
+        "label": "First study, budget after structural retries, attempts",
+        "baseline": 180,
+        "value": 76
+      },
+      {
+        "label": "First study, budget after structural retries, no edit",
+        "baseline": 60,
+        "value": 0
+      },
+      {
+        "label": "First study, budget after structural retries, wrong edits",
+        "baseline": 0,
+        "value": 0
+      },
+      {
+        "label": "First study, budget after structural retries, tokens",
+        "baseline": 737280,
+        "value": 143699
+      },
+      {
+        "label": "First study, budget fresh pose walks out of 180, first",
+        "baseline": 0,
+        "value": 135
+      },
+      {
+        "label": "First study, budget fresh pose walks out of 180, retry",
+        "baseline": 0,
+        "value": 180
+      },
+      {
+        "label": "First study, First fit, ordinary vs reversed rows within table, passed",
+        "baseline": 140,
+        "value": 0
+      },
+      {
+        "label": "First study, First fit, ordinary vs reversed rows within table, errors",
+        "baseline": 37,
+        "value": 46
+      },
+      {
+        "label": "First study, First fit, ordinary vs reversed rows within table, mean completion tokens",
+        "baseline": 1904.3055555555557,
+        "value": 1897.388888888889
+      },
+      {
+        "label": "First study, First fit, ordinary vs reversed rows within table, truncated",
+        "baseline": 1,
+        "value": 0
+      },
+      {
+        "label": "First study, First fit, ordinary vs reversed rows within sentences, passed",
+        "baseline": 19,
+        "value": 0
+      },
+      {
+        "label": "First study, First fit, ordinary vs reversed rows within sentences, errors",
+        "baseline": 139,
+        "value": 136
+      },
+      {
+        "label": "First study, First fit, ordinary vs reversed rows within sentences, mean completion tokens",
+        "baseline": 2051.311111111111,
+        "value": 2026.5666666666666
+      },
+      {
+        "label": "First study, First fit, ordinary vs reversed rows within sentences, truncated",
+        "baseline": 4,
+        "value": 6
+      },
+      {
+        "label": "First study, All GSM8K correct out of 3957",
+        "baseline": 3835,
+        "value": 3778
+      }
+    ]
+  }
+]
