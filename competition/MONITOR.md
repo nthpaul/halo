@@ -79,6 +79,52 @@ All untouched healthy controls walked. With a fault and no intervention, 120, 14
 
 Confirmation avoided every healthy intervention here. The 95% Wilson upper bound on a false call is 0.213% per five-second walk at each speed. The extra time had a cost. At the fastest speed, seed 1025204 fell with either delay. On seed 1025117, confirmation rejected a correct diagnosis and eventually made it again. It corrected the hip at 2.22 seconds, 0.44 seconds after the immediate rule. The robot fell at 3.14 seconds. The experiment gives no single best rule for every speed.
 
+## Can it tell a shove from a broken motor?
+
+A push changes several joints at once. The 50 Hz detector sometimes explains this motion by blaming a healthy ankle. We applied a sideways force at the pelvis for 100 ms on each of 120 fresh starts, repeating each start with no force and two magnitudes. We specify the push by impulse divided by whole-body mass. Its actual effect depends on how the feet contact the floor. No motor was reversed.
+
+| Impulse / mass | False interventions, immediate | False interventions, confirmed | Falls without action | Falls with immediate action | Falls with confirmation |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| None | 0 | 0 | 0 | 0 | 0 |
+| 0.2 m/s | 40 | 27 | 0 | 0 | 0 |
+| 0.4 m/s | 58 | 45 | 1 | 7 | 1 |
+
+At the higher force, six robots that stayed upright without help fell after an immediate correction. At 2.10 s on seed 1146027 the detector blamed the right ankle roll. It reversed the joint at 2.12 s. The robot fell at 2.92 s. Confirmation rejected this alarm at 2.20 s, but its 45 wrong interventions on other starts show why counting falls alone misses a problem.
+
+### What happened when the command changed?
+
+The motors get a new target every 20 ms. We measured joint speed 2 ms before, at and 2 ms after each update. A change in target should leave a corresponding change in acceleration. A sustained push can move the robot a long way while contributing little to that particular change.
+
+The [new rule](../agentmimic_tasks/diagnosis/edge_model.py) predicts `v_after − 2 v_at + v_before` from the change in requested offsets. It fits the same 32 healthy calibration walks. For each motor, it considers a reversal starting at this command or a reversal already present on the previous command. It keeps the better cumulative score, subtracts 0.1 and floors it at zero. The evidence cost and threshold 24 are the same as for the earlier motor check. It can change one sign at the next command, 18 ms after the last speed sample.
+
+We checked this idea on earlier recordings and fixed the rule before 120 new starts. Each start has five versions at 0.5 m/s. A pulse has the higher strength above. The motor and pulse can happen separately or together. Both share the same initial state with the untreated walk. Each row below represents 120 five-second trials without added noise. We count a correction only after the motor could affect the readings.
+
+| Events | Falls without action | Falls, immediate | Falls, confirmed | Falls, three readings | Correct motor changes, three readings | Walks passed, three readings |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Neither | 0 | 0 | 0 | 0 | No actions | 120 |
+| Push only | 1 | 7 | 1 | 1 | No actions | 117 |
+| Motor only | 46 | 0 | 0 | 0 | 120 | 118 |
+| Random timing | 59 | 14 | 7 | 3 | 119 | 112 |
+| Same instant | 70 | 5 | 8 | 4 | 119 | 111 |
+
+On pushed robots with healthy motors, the three readings gave zero false interventions, versus 62 immediate and 41 confirmed. The 95% Wilson interval for zero in 120 extends to 3.10%. On simultaneous events, the interval for 119 correct changes in 120 is 95.43% to 99.85%. The immediate rule also completed 111 walks in this condition. A diagnosis alone cannot guarantee recovery.
+
+Only six random pulses were active when the sign changed. Two untreated walks ended before the planned pulse and two during it. We kept all starts. The three readings prevented 57 falls and caused one in this group. On seed 1254115 the right hip yaw reversed at 1.38 s, the correct repair took effect at 1.48 s and a push arrived at 2.654 s. The repaired robot fell at 3.68 s. Its untreated twin stayed up and covered 2.088 m.
+
+### When do the extra readings hurt?
+
+Taking a second difference amplifies noise. We added independent Gaussian noise only to the copies of joint speed used for monitoring. Both older detectors see the same center readings. The new detector uses the known standard deviation `σ` to add `6σ²` to each diagonal entry of the covariance. It considers only motor faults. These are comparisons of complete systems. The extra speed readings, accurate timing, narrower fault set and known noise level are all advantages.
+
+| Simultaneous events | Falls, immediate | Falls, confirmed | Falls, three readings | Median delay for correct changes, three readings |
+| --- | ---: | ---: | ---: | ---: |
+| Clean | 5 | 8 | 4 | 100 ms |
+| σ = 0.01 rad/s | 5 | 8 | 7 | 180 ms |
+| σ = 0.05 rad/s | 6 | 7 | 20 | 440 ms |
+
+The highest noise level still gave 112 correct changes in 120 starts. The robot often fell despite the right diagnosis. Noise levels are illustrative. A real speed sensor might filter readings, deliver them late or share errors across samples. The controller and inner servo always received accurate measurements in this test.
+
+As a separate check, we replayed the earlier development recordings with 0.05 rad/s noise. Giving the detector the correct noise level yielded 58 correct calls on 60 motor reversals. Reusing its clean calibration without the variance adjustment gave 46 correct calls, three premature or wrong calls and 11 misses. These are repeated recordings. They give no new estimate of falls.
+
 ## Two repairs in the same walk
 
 A separate experiment takes each saved controller edit from the [walking test](WALKING.md) and adds a motor error, a velocity error or neither. Each triplet has the same starting state. The monitor needs a separate stream of joint measurements and requested physical offsets on the body side of the new interface. Missing and invalid edits always fail. Each system has 540 opportunities. Uncertainty estimates resample all nine trials for each hardware manual together.
@@ -98,6 +144,8 @@ python3 "$task/monitor_eval.py" --scene "$G1_XML" --out "$out/direction"
 python3 "$task/response_eval.py" --scene "$G1_XML" --out "$out/response"
 python3 "$task/endurance.py" --scene "$G1_XML" --out "$out/endurance"
 python3 "$task/confirmation.py" --scene "$G1_XML" --out "$out/confirmation"
+python3 "$task/disturbance.py" --scene "$G1_XML" --out "$out/disturbance"
+python3 "$task/edge_eval.py" --scene "$G1_XML" --out "$out/edge"
 python3 "$task/combined.py" --scene "$G1_XML" --trial "$DATA" --out "$out/combined"
 echo "$out"
 ```
