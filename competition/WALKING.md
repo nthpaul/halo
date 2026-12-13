@@ -43,6 +43,12 @@ with a median time to fall of 0.80 seconds. The median forward distance dropped 
 0.042 m. This isolates one way a single-step test can miss a bad conversion. Other kinds of errors
 could also make a model's edit fail.
 
+The [second check](../agentmimic_tasks/surgery/learned_history.py) repeats the column replacement
+on the actual edits from both models. It first checks that the saved weights reproduce each
+recorded score. It then verifies the first command at each of the four starts and scores the
+remaining sequence with the replacement in place. This check uses synthetic trajectories.
+It records losses, improvements, unchanged outcomes and missing edits separately.
+
 ## Reproduce the measurements
 
 Use Python with NumPy and MuJoCo. We tested NumPy 2.4.6 and MuJoCo 3.3.7. Rendering also uses Pillow,
@@ -52,7 +58,8 @@ at the pinned checkout above. The scene uses the meshes alongside it.
 Set `DATA` to a directory with the frozen `items.jsonl` of G1 `HwItem.to_dict()` values in order and
 `weights/{base,trained}/seed{0,1,2}/<item_id>.npz`. Keep all six directories. Missing files indicate
 answers with no usable edit. Only the isolated answer checker executes model code. These scripts
-read finite numeric arrays with pickle disabled.
+read finite numeric arrays with pickle disabled. For the second check, use the full output
+directory of the paired command, including `paired.json` and all six `answers.jsonl` files.
 
 Run from the repository root. Each run writes new files outside the repository.
 
@@ -65,6 +72,7 @@ export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 
 python "$ctrl/command_history.py" --scene "$scene" --items "$DATA/items.jsonl" \
   --out "$out/history.jsonl"
+python agentmimic_tasks/surgery/learned_history.py --trial "$DATA" --out "$out/learned-history"
 python "$ctrl/walking.py" --scene "$scene" --items "$DATA/items.jsonl" \
   --weights "$DATA/weights" --out "$out/trials.jsonl"
 python "$ctrl/walking_stats.py" --items "$DATA/items.jsonl" \
