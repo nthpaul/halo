@@ -1,0 +1,80 @@
+# Can a robot catch a reversal without an alert?
+
+A detector calibrated on healthy motion prevented all 87 falls in 720 matched five-second simulations. It also intervened once on a healthy robot. In a longer test, an unnecessary correction made a healthy robot fall. In another test, it acted on the ankle before a hip error appeared.
+
+These are experiments with a numerical monitor. Inkling writes controller edits before a walk. It has no role in the live decision. The [alert study](DIAGNOSIS.md) gives the solver a starting time. Here neither detector knows when to start looking.
+
+## What changed
+
+At 50 Hz the monitor sees angles relative to the standing pose, reported angular velocities and requested angle offsets for all 12 joints. Each walk contains at most one persistent sign error. A motor error reverses an angle offset before the servo. A sensor error reverses the speed reading delivered to the walking policy and monitor. The 500 Hz servo still gets accurate feedback. The simulation leaves the mechanics and motor torques under the original servo's control.
+
+Both detectors start at the first reading. They can make one decision. On the next control tick the simulator compensates by changing the sign of the selected channel for the rest of the walk. A false call has the same consequences as a correct one.
+
+## Why watch the whole leg?
+
+At startup a healthy joint can move away from its target. The first detector uses the [direction rule](DIAGNOSIS.md#what-the-solver-sees) and requires eight consecutive windows to agree. The windows overlap. Its earliest decision at 0.48 seconds uses only 24 distinct observations. In an initial set of 360 walks it prevented 35 falls and induced 22. Nineteen of the 22 followed calls before any sign of the fault was observable.
+
+The second detector learns how the leg usually responds. During 32 healthy calibration walks we perturb the target of each joint independently by Gaussian noise with standard deviation 0.03 radians. We use 7,968 pairs of adjacent observations to fit one linear predictor. The inputs are the current velocities and the differences between requested and measured angles. The outputs are all 12 velocities one tick later.
+
+At every tick, the monitor compares two explanations of the measured motion. Did the leg respond to the command sent, or does reversing just one joint's command give a better prediction? It also checks whether the change in each angle agrees with the reported speed. The scores accumulate separately for each joint and error type.
+
+- Each candidate motor reversal gives a different prediction error across the leg. Use the covariance of healthy residuals to measure its squared Mahalanobis distance `d²`. The cost is `6.5 log(1 + d²)`. This reduces the influence of large errors at impact.
+- Divide each angle difference by 20 ms and compare it with the average of the two reported speeds. Divide the discrepancy by its healthy standard deviation to get `z` and charge `log(1 + z²)`. Reverse both speed readings for the alternative.
+- Each score starts at zero. Add normal cost minus alternative cost minus 0.1, with a floor of zero. The thresholds are 24 for a motor and 8 for a speed reading. Act once the largest ratio of score to threshold reaches one. These ratios have no probability interpretation.
+
+Only healthy data entered the fit. The detector design and thresholds used 90 earlier labeled examples, including the 72 cases from the alert study. The earlier 360 results motivated the new method. We fixed the new procedure before the two comparisons below. They compare complete systems with different calibration and decision rules.
+
+## Fresh walks
+
+The first experiment has 240 reversals of each type and 240 healthy controls. Onsets range from 0.80 to 3.18 seconds. The second has 120 per group, onsets from 0.02 to 2.40 seconds and independent Gaussian noise added only to both monitors' copies. The noise standard deviations are 0.001 radians and 0.05 radians per second. Timing and noise change together.
+
+| Setting | Detector | Falls | Prevented | Induced | Faults identified | False calls on healthy walks | Walks passed |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original signals | Off | 87 | | | | | 610/720 |
+| Original signals | Direction | 74 | 70 | 57 | 420/480 | 21/240 | 639/720 |
+| Original signals | Prediction | 0 | 87 | 0 | 480/480 | 1/240 | 720/720 |
+| Earlier onsets and noise | Off | 47 | | | | | 297/360 |
+| Earlier onsets and noise | Direction | 19 | 42 | 14 | 225/240 | 7/120 | 336/360 |
+| Earlier onsets and noise | Prediction | 0 | 47 | 0 | 240/240 | 0/120 | 360/360 |
+
+A fall means the pelvis drops below 0.5 m. A pass also requires at least 90% of the distance of the healthy twin. All untreated falls followed motor target reversals. The clean comparison estimates a reduction in fall rate of 12.08 percentage points. Its 95% interval spans 11.11 to 13.06 points, resampling whole paired walks within each fault label and the healthy group 10,000 times with seed 0.
+
+The median time to correction among correctly diagnosed faults was 100 ms in each set. That measures simulated motion from onset until compensation. Sixteen clean and 17 noisy corrections took more than 340 ms. On clean seed 881037 the left ankle pitch target reversed at 0.86 seconds. The detector called it at 0.96 seconds and acted at 0.98. The untreated robot fell at 2.84 seconds. Only two of 20 left ankle pitch reversals led to an untreated fall.
+
+On healthy seed 881116 the detector reversed a left knee target at 0.38 seconds. The robot stayed up but covered 2.150 m instead of 2.259 m. The 95% Wilson interval for the healthy false call rate is 0.07% to 2.32% per five-second walk.
+
+## Could it make a healthy robot fall?
+
+Yes. We left the detector frozen and tested 120 fresh starts at each of three commanded speeds. All 360 untreated walks lasted the full minute. At 0.25 m/s, seed 982049, the detector blamed the right ankle pitch at 0.52 seconds and reversed the target at 0.54. The robot fell at 1.68 seconds. Its healthy twin walked 13.66 m. The other 359 runs had no calls. We saw no new alarms after the first five seconds.
+
+| Requested speed | False calls | Falls caused | 95% Wilson interval for calls per walk |
+| --- | ---: | ---: | ---: |
+| 0.25 m/s | 1/120 | 1 | 0.15% to 4.57% |
+| 0.50 m/s | 0/120 | 0 | 0% to 3.10% |
+| 0.75 m/s | 0/120 | 0 | 0% to 3.10% |
+
+The three rows reuse the same starting states. One event cannot establish that slower walking increases risk. It does show the cost of applying a permanent correction on a single decision.
+
+## Two repairs in the same walk
+
+A separate experiment takes each saved controller edit from the [walking test](WALKING.md) and adds a motor error, a velocity error or neither. Each triplet has the same starting state. The monitor needs a separate stream of joint measurements and requested physical offsets on the body side of the new interface. Missing and invalid edits always fail. Each system has 540 opportunities. Uncertainty estimates resample all nine trials for each hardware manual together.
+
+Even with the exact algebraic conversion, the monitor made a consequential mistake. It called the left ankle pitch at 0.32 seconds on seed 912013 and acted at 0.34. A right hip yaw error arrived at 1.02. Without intervention the robot stayed upright but covered only 1.198 m. With the premature action it fell at 1.74 seconds. Across all 540 trials with the exact conversion the monitor prevented 65 falls and induced one.
+
+## Rerun
+
+Use the [pinned Unitree scene and simulator versions](DIAGNOSIS.md#reproduce-the-simulation). Set `G1_XML` to the scene and `DATA` to the paired evaluation directory. Each command requires a fresh output directory. The first three regenerate their own schedules. The last one reads the model scores and arrays.
+
+```bash
+set -euo pipefail
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+task=agentmimic_tasks/diagnosis
+out=$(mktemp -d)
+python3 "$task/monitor_eval.py" --scene "$G1_XML" --out "$out/direction"
+python3 "$task/response_eval.py" --scene "$G1_XML" --out "$out/response"
+python3 "$task/endurance.py" --scene "$G1_XML" --out "$out/endurance"
+python3 "$task/combined.py" --scene "$G1_XML" --trial "$DATA" --out "$out/combined"
+echo "$out"
+```
+
+The comparison uses the single-fault setting of [EDIT](https://arxiv.org/abs/2612.14417) as motivation. [De Luca and Mattone](https://www.diag.uniroma1.it/~labrob/pub/papers/IROS05_FDI.pdf) describe identifying robot actuator faults from residuals. Our accumulation rule follows the idea of [Page's cumulative sum](https://doi.org/10.1093/biomet/41.1-2.100). This study measures a specific sign correction on one simulated body and one walking controller. It does not demonstrate recovery from mechanical damage or reversed actuator torque on a physical robot.

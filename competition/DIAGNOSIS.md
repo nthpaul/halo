@@ -2,7 +2,7 @@
 
 A simulated Unitree G1 receives an alert as it walks. The solver sees 320 ms of command and sensor evidence for all 12 leg joints. It must name a single fault and joint, or say the robot is healthy. The task separates getting the diagnosis right from walking successfully after a reset.
 
-[EDIT, §4.1](https://arxiv.org/html/2612.14417v1) already studies undisclosed sign reversals and online policy weight edits. Here we isolate a single diagnosis on G1, include false alerts, and evaluate a predetermined interface correction on a second run. The walking policy stays fixed. The experiment measures neither online recovery time nor hardware reliability.
+[EDIT, §4.1](https://arxiv.org/html/2612.14417v1) already studies undisclosed sign reversals and online policy weight edits. Here we isolate a single diagnosis on G1, include false alerts, and evaluate a predetermined interface correction on a second run. The walking policy stays fixed. For the separate test without an alert, see [continuous monitoring](MONITOR.md).
 
 ## Reproduce the simulation
 
