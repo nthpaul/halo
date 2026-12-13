@@ -63,6 +63,8 @@ def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes], rev
         summary = out / "paired.json"
     else:
         command = ["python3", str(SCRIPTS / "surgery/secondary.py"), model, "--baseline", BASE, "--inputs", "/tmp"]
+        if mode == "math":
+            command.append("--remaining-math")
         summary = out / "summary.json"
     if revision:
         command.extend(["--model-revision", revision])
@@ -80,15 +82,15 @@ def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes], rev
 def main(model: str, name: str, mode: str = "primary", inputs: str = "", revision: str = "") -> None:
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", name):
         raise ValueError("invalid run name")
-    if mode not in {"primary", "development", "secondary", "notes", "example", "budget"}:
-        raise ValueError("expected primary, development, secondary, notes, example or budget")
-    if mode == "budget" and not revision:
-        raise ValueError("the budget comparison requires a pinned trained model")
+    if mode not in {"primary", "development", "secondary", "notes", "example", "budget", "math"}:
+        raise ValueError("expected primary, development, secondary, notes, example, budget or math")
+    if mode in {"budget", "math"} and not revision:
+        raise ValueError(f"the {mode} comparison requires a pinned trained model")
     if revision and (mode == "development" or model == BASE or not re.fullmatch("[a-f0-9]{40}", revision)):
         raise ValueError("expected a trained Hub model and commit for evaluation")
     data = {}
-    if mode == "secondary":
-        for stem in ("diagnosis", "math", "science", "tools"):
+    if mode in {"secondary", "math"}:
+        for stem in ("math",) if mode == "math" else ("diagnosis", "math", "science", "tools"):
             file = Path(inputs, f"{stem}.jsonl")
             data[file.name] = file.read_bytes()
     logger.info("%s", evaluate.remote(model, name, mode, data, revision))

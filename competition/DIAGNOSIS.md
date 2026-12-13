@@ -49,6 +49,21 @@ The primary metric is exact fault type and joint, or a healthy decision on a hea
 
 `comparison.json` reports each sampling run, pooled counts and matched outcomes on diagnosis and walking. Three samples repeat the same 72 physical scenarios. This experiment assumes a known alert, accurate positions, clean timing and at most one affected channel. It does not test alert detection, simultaneous faults or recovery after a real fall.
 
+## Did learning the wiring also teach diagnosis?
+
+The trained model tried to repair every healthy robot. Acting on its answers led to fewer successful walks than leaving the robot alone. The signal rule left all 24 healthy robots alone.
+
+| Method | Motor correct | Sensor correct | Healthy correct | All correct | Walked after reset |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Leave every channel alone | 0/24 | 0/24 | 24/24 | 24/72 | 58/72 |
+| Signal rule | 22/24 | 24/24 | 24/24 | 70/72 | 71/72 |
+| Original Inkling | 66/72 | 71/72 | 31/72 | 168/216 | 175/216 |
+| Trained Inkling | 8/72 | 40/72 | 0/72 | 48/216 | 157/216 |
+
+The two fixed methods ran once each. For seeds 0, 1 and 2, original Inkling got 56, 57 and 55 cases right. The trained model got 18, 16 and 14. Of the 216 paired answers, 47 were both correct, 121 were correct only before training, one was correct only after training and 47 were both wrong. One original answer ran out of tokens.
+
+Without any change, 174 of the 216 repeated walks met the distance target. The original model recovered 40 failed walks and spoiled 39 successes. The trained model recovered six and spoiled 23. In the matched runs, both passed 126 walks, only the original passed 49, only the trained model passed 31 and neither passed ten. A successful walk alone is weak evidence for a correct diagnosis here. Most of the untreated robots could already walk.
+
 ## Could a correction still help during the same walk?
 
 This supplementary test reuses all 72 scenarios after the restart study. It uses the fixed signal rule. No language model runs in the control loop. The first 17 commands stay unchanged, including the command recorded at +320 ms. The earliest correction takes effect at +340 ms. With the same sensor record and decision, also wait an extra 100 or 300 ms before intervening. Compare against access to the true fault at each delay. The experiment checks that each run matches the untreated robot's physical state and previous action up to the intervention.

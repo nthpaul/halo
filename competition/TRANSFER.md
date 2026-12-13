@@ -58,6 +58,23 @@ Use a disposable H200 environment with the Halo image `public.ecr.aws/whitecircl
 
 The scorer executes untrusted model-written Python. Prefetch the two model revisions, tokenizer files and evaluator, mount the cache read-only and run with `HF_HUB_OFFLINE=1`, no credentials and networking disabled. Static checks and subprocess limits alone cannot isolate Python. Use a dedicated, empty output volume and keep port 8000 free. The paired evaluator prints its output path. Set `DATA` to that directory for the remaining checks.
 
+After publication, the following download step only needs public access. Use the same `HF_HOME` cache for the offline job. The revisions pin the files used in the original run, including the evaluation archive. Later changes to the model and dataset cards leave these revisions available.
+
+```bash
+export REWIRE_SHA=c7e084b875ed163b98ead3110ed39b45c7e2b98f
+python3 - <<'PY'
+import os
+from huggingface_hub import hf_hub_download, snapshot_download
+
+snapshot_download("thinkingmachines/Inkling-2-Mini", revision="5703cc202c340ac1bfcaa761345d5fd4cfc1d21c", token=False)
+snapshot_download("nthpaul/Inkling-2-Mini-Rewire", revision=os.environ["REWIRE_SHA"], token=False)
+hf_hub_download("nthpaul/inkling-2-mini-rewire", "evaluation.zip", repo_type="dataset",
+                revision="7c1949a3f3eb6ff4d1cf12c608b4ed0059584dec", token=False)
+PY
+```
+
+In the offline job, the single-model command uses `MODEL=nthpaul/Inkling-2-Mini-Rewire` by default. Export `MODEL=thinkingmachines/Inkling-2-Mini` for the original model. Both choices use pinned revisions. The paired command fixes the two models itself.
+
 To try another problem sample, choose a new `--item-seed` and omit the original prompt digest. The one-model command scores an arbitrary model ID. To compare two releases with no changes to the prompts or sampling settings, use the paired command. With `REWIRE_SHA` set to the trained revision in the manifest, the following commands reproduce the two prompt controls and the numerical mismatch test.
 
 ```bash
@@ -110,3 +127,53 @@ The original runs resolved `main` to `5703cc202c340ac1bfcaa761345d5fd4cfc1d21c`.
 ```yaml
 model_revision: 5703cc202c340ac1bfcaa761345d5fd4cfc1d21c
 ```
+
+We chose the second variant on the 32 development manuals before the first test run. It passed
+26 of 32. The tables-first variant passed 24. With the layer names supplied in each training
+answer, all 32 programs finished but failed at a matrix multiplication with dimensions 47 and
+64. These numbers describe one sample per manual at low effort.
+
+To recreate the selected training file for `finetune.command`, run the following commands from
+the repository root in a fresh environment where `/tmp/rewire` does not exist. The checksum
+covers the order and exact bytes of all 630 messages and answers.
+
+```bash
+set -euo pipefail
+python3 agentmimic_tasks/surgery/logic_first.py /tmp/rewire
+echo '9285286b47af0162983fb6e5383d0f8883ffe82f82d11fbe893cc6d77f989aad  /tmp/rewire/train.jsonl' | sha256sum -c -
+python3 agentmimic_tasks/surgery/verify_transfer.py /tmp/rewire --rows 630
+```
+
+## What else changed after training?
+
+The initial math check showed a loss. On the first 200 [GSM8K test questions](https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866), the original model got 193, 194 and 195 right. The trained model got 188, 185 and 193. Across the three samples, 15 questions got worse, three improved and 182 tied. The average change was −2.67 percentage points, with a 95% interval from −5.00 to −0.50. No answer hit the length limit.
+
+On the first 100 [ARC-Challenge test questions](https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453), the total went from 288 to 287 out of 300. Both models returned the correct operation and arguments on all 180 samples of 60 structured requests. That check compares parsed JSON. It never calls a tool, and it cannot establish general tool proficiency. The [diagnosis test](DIAGNOSIS.md#did-learning-the-wiring-also-teach-diagnosis) shows a larger loss on a different robotics problem.
+
+Prepare the inputs with internet access after producing the [alert prompts](DIAGNOSIS.md#reproduce-the-simulation). The hashes check the public datasets, prompt templates and row order. Use new directories. The separate math follow-up covers test indices 200 through 1318 in order. We chose it after seeing the first 200 scores and kept the model fixed.
+
+```bash
+set -euo pipefail
+python3 agentmimic_tasks/general/retention.py checks
+cp alerts/test/prompts.jsonl checks/diagnosis.jsonl
+python3 agentmimic_tasks/general/retention.py more --remaining-math
+sha256sum -c - <<'HASHES'
+7927cffd1ead5c2a0a6d9b49c8901b9e71847bb86488ff660afb757e8f5a329e  checks/diagnosis.jsonl
+e5681ffe70b3dbafaaac8061808a61cf48ec9b81348e9f78fdc1583f4f773500  checks/math.jsonl
+dcfb9ee780883b86e0c0219b4e7f2170b094dfbc3ff04cbbb1aba0cb2fb1262d  checks/science.jsonl
+66bcefadc986571b322ec54f333cbf6d98f45738d35c0200809c55d201416f42  checks/tools.jsonl
+69700247c8689b8f265595dc27116e644ec9e1318c733dc1597e3a5659cfefc5  more/math.jsonl
+HASHES
+```
+
+With those files mounted in the same offline environment as the main comparison, run each pair on one H200. The sampler sets low effort, temperature one, a 4,096-token limit and 64 concurrent requests. Each batch uses seeds 0, 1 and 2. The request seed is `1000003 * seed + position` with positions starting at zero within each batch. The grader counts incomplete answers as wrong. It resamples whole questions 10,000 times, keeping all three matched predictions together. Each report gives the 2.5th and 97.5th percentiles of the changes.
+
+```bash
+set -euo pipefail
+kit=agentmimic_tasks/surgery
+models=(nthpaul/Inkling-2-Mini-Rewire --model-revision "$REWIRE_SHA" --baseline thinkingmachines/Inkling-2-Mini)
+python3 "$kit/secondary.py" "${models[@]}" --inputs checks --out initial
+python3 "$kit/secondary.py" "${models[@]}" --inputs more --remaining-math --out followup
+```
+
+Pass `initial/diagnosis` as the answers directory when [scoring the resets](DIAGNOSIS.md#score-model-answers). The recordings stay in the simulation environment.

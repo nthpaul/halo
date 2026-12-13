@@ -12,25 +12,37 @@ from transfer import RUN_SEEDS, encode, paired, read_rows
 from transfer_eval import BASE_MODEL, BASE_REVISION, sample, serve
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "general"))
-from retention import matches  # noqa: E402
+from retention import FIRST_MATH, gsm8k, matches  # noqa: E402
 
 logger = logging.getLogger(__name__)
-COUNTS = {"diagnosis": 72, "math": 200, "science": 100, "tools": 60}
+COUNTS = {"diagnosis": 72, "math": FIRST_MATH, "science": 100, "tools": 60}
 
 
-def run(out: Path, inputs: Path, base: str, trained: str, revision: str | None = None) -> dict:
+def load_cases(inputs: Path, *, remaining_math: bool) -> tuple[dict, dict]:
+    cases, summary = {}, {}
+    counts = {"math": gsm8k.SPLIT_SIZE - FIRST_MATH} if remaining_math else COUNTS
+    for task, count in counts.items():
+        path = inputs / f"{task}.jsonl"
+        cases[task] = read_rows(path)
+        if len(cases[task]) != count or len({r["item_id"] for r in cases[task]}) != count:
+            raise ValueError(f"expected {count} distinct {task} cases")
+        if task == "math":
+            start = FIRST_MATH if remaining_math else 0
+            if [r["item_id"] for r in cases[task]] != [f"gsm8k-test-{i:04d}" for i in range(start, start + count)]:
+                raise ValueError("wrong GSM8K partition or order")
+        summary[task] = {"cases": count, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    return cases, summary
+
+
+def run(
+    out: Path, inputs: Path, base: str, trained: str, revision: str | None = None, *, remaining_math: bool = False
+) -> dict:
     if base == trained:
         raise ValueError("expected two checkpoints")
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise ValueError("use a new output directory")
-    cases, summary = {}, {}
-    for task, count in COUNTS.items():
-        path = inputs / f"{task}.jsonl"
-        cases[task] = read_rows(path)
-        if len(cases[task]) != count or len({r["item_id"] for r in cases[task]}) != count:
-            raise ValueError(f"expected {count} distinct {task} cases")
-        summary[task] = {"cases": count, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    cases, summary = load_cases(inputs, remaining_math=remaining_math)
     for arm, model in (("base", base), ("trained", trained)):
         pin = revision if arm == "trained" else None
         if model == BASE_MODEL:
@@ -61,7 +73,7 @@ def run(out: Path, inputs: Path, base: str, trained: str, revision: str | None =
                     stats.append(entry)
                     logger.info("%s %s %s", arm, task, entry)
                 summary[task][arm] = {"model": model, "revision": pin, "per_seed": stats}
-    for task in set(COUNTS) - {"diagnosis"}:
+    for task in cases.keys() - {"diagnosis"}:
         scores = {}
         for arm in ("base", "trained"):
             batches = [read_rows(out / task / arm / f"seed{s}.jsonl") for s in RUN_SEEDS]
@@ -82,5 +94,6 @@ if __name__ == "__main__":
     parser.add_argument("--baseline", required=True)
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--remaining-math", action="store_true", help="evaluate only the remaining GSM8K test rows")
     args = parser.parse_args()
-    run(args.out, args.inputs, args.baseline, args.model, args.model_revision)
+    run(args.out, args.inputs, args.baseline, args.model, args.model_revision, remaining_math=args.remaining_math)
