@@ -9,7 +9,7 @@ import joint_order
 import layout_challenge as layouts
 import numpy as np
 from read_results import analyze
-from transfer import RUN_SEEDS, THRESHOLD, paired, read_rows, summarize
+from transfer import RUN_SEEDS, THRESHOLD, encode, paired, read_rows, summarize
 
 
 def balanced(rows):
@@ -45,7 +45,7 @@ def interaction(table, lookup):
     return {"manuals": len(items), "models": reports, "change_in_reversal_effect": changes}
 
 
-def order(root):
+def order(root, index=None):
     """Check the saved numerical arrays against both predictions, including every missing edit."""
     items = format_eval.locked_items()
     rows = read_rows(root / "trials.jsonl")
@@ -53,6 +53,7 @@ def order(root):
     cases = {it.item_id: it for it in items}
     refs = {it.item_id: joint_order.references(it) for it in items}
     batches = {arm: [] for arm in format_eval.ARMS}
+    arrays = []
     for row in rows:
         path = root / row["arm"] / f"seed{row['seed']}" / "edits" / (row["item_id"] + ".npz")
         if path.exists() != (row["error"] is None):
@@ -60,14 +61,28 @@ def order(root):
         matches = None
         if path.exists():
             correct, reverse = refs[row["item_id"]]
-            edit, _ = joint_order.load(path, correct)
+            edit, digest = joint_order.load(path, correct)
             item = cases[row["item_id"]]
             score, error = item.score(edit, item.weights())
             same_pass = (score > THRESHOLD) == (row["score"] > THRESHOLD)
             if error or not same_pass or not np.isclose(score, row["score"], atol=1e-7, rtol=0):
                 raise ValueError(f"saved weights do not reproduce the score at {path}")
             matches = joint_order.matches(edit, correct, reverse)
+            arrays.append(
+                {
+                    "arm": row["arm"],
+                    "item_id": item.item_id,
+                    "seed": row["seed"],
+                    "npz_sha256": digest,
+                    "score": row["score"],
+                    "replayed_score": score,
+                    "matches": matches,
+                }
+            )
         batches[row["arm"]].append({"matches": matches})
+    if index is not None:
+        with index.open("xb") as out:
+            out.write(encode(arrays))
     return {arm: joint_order.summarize(batch) for arm, batch in batches.items()}
 
 
@@ -75,7 +90,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="study", required=True)
     commands.add_parser("balanced").add_argument("scores", type=Path)
-    commands.add_parser("order").add_argument("run", type=Path)
+    weights = commands.add_parser("order")
+    weights.add_argument("run", type=Path)
+    weights.add_argument("--index", type=Path, help="write an index of usable edits for layout_walks.py")
     both = commands.add_parser("interaction")
     both.add_argument("table", type=Path)
     both.add_argument("lookup", type=Path)
@@ -83,7 +100,7 @@ if __name__ == "__main__":
     if args.study == "balanced":
         result = balanced(read_rows(args.scores))
     elif args.study == "order":
-        result = order(args.run)
+        result = order(args.run, args.index)
     else:
         result = interaction(read_rows(args.table), read_rows(args.lookup))
     print(json.dumps(result, indent=2, allow_nan=False))  # noqa: T201

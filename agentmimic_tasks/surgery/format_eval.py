@@ -95,19 +95,26 @@ def score(rows, cases, directory):
 
 
 def run(model, revision, out):
+    items = locked_items()
+    questions = {arm: prompts(items, arm) for arm in ARMS}
+    return run_study(model, revision, out, items, questions, DRAW, PROMPTS_SHA256, recount)
+
+
+def run_study(model, revision, out, items, questions, draw, digest, analyze):
+    """Rotate the presentation order while keeping the same request seed for each matched question."""
     if not re.fullmatch("[0-9a-f]{40}", revision):
         raise ValueError("expected a pinned revision")
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise ValueError("expected a new output folder")
-    items = locked_items()
+    arms = tuple(questions)
     batches = []
     with serve(model, out / "server.log", revision):
         for seed in RUN_SEEDS:
-            for arm in ARMS[seed:] + ARMS[:seed]:
+            for arm in arms[seed:] + arms[:seed]:
                 directory = out / arm / f"seed{seed}"
                 directory.mkdir(parents=True)
-                inputs = prompts(items, arm)
+                inputs = questions[arm]
                 start = time.monotonic()
                 rows = sample(model, inputs, seed, LIMIT)
                 batch = {"arm": arm, "seed": seed, "seconds": time.monotonic() - start}
@@ -119,12 +126,12 @@ def run(model, revision, out):
     settings = {
         "model": model,
         "revision": revision,
-        "item_seed": DRAW,
+        "item_seed": draw,
         "seeds": RUN_SEEDS,
         "temperature": 1.0,
         "reasoning_effort": "low",
         "max_tokens": LIMIT,
-        "prompts_sha256": PROMPTS_SHA256,
+        "prompts_sha256": digest,
         "batches": batches,
     }
     (out / "settings.json").write_text(json.dumps(settings, indent=2) + "\n")
@@ -135,7 +142,7 @@ def run(model, revision, out):
         rows = read_rows(directory / "raw.jsonl")
         for row, result in zip(rows, score(rows, items, directory), strict=True):
             trials.append(compact(arm, {**row, **result}))
-    report = recount(trials, items)
+    report = analyze(trials, items)
     (out / "trials.jsonl").write_bytes(encode(trials))
     (out / "summary.json").write_text(json.dumps(report, allow_nan=False, indent=2) + "\n")
     return report

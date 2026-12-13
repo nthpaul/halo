@@ -74,8 +74,9 @@ def evaluate(
     elif mode == "budget":
         command = ["python3", str(SCRIPTS / "surgery/budget_eval.py"), model]
         summary = out / "paired.json"
-    elif mode == "format":
-        command = ["python3", str(SCRIPTS / "surgery/format_eval.py"), model]
+    elif mode in {"format", "labels"}:
+        script = "format_eval.py" if mode == "format" else "joint_labels.py"
+        command = ["python3", str(SCRIPTS / "surgery" / script), model]
         summary = out / "summary.json"
     elif mode == "screen":
         command = ["python3", str(SCRIPTS / "surgery/layout_screen.py"), incumbent, model]
@@ -118,12 +119,13 @@ def main(
         "math",
         "instructions",
         "format",
+        "labels",
         "screen",
         "mixed",
         "supplement",
     }:
         raise ValueError(f"unknown evaluation mode: {mode}")
-    if mode in {"budget", "math", "instructions", "format", "mixed", "supplement"} and not revision:
+    if mode in {"budget", "math", "instructions", "format", "labels", "mixed", "supplement"} and not revision:
         raise ValueError(f"the {mode} comparison requires a pinned trained model")
     if (mode == "screen") != bool(incumbent) or (mode == "screen" and revision):
         raise ValueError("screen uses --incumbent and --model with two local checkpoint paths")

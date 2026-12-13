@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from layout_effects import balanced, interaction, order
 from prompt_variants import question
-from transfer import RUN_SEEDS, THRESHOLD, encode
+from transfer import RUN_SEEDS, THRESHOLD, encode, read_rows
 
 
 def sample(arm, items, describe, succeeds):
@@ -88,7 +88,13 @@ def test_weight_check_includes_missing_edits_and_rejects_a_swapped_file(tmp_path
     with pytest.raises(ValueError, match="disagree"):
         order(tmp_path)
     np.savez(target, **correct)
-    report = order(tmp_path)
+    index = tmp_path / "arrays.jsonl"
+    report = order(tmp_path, index)
+    (record,) = read_rows(index)
+    assert record["npz_sha256"] == hashlib.sha256(target.read_bytes()).hexdigest()
+    assert record["matches"]["all_weights"] == "original"
+    with pytest.raises(FileExistsError):
+        order(tmp_path, index)
     assert report["table"]["all_weights"]["original"] == 1
     assert report["table"]["missing"] == 2
     assert report["sentences"]["missing"] == 3
