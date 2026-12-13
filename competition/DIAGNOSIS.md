@@ -48,3 +48,23 @@ python "$task/compare.py" --scene "$G1_XML" --prompts alerts/test/prompts.jsonl 
 The primary metric is exact fault type and joint, or a healthy decision on a healthy case. Always choosing healthy gets 24/72. After the diagnosis, the simulator starts again from the same initial state and applies the selected correction from the original alert time. A successful walk keeps the pelvis at least 0.5 m high for five seconds and travels at least 90% of the matched healthy distance. The simulator checks that an oracle correction reproduces the healthy distance within 1 µm.
 
 `comparison.json` reports each sampling run, pooled counts and matched outcomes on diagnosis and walking. Three samples repeat the same 72 physical scenarios. This experiment assumes a known alert, accurate positions, clean timing and at most one affected channel. It does not test alert detection, simultaneous faults or recovery after a real fall.
+
+## Could a correction still help during the same walk?
+
+This supplementary test reuses all 72 scenarios after the restart study. It uses the fixed signal rule. No language model runs in the control loop. The first 17 commands stay unchanged, including the command recorded at +320 ms. The earliest correction takes effect at +340 ms. With the same sensor record and decision, also wait an extra 100 or 300 ms before intervening. Compare against access to the true fault at each delay. The experiment checks that each run matches the untreated robot's physical state and previous action up to the intervention.
+
+```sh
+python "$task/live.py" --scene "$G1_XML" --reference alerts/test/records.jsonl --out alerts/live
+```
+
+A pass requires staying up for five seconds and reaching 90% of the healthy robot's distance from the same start. The untreated controller passed 58 times and fell eight times. All 14 failures were among the 24 reversed motor commands. All 24 false alerts and all 24 velocity reversals passed even without correction.
+
+| Time from alert | Rule passes | Rule falls | Known-fault passes | Known-fault falls |
+| --- | ---: | ---: | ---: | ---: |
+| 340 ms | 70 | 1 | 71 | 0 |
+| 440 ms | 69 | 1 | 70 | 0 |
+| 640 ms | 65 | 1 | 66 | 0 |
+
+At 340 ms the rule prevented seven falls, caused no new falls, restored 12 passes and lost none. It mistook a left hip pitch fault for a roll fault, bringing the fall forward from 3.32 to 2.54 seconds. It also missed a left ankle pitch reversal that still passed. A separate ankle pitch reversal illustrates the cost of delay. That robot fell untreated. At the three correction times it stayed upright and covered 2.14, 1.55 and 1.59 m against 2.18 m when healthy. Only the first met the distance target.
+
+These are simulated delays after a supplied alert. The experiment measures neither alert detection nor inference latency. The videos illustrate individual cases. All rates count the original 72 scenarios.
