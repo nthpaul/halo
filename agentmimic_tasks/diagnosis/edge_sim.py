@@ -21,15 +21,18 @@ def simulate(
     jitter=False,
     call=None,
     sensor_fix=False,
+    spacing=1,
 ):
     """Use one-based command ticks for onset and call=(apply_tick, index), physics steps for bump_step.
 
-    Edge t-1 has speeds 2 ms before, at and 2 ms after command t, then its requested angle offsets.
+    Edge t-1 has speeds spacing steps before, at and spacing steps after command t, then its requested offsets.
     No edge is returned for the terminal observation. Supply a correction only after collecting its evidence.
     """
     n = len(NAMES)
     if scene.opt.timestep != SIM_DT or SIM_DT != 0.002 or DECIMATION != 10:
         raise ValueError("expected 500 Hz physics and 50 Hz control")
+    if type(spacing) is not int or not 0 < spacing < DECIMATION:
+        raise ValueError("spacing must be an integer number of physics steps within one control period")
     if (motor is not None and motor not in range(n)) or onset < 1:
         raise ValueError("invalid motor index or onset")
     if call is not None and (call[0] < 1 or call[1] not in range(n)):
@@ -94,7 +97,7 @@ def simulate(
             raise FloatingPointError("invalid joint targets")
     frames = np.asarray(samples)
     center = np.arange(DECIMATION, len(frames) * DECIMATION, DECIMATION)
-    edges = np.stack((speeds[center - 1], speeds[center], speeds[center + 1], frames[:-1, 2]), axis=1)
+    edges = np.stack((speeds[center - spacing], speeds[center], speeds[center + spacing], frames[:-1, 2]), axis=1)
     run = {
         "distance": float(data.qpos[0] - start),
         "fall": fall,

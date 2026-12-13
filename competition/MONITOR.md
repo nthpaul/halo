@@ -125,6 +125,49 @@ The highest noise level still gave 112 correct changes in 120 starts. The robot 
 
 As a separate check, we replayed the earlier development recordings with 0.05 rad/s noise. Giving the detector the correct noise level yielded 58 correct calls on 60 motor reversals. Reusing its clean calibration without the variance adjustment gave 46 correct calls, three premature or wrong calls and 11 misses. These are repeated recordings. They give no new estimate of falls.
 
+## How far apart should the readings be?
+
+The faster monitor had trouble with noisy measurements. What if we gave the motor more time to move between readings? We kept three readings per joint and compared two schedules. Both measure speed when the command changes. The other two readings bracket it by either 2 or 8 ms. Waiting longer leaves 12 ms to compute a correction before the next command, down from 18 ms. We did not test that deadline on a physical robot.
+
+We fit each schedule on the same 32 healthy walks, with the same level of measurement noise as its test. The detector estimated the variation in healthy responses directly from those readings. It received no noise parameter. In the [timing experiment](../agentmimic_tasks/diagnosis/spacing.py), each of 120 new starts faced the same five conditions as above. These starts differ from the preceding test. The comparisons below are within the new experiment.
+
+| Speed noise | Spacing | Falls with simultaneous push and reversal | Correct actions | Median delay for correct actions | False actions after a push alone |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Clean | 2 ms | 3 | 118 | 100 ms | 0 |
+| Clean | 8 ms | 3 | 119 | 160 ms | 0 |
+| 0.01 rad/s | 2 ms | 3 | 118 | 180 ms | 0 |
+| 0.01 rad/s | 8 ms | 4 | 119 | 180 ms | 1 |
+| 0.05 rad/s | 2 ms | 16 | 111 | 480 ms | 0 |
+| 0.05 rad/s | 8 ms | 8 | 116 | 290 ms | 0 |
+
+Our main comparison was the last pair. Without intervention, 64 of the 120 robots fell. Widening the spacing spared nine falls and cost one. The fall rate fell by 6.67 percentage points. The paired 95% interval for the reduction was 1.67 to 11.67 points, from 10,000 resamples of whole starts with NumPy seed 0. A two-sided exact test on the ten differing pairs gave p = 0.021484375. The medians refer to different sets of correct interventions. In the 110 starts with two correct interventions, the median within-start reduction in delay was 80 ms.
+
+Two cautions matter. Both 50 Hz rules had only four falls in that noisy comparison. On the same starts with just the push, they made 62 and 44 false corrections respectively. Also, at the middle noise level, the wider spacing caused a fall on healthy start 1377926. The robot would have stayed upright without intervention.
+
+### Which motor benefited?
+
+Seven of the nine rescues in the noisiest comparison involved the right hip roll motor. We spotted that pattern after seeing the results. To test it separately, we used [60 more starting states](../agentmimic_tasks/diagnosis/joint_sweep.py). Each start faced the same reversal time at all 12 motors, one motor at a time. We pushed in both directions at that instant. Speed noise stayed at 0.05 rad/s. Each row below counts falls in 120 cases. The last two columns count disagreements between the two timing schedules.
+
+| Reversed motor | Untreated | Immediate 50 Hz | Confirmed 50 Hz | ±2 ms | ±8 ms | Only ±2 fell | Only ±8 fell |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Left hip pitch | 119 | 2 | 8 | 9 | 5 | 5 | 1 |
+| Left hip roll | 120 | 0 | 1 | 67 | 37 | 32 | 2 |
+| Left hip yaw | 27 | 1 | 1 | 0 | 3 | 0 | 3 |
+| Left knee | 68 | 10 | 15 | 12 | 12 | 3 | 3 |
+| Left ankle pitch | 79 | 16 | 8 | 25 | 28 | 0 | 3 |
+| Left ankle roll | 7 | 6 | 5 | 5 | 6 | 0 | 1 |
+| Right hip pitch | 116 | 0 | 3 | 3 | 2 | 2 | 1 |
+| Right hip roll | 111 | 1 | 10 | 80 | 22 | 59 | 1 |
+| Right hip yaw | 8 | 22 | 15 | 6 | 10 | 1 | 5 |
+| Right knee | 26 | 2 | 3 | 4 | 2 | 2 | 0 |
+| Right ankle pitch | 109 | 18 | 28 | 23 | 25 | 3 | 5 |
+| Right ankle roll | 8 | 2 | 2 | 8 | 8 | 0 | 0 |
+| All 1,440 cases | 798 | 80 | 99 | 242 | 160 | 107 | 25 |
+
+The wider spacing helped most at the two motors that tilt the hips sideways. They accounted for 88 fewer falls. The other ten motors together had six more. On right hip roll, the wider detector applied 118 correct interventions, up from 65. Across all motors it prevented 644 falls and caused six relative to leaving the robot alone. The narrower detector prevented 557 and caused one. Both 50 Hz rules had fewer falls here. Every case had a real fault, so the cost of their false alarms on healthy robots is absent from this table.
+
+We specified three comparisons before these 60 starts. Widening the spacing reduced the overall fall rate by 5.69 percentage points (95% interval 4.44 to 6.94). The reduction at right hip roll exceeded the average for the other eleven motors by 46.52 points (37.73 to 55.15). It exceeded the left hip roll reduction by 23.33 points (11.67 to 35.00). Each interval uses the same 10,000 resamples of 60 starts, keeping all 24 conditions at a start together. The intervals apply separately. This experiment cannot explain the left-right difference or show that it holds for a different gait or controller.
+
 ## Two repairs in the same walk
 
 A separate experiment takes each saved controller edit from the [walking test](WALKING.md) and adds a motor error, a velocity error or neither. Each triplet has the same starting state. The monitor needs a separate stream of joint measurements and requested physical offsets on the body side of the new interface. Missing and invalid edits always fail. Each system has 540 opportunities. Uncertainty estimates resample all nine trials for each hardware manual together.
@@ -146,6 +189,8 @@ python3 "$task/endurance.py" --scene "$G1_XML" --out "$out/endurance"
 python3 "$task/confirmation.py" --scene "$G1_XML" --out "$out/confirmation"
 python3 "$task/disturbance.py" --scene "$G1_XML" --out "$out/disturbance"
 python3 "$task/edge_eval.py" --scene "$G1_XML" --out "$out/edge"
+python3 "$task/spacing.py" --scene "$G1_XML" --out "$out/spacing"
+python3 "$task/joint_sweep.py" --scene "$G1_XML" --out "$out/joints"
 python3 "$task/combined.py" --scene "$G1_XML" --trial "$DATA" --out "$out/combined"
 echo "$out"
 ```

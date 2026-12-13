@@ -22,14 +22,14 @@ ARMS = ("immediate", "confirm", "edge")
 NOISE = (0.0, 0.01, 0.05)
 
 
-def schedule():
-    rng = np.random.default_rng(751901)
+def schedule(seed=751901, first_start=1254000):
+    rng = np.random.default_rng(seed)
     motors = rng.permutation(list(range(len(NAMES))) * 10)
     onsets = rng.permutation(np.arange(40, 160))
     bumps = rng.permutation(np.arange(40, 160)) * 10 + rng.integers(1, 11, 120)
     signs = rng.permutation(np.repeat([-1, 1], 60))
     for i, (motor, onset, bump, sign) in enumerate(zip(motors, onsets, bumps, signs, strict=True)):
-        yield 1254000 + i, int(motor), int(onset), int(bump), int(sign)
+        yield first_start + i, int(motor), int(onset), int(bump), int(sign)
 
 
 def noisy(samples, edges, seed, sigma):
@@ -117,10 +117,10 @@ def run_action(scene, weights, seed, condition, initial, call):
     return run
 
 
-def evaluate(scene, weights, low, models, plan):
+def evaluate(scene, weights, low, models, plan, *, spacing=1, conditions=CONDITIONS):
     seed, joint, tick, step, side = plan
     force = float(mujoco.mj_getTotalmass(scene)) * 0.4 * side / 0.1
-    twin = simulate(scene, weights, seed)
+    twin = simulate(scene, weights, seed, spacing=spacing)
     distance = twin[0]["distance"]
     if twin[0]["fall"] is not None or distance <= 0:
         raise ValueError(f"invalid stock baseline for {seed}")
@@ -128,7 +128,9 @@ def evaluate(scene, weights, low, models, plan):
     def metrics(run):
         return {**run, "ok": run["fall"] is None and run["distance"] >= 0.9 * distance}
 
-    for name in CONDITIONS:
+    for name in conditions:
+        if name not in CONDITIONS:
+            raise ValueError("unknown event condition")
         has_motor = name in ("motor", "both", "synchronized")
         has_bump = name in ("bump", "both", "synchronized")
         onset = tick if has_motor else 251
@@ -139,6 +141,8 @@ def evaluate(scene, weights, low, models, plan):
             "bump_step": bump,
             "force": force if has_bump else 0.0,
         }
+        if spacing != 1:
+            condition["spacing"] = spacing
         initial = twin if name == "healthy" else simulate(scene, weights, seed, **condition)
         before, states, samples, edges = initial
         common = min(onset, (bump - 1) // 10 if has_bump else 250)
