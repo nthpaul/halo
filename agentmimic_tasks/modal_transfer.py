@@ -58,6 +58,9 @@ def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes], rev
     elif mode == "development":
         command = ["python3", str(SCRIPTS / "surgery/development.py"), model]
         summary = out / "run1-summary.json"
+    elif mode == "budget":
+        command = ["python3", str(SCRIPTS / "surgery/budget_eval.py"), model]
+        summary = out / "paired.json"
     else:
         command = ["python3", str(SCRIPTS / "surgery/secondary.py"), model, "--baseline", BASE, "--inputs", "/tmp"]
         summary = out / "summary.json"
@@ -77,8 +80,10 @@ def evaluate(model: str, name: str, mode: str, input_data: dict[str, bytes], rev
 def main(model: str, name: str, mode: str = "primary", inputs: str = "", revision: str = "") -> None:
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", name):
         raise ValueError("invalid run name")
-    if mode not in {"primary", "development", "secondary", "notes", "example"}:
-        raise ValueError("expected primary, development, secondary, notes or example")
+    if mode not in {"primary", "development", "secondary", "notes", "example", "budget"}:
+        raise ValueError("expected primary, development, secondary, notes, example or budget")
+    if mode == "budget" and not revision:
+        raise ValueError("the budget comparison requires a pinned trained model")
     if revision and (mode == "development" or model == BASE or not re.fullmatch("[a-f0-9]{40}", revision)):
         raise ValueError("expected a trained Hub model and commit for evaluation")
     data = {}

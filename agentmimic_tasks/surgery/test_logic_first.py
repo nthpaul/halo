@@ -33,3 +33,35 @@ def test_only_the_synthetic_answer_order_changes():
 def test_reject_unrecognized_answer():
     with pytest.raises(ValueError):
         logic_first("def edit(weights):\n    return dict(weights)")
+
+
+def test_specialize_each_solution_for_the_input_layer_given_in_the_manual():
+    rows, _ = build(extended=True)
+    counts = {"lstm": 0, "mlp": 0}
+    for row in rows:
+        user, assistant = row["messages"]
+        prompt, answer = user["content"], assistant["content"]
+        original = logic_first(answer)
+        named = logic_first(answer, prompt=prompt)
+        assert original.split("    last = ")[1] == named.split("    last = ")[1]
+        assert original.split("    recurrent = ")[0] == named.split("    first = ")[0]
+        assert "recurrent" not in named
+        if "lstm.weight_ih_l0" in prompt:
+            counts["lstm"] += 1
+            assert "first = 'lstm.weight_ih_l0'" in named
+            assert "prefix = 'actor'" in named
+            assert "mlp." not in named
+        else:
+            counts["mlp"] += 1
+            assert "first = 'mlp.0.weight'" in named
+            assert "prefix = 'mlp'" in named
+            assert "lstm." not in named
+        assert "bias = first.replace('weight', 'bias')" in named
+    assert counts == {"lstm": 308, "mlp": 322}
+
+
+@pytest.mark.parametrize("prompt", ["", "lstm.weight_ih_l0 and mlp.0.weight"])
+def test_specialization_requires_unambiguous_input_layer(prompt):
+    rows, _ = build()
+    with pytest.raises(ValueError, match="input layer"):
+        logic_first(rows[0]["messages"][1]["content"], prompt=prompt)

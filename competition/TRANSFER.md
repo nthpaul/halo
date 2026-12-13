@@ -23,6 +23,7 @@ The [analytical converter](../agentmimic_tasks/surgery/surgery_hw.py) has access
 | Training | Random feed-forward and recurrent networks, 6 to 10 joints | 630 | Demonstrate a complete edit |
 | Development | Unitree G1 policy, 12 joints | 32 | Compare training recipes and inspect mistakes |
 | Test | Same G1 policy, new 12-joint interfaces | 60 | Measure the selected recipe |
+| Short-budget test | Same G1 policy, another set of interfaces | 60 | Enforce a smaller generation limit |
 
 The 150 smaller original examples come from generator seeds 1 through 4. Another 480 vary the number of joints and which leg has a complete ankle. No training example has two paired pitch and roll linkages. The controller's source conventions, joint vocabulary and instructions recur. Separate, earlier pilot models saw G1 examples. Each transfer run starts again from the original Inkling release.
 
@@ -67,9 +68,20 @@ python3 "$kit/transfer_eval.py" "$base" --variant example \
 python3 "$kit/mismatch.py" "$DATA"
 ```
 
+## What if the model has only 4,096 tokens?
+
+The [short-budget comparison](../agentmimic_tasks/surgery/budget_eval.py) generates new answers under an actual limit. It uses the first 60 G1 manuals from 800 generated with seed 32104. There are 24 independent and 36 coupled layouts. It compares the original model, the original model with a solved example, and the selected checkpoint. All three run on one GPU with the same sampling seeds, effort and grader as above. The prompts differ from the main comparison, so a difference between experiments cannot be attributed to the token limit alone.
+
+In the same isolated environment, choose a new empty directory for `SHORT_RUN` and run the following command.
+
+```bash
+python3 agentmimic_tasks/surgery/budget_eval.py nthpaul/Inkling-2-Mini-Rewire \
+  --model-revision "$REWIRE_SHA" --out "$SHORT_RUN"
+```
+
 ## Recreate the training data
 
-Use the Halo training image `public.ecr.aws/whitecircle/halo:hopper-1.3.1`. The two generators below use exactly the same ordered user messages. The first writes tables inside the answer before the calculation. The second places the calculation in a function above the tables. Each answer must contain the entire solution. Run the program checks in a disposable environment too.
+Use the Halo training image `public.ecr.aws/whitecircle/halo:hopper-1.3.1`. The three variants below use exactly the same ordered user messages. The first writes tables inside the answer before the calculation. The second places the calculation in a function above the tables. The third also identifies the input layer and output network from the training manual, so the program can omit a branch for a different controller. All three compute the last layer number from the supplied weights. Each answer must contain the entire solution. Run the program checks in a disposable environment too.
 
 ```bash
 set -euo pipefail
@@ -77,10 +89,13 @@ kit=agentmimic_tasks/surgery
 out=$(mktemp -d)
 python3 "$kit/teach_edits.py" "$out/tables" --extended
 python3 "$kit/logic_first.py" "$out/function"
+python3 "$kit/logic_first.py" "$out/named" --specialize
 cmp "$out/tables/provenance.jsonl" "$out/function/provenance.jsonl"
-sha256sum "$out"/{tables,function}/train.jsonl
+cmp "$out/tables/provenance.jsonl" "$out/named/provenance.jsonl"
+sha256sum "$out"/{tables,function,named}/train.jsonl
 python3 "$kit/verify_transfer.py" "$out/tables" --rows 630
 python3 "$kit/verify_transfer.py" "$out/function" --rows 630
+python3 "$kit/verify_transfer.py" "$out/named" --rows 630
 python3 "$kit/split_audit.py" --extended
 ```
 
