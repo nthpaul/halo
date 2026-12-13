@@ -7,6 +7,7 @@ import logging
 from functools import cache
 from pathlib import Path
 
+from by_name import training_prompt
 from surgery_harness import score_completion
 from surgery_hw_prompt import render
 from teach_edits import source_items
@@ -20,14 +21,14 @@ def training_items():
     return {item.item_id: item for item in source_items(extended=True)}
 
 
-def verify(path: Path, *, expected_rows: int | None = None) -> None:
+def verify(path: Path, *, expected_rows: int | None = None, by_name: bool = False) -> None:
     seen = set()
     scores = []
     with (path / "train.jsonl").open() as train, (path / "provenance.jsonl").open() as source:
         for example, origin in zip(train, source, strict=True):
             row, info = json.loads(example), json.loads(origin)
             item = training_items()[info["id"]]
-            prompt = render(item)
+            prompt = training_prompt(item) if by_name else render(item)
             user, assistant = row["messages"]
             if user != {"role": "user", "content": prompt} or assistant["role"] != "assistant":
                 raise ValueError(f"{item.item_id}: message mismatch")
@@ -48,5 +49,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--rows", type=int)
+    parser.add_argument("--by-name", action="store_true", help="verify the shuffled calibration curriculum")
     args = parser.parse_args()
-    verify(args.directory, expected_rows=args.rows)
+    verify(args.directory, expected_rows=args.rows, by_name=args.by_name)
