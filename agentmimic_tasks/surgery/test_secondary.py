@@ -1,9 +1,12 @@
 """The optional follow-up cannot reuse the 200 earlier math items."""
 
+import contextlib
+import hashlib
 import json
 from types import SimpleNamespace
 
 import pytest
+import secondary
 from instruction_check import evaluate_one, totals
 from secondary import load_cases
 
@@ -71,3 +74,24 @@ def test_strict_prompt_score_requires_every_constraint_and_preserves_cutoffs():
     ]:
         with pytest.raises(ValueError):
             evaluate_one(ref, {**row, key: wrong}, 1, 1, "sample", official)
+
+
+def test_sampling_rejects_misassigned_request(tmp_path, monkeypatch):
+    item = {"item_id": "x", "prompt": "first"}
+    (tmp_path / "diagnosis.jsonl").write_bytes(secondary.encode([item]))
+    row = {
+        "item_id": "x",
+        "content": "",
+        "model": "base",
+        "seed": 0,
+        "request_seed": 1,
+        "recipe": None,
+        "completion_tokens": 0,
+        "finish_reason": "stop",
+        "prompt_sha256": hashlib.sha256(b"first").hexdigest(),
+    }
+    monkeypatch.setattr(secondary, "COUNTS", {"diagnosis": 1})
+    monkeypatch.setattr(secondary, "serve", lambda *args: contextlib.nullcontext())
+    monkeypatch.setattr(secondary, "sample", lambda *args: [row])
+    with pytest.raises(ValueError, match="request"):
+        secondary.run(tmp_path / "run", tmp_path, "base", "new")

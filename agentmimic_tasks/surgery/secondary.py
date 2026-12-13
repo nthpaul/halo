@@ -42,6 +42,84 @@ def load_cases(inputs: Path, *, remaining_math: bool, instructions: bool = False
     return cases, summary
 
 
+def check_batch(items, batch, model, seed, task, *, archived):
+    if len(batch) != len(items):
+        raise ValueError("incomplete batch")
+    for i, (item, row) in enumerate(zip(items, batch, strict=True)):
+        expected = {
+            "item_id": item["item_id"],
+            "recipe": None,
+            "model": model,
+            "seed": seed,
+            "request_seed": seed * 1_000_003 + i,
+            "prompt_sha256": hashlib.sha256(item["prompt"].encode()).hexdigest(),
+        }
+        fields = expected.keys() | {"content", "finish_reason", "completion_tokens"}
+        graded = task not in GRADED_SEPARATELY
+        if archived and graded:
+            fields.add("correct")
+        if (
+            row.keys() != fields
+            or any(row[k] != v for k, v in expected.items())
+            or type(row["seed"]) is not int
+            or type(row["request_seed"]) is not int
+            or type(row["completion_tokens"]) is not int
+            or not 0 <= row["completion_tokens"] <= 4096
+            or not isinstance(row["content"], str)
+            or row["finish_reason"] not in ("stop", "length")
+        ):
+            raise ValueError(f"invalid response for {task} seed {seed} request {i}")
+        if graded:
+            correct = row["finish_reason"] == "stop" and matches(task, item, row["content"])
+            if archived and row["correct"] is not correct:
+                raise ValueError("inconsistent stored grade")
+            row["correct"] = correct
+
+
+def collect(out, cases, summary, arm, model, pin, *, archive=None):
+    manifest = json.loads((archive / "summary.json").read_text()) if archive is not None else None
+    scores = {}
+    for task, items in cases.items():
+        directory = out / task / arm
+        directory.mkdir(parents=True)
+        source = archive / task / arm if archive is not None else None
+        if source is not None and {p.name for p in source.glob("*.jsonl")} != {f"seed{s}.jsonl" for s in RUN_SEEDS}:
+            raise ValueError(f"wrong set of {arm} seed files for {task}")
+        prompts = [{"item_id": it["item_id"], "prompt": it["prompt"]} for it in items]
+        stats, grades = [], []
+        for seed in RUN_SEEDS:
+            name = f"seed{seed}.jsonl"
+            batch = read_rows(source / name) if source is not None else sample(model, prompts, seed, 4096)
+            check_batch(items, batch, model, seed, task, archived=source is not None)
+            (directory / name).write_bytes(encode(batch))
+            entry = {
+                "seed": seed,
+                "truncated": sum(r["finish_reason"] == "length" for r in batch),
+                "mean_tokens": sum(r["completion_tokens"] for r in batch) / len(batch),
+            }
+            if task not in GRADED_SEPARATELY:
+                grades.append([row["correct"] for row in batch])
+                entry["correct"] = sum(grades[-1])
+            stats.append(entry)
+            logger.info("%s %s %s", arm, task, entry)
+        summary[task][arm] = {"model": model, "revision": pin, "per_seed": stats}
+        if grades:
+            scores[task] = np.array(grades, dtype=int)
+            values = scores[task]
+            summary[task][arm].update(correct=int(values.sum()), attempts=values.size, rate=float(values.mean()))
+        if manifest is not None and any(manifest[task][k] != summary[task][k] for k in ("cases", "sha256", arm)):
+            raise ValueError(f"wrong {arm} summary for {task}")
+    return scores
+
+
+def finish(out, summary, trained, base=None):
+    if base is not None:
+        for task in trained:
+            summary[task]["paired"] = paired(trained[task] - base[task])
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    return summary
+
+
 def run(
     out: Path,
     inputs: Path,
@@ -58,47 +136,14 @@ def run(
     if any(out.iterdir()):
         raise ValueError("use a new output directory")
     cases, summary = load_cases(inputs, remaining_math=remaining_math, instructions=instructions)
+    scores = {}
     for arm, model in (("base", base), ("trained", trained)):
         pin = revision if arm == "trained" else None
         if model == BASE_MODEL:
             pin = BASE_REVISION
         with serve(model, out / f"{arm}.log", pin):
-            for task, items in cases.items():
-                directory = out / task / arm
-                directory.mkdir(parents=True)
-                prompts = [{"item_id": it["item_id"], "prompt": it["prompt"]} for it in items]
-                stats = []
-                for seed in RUN_SEEDS:
-                    batch = sample(model, prompts, seed, 4096)
-                    if len(batch) != len(items):
-                        raise ValueError("incomplete batch")
-                    for item, row in zip(items, batch, strict=True):
-                        if row["item_id"] != item["item_id"] or row["finish_reason"] not in ("stop", "length"):
-                            raise ValueError("inconsistent response")
-                        if task not in GRADED_SEPARATELY:
-                            row["correct"] = row["finish_reason"] == "stop" and matches(task, item, row["content"])
-                    (directory / f"seed{seed}.jsonl").write_bytes(encode(batch))
-                    entry = {
-                        "seed": seed,
-                        "truncated": sum(r["finish_reason"] == "length" for r in batch),
-                        "mean_tokens": sum(r["completion_tokens"] for r in batch) / len(batch),
-                    }
-                    if task not in GRADED_SEPARATELY:
-                        entry["correct"] = sum(row["correct"] for row in batch)
-                    stats.append(entry)
-                    logger.info("%s %s %s", arm, task, entry)
-                summary[task][arm] = {"model": model, "revision": pin, "per_seed": stats}
-    for task in cases.keys() - GRADED_SEPARATELY:
-        scores = {}
-        for arm in ("base", "trained"):
-            batches = [read_rows(out / task / arm / f"seed{s}.jsonl") for s in RUN_SEEDS]
-            scores[arm] = np.array([[r["correct"] for r in batch] for batch in batches], dtype=int)
-            summary[task][arm].update(
-                correct=int(scores[arm].sum()), attempts=scores[arm].size, rate=float(scores[arm].mean())
-            )
-        summary[task]["paired"] = paired(scores["trained"] - scores["base"])
-    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    return summary
+            scores[arm] = collect(out, cases, summary, arm, model, pin)
+    return finish(out, summary, scores["trained"], scores["base"])
 
 
 if __name__ == "__main__":
