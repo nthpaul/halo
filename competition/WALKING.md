@@ -28,6 +28,21 @@ A fall by the stock or analytic control, or a displacement difference above 0.00
 stops the batch. Missing, malformed and unstable edits count as failures. A separate score compares joint
 commands on synthetic trajectories. The summary cross-tabulates scores strictly above 0.999 against walking.
 
+## Why a single command can mislead
+
+Each tick the controller reads its last command. We started with the exact algebraic conversion and
+undid only the change of units and order in those input columns. The columns stayed in their new
+location. All other weights and biases stayed fixed. This comparison uses no language model.
+
+The first commands agreed exactly at all 240 initial observations (four sequences for each of 60
+manuals). At startup the previous command is zero in either coordinate system. Over the full sequences,
+all 60 exact conversions passed and all 60 partial conversions failed.
+
+In MuJoCo, all 180 exact conversions walked. After removing the history conversion, all 180 fell,
+with a median time to fall of 0.80 seconds. The median forward distance dropped from 4.572 m to
+0.042 m. This isolates one way a single-step test can miss a bad conversion. Other kinds of errors
+could also make a model's edit fail.
+
 ## Reproduce the measurements
 
 Use Python with NumPy and MuJoCo. We tested NumPy 2.4.6 and MuJoCo 3.3.7. Rendering also uses Pillow,
@@ -48,6 +63,8 @@ scene="$UNITREE_RL_GYM/resources/robots/g1_description/scene.xml"
 out=$(mktemp -d)
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 
+python "$ctrl/command_history.py" --scene "$scene" --items "$DATA/items.jsonl" \
+  --out "$out/history.jsonl"
 python "$ctrl/walking.py" --scene "$scene" --items "$DATA/items.jsonl" \
   --weights "$DATA/weights" --out "$out/trials.jsonl"
 python "$ctrl/walking_stats.py" --items "$DATA/items.jsonl" \
