@@ -6,7 +6,7 @@
 - Model: thinkingmachines/Inkling-2-Mini
 - Best-use tracks: modal
 - Team lead: @nthpaul
-- Branch of the public fork that holds the final code: [`work`](https://github.com/nthpaul/halo/tree/work) · [Interactive study](https://huggingface.co/spaces/nthpaul/rewire) · [X post](https://x.com/nthpaul/status/2132327787914747939)
+- Branch of the public fork that holds the final code: [`work`](https://github.com/nthpaul/halo/tree/work) · [Interactive study](https://huggingface.co/spaces/nthpaul/rewire) · [X post](https://x.com/nthpaul/status/2132363869972828574)
 
 ## What changed and why
 
