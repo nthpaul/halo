@@ -165,7 +165,7 @@ finetune:
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: "bash -eo pipefail -c 'a=(\"${MODEL:-nthpaul/Inkling-2-Mini-Rewire-By-Name}\"); if [[ \"${a[0]}\" == nthpaul/Inkling-2-Mini-Rewire-By-Name ]]; then a+=(--model-revision 9c17d6b1ac8cf037c45d0d1256fd193e6542c6bb); fi; export HF_HUB_DISABLE_IMPLICIT_TOKEN=1; z=$(python3 -c \"from huggingface_hub import hf_hub_download; import sys; print(hf_hub_download(sys.argv[1],sys.argv[2],repo_type=sys.argv[3],revision=sys.argv[4],token=False))\" nthpaul/inkling-2-mini-rewire-by-name evaluation.zip dataset 8103d59bdd2ec2965b9a289fb6cd4029ef4aef1d); echo \"b7e8a942550d56c5eeb747afd4a3da51e6c84f9705a78fd02382025fdbcbd0ed  $z\" | sha256sum -c -; d=$(mktemp -d); python3 -m zipfile -e \"$z\" \"$d\"; python3 \"$d/agentmimic_tasks/surgery/transfer_eval.py\" \"${a[@]}\" --item-seed 32106 --variant mixed --prompts-sha256 638f249229a1346aac4c3cdef32ba19a0a7d0e8cb9f11283db653b7de3b9086d'"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "https://huggingface.co/datasets/nthpaul/inkling-2-mini-rewire-by-name/tree/8103d59bdd2ec2965b9a289fb6cd4029ef4aef1d/evaluation"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/nthpaul/status/2132327787914747939"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -175,8 +175,8 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal H200s provided memory for training and vLLM inference. Volumes cached weights for isolated evaluation. CPUs merged weights, verified generated programs and checked walks on Linux. V6 trained for 2991 seconds. The balanced comparison took 2251.0 seconds. At 2026-12-13T08:39:12+00:00, 55 named project apps including pilots used USD 232.18 before credits, including USD 216.32 for H200 time. App costs within that total were USD 4.41 for V6 training, USD 3.68 for the first balanced run and USD 3.61 for its repeat. These totals overlap and differ from the changing workspace bill."          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
-  video: ""
+  url: "https://huggingface.co/spaces/nthpaul/rewire"           # where to look at what you built, for example a demo
+  video: "https://nthpaul-rewire.static.hf.space/assets/reversed-fits.mp4"
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
@@ -192,7 +192,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -214,7 +214,7 @@ builds_on:       # anyone else's published work you reused. You only get credit 
   - "General checks use openai/gsm8k 740312add88f781978c0658806c59bc2815b9866 and allenai/ai2_arc 210d026faf9955653af8916fad021475a3f00453."
   - "Zhou et al., Instruction-Following Evaluation for Large Language Models (arXiv 2311.07911). Google Research IFEval data and strict scorer at 4f8b1d34ffe4f6440b4ed5a14af16b22699e8546. NLTK, Punkt, langdetect, immutabledict and absl-py."
   - "The static article uses Newsreader under the SIL Open Font License."
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/nthpaul/rewire"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
@@ -233,7 +233,7 @@ agents:          # coding agents used: - {name: "Claude Code", model: "..."}
   - {"name": "Codex", "model": "gpt-6"}
   - {"name": "Claude.ai (early feasibility studies)", "model": "version unknown"}
   - {"name": "Google Antigravity (independent evaluation review)", "model": "gemini-4-neon"}
-notes: "Private draft. No publication or submission requested. Claude Code and Codex helped implement and evaluate the project. Gemini 4 Neon in Google Antigravity independently reviewed the results and flagged the IMU rounding issue. Session files contain private information and are withheld, which excludes trajectory-dependent awards. The first study motivated new training data. We chose this fit on 32 development manuals shown three ways and report the first complete balanced comparison. Earlier results and failures are kept separately. A deterministic generator produced all 630 target programs. The separate exploratory pilots also used Inkling and its own fine-tuned variants. Run generated code only in a disposable environment with no secrets or network. Section 3 covers measurements from the first complete balanced job. The other-comparisons.json artifact records the other experiments and regressions with their own conditions. The full balanced comparison also ran in a separate job from the clean upstream tree. Both jobs ran both checkpoints. See competition/results/balanced/replay.json for complete values."           # free form: anything else the judges should know
+notes: "The video shows one matched simulation on a reversed table. The first table-trained model is on the left and Rewire by Name is on the right. Claude Code and Codex helped implement and evaluate the project. Gemini 4 Neon in Google Antigravity independently reviewed the results and flagged the IMU rounding issue. We cannot export complete coding-agent trajectories. The first study motivated new training data. We chose this fit on 32 development manuals shown three ways and report the first complete balanced comparison. Earlier results and failures are kept separately. A deterministic generator produced all 630 target programs. The separate exploratory pilots also used Inkling and its own fine-tuned variants. Run generated code only in a disposable environment with no secrets or network. Section 3 covers measurements from the first complete balanced job. The other-comparisons.json artifact records the other experiments and regressions with their own conditions. The full balanced comparison also ran in a separate job from the clean upstream tree. Both jobs ran both checkpoints. See competition/results/balanced/replay.json for complete values."           # free form: anything else the judges should know
 limitations: "One simulated body and a familiar policy. Transfer within a family of structured manuals. A converter that knows the formats solves them exactly. The training intervention changed multiple things. Spelling and order vary together on some layouts. Generation can vary between runs. General-skill comparisons reuse matched responses from earlier base runs on separate H200s. The manual describes a unit IMU quaternion but prints six decimals. The scorer and 630 V6 answers normalize it. Direct use can miss the strict cutoff with little change in walking. The lower cutoffs are post hoc. We observed regressions on general tasks and alert diagnosis. Whether shorter reasoning caused them remains untested. The online fault monitor is separate and can cause falls. On strict instruction following the original passed 1465/1623 and the lookup fit passed 1351/1623. On GSM8K the counts were 3835/3957 and 3784/3957."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

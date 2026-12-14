@@ -6,7 +6,7 @@
 - Model: thinkingmachines/Inkling-2-Mini
 - Best-use tracks: modal
 - Team lead: @nthpaul
-- Branch of the public fork that holds the final code: `work` (planned, private draft)
+- Branch of the public fork that holds the final code: [`work`](https://github.com/nthpaul/halo/tree/work) · [Interactive study](https://huggingface.co/spaces/nthpaul/rewire) · [X post](https://x.com/nthpaul/status/2132327787914747939)
 
 ## What changed and why
 
@@ -14,7 +14,7 @@ Reversing labeled rows took our first table-trained fine-tune from 140 simulated
 
 ## Result
 
-Against unmodified Inkling on 60 fresh manuals, V6 raised strict passes from 114/180 to 160/180 (+25.56 percentage points, paired 95% interval +14.4 to +36.7). Ten-second walks rose from 139/180 to 160/180. Mean completion length fell 90.9%. The separate repeat gave 118 to 160 passes and 140 to 161 walks on the same manuals.
+Against unmodified Inkling on 60 fresh manuals, V6 raised strict passes from 114/180 to 160/180 (+25.56 percentage points, paired 95% interval +14.4 to +36.7). Ten-second walks rose from 139/180 to 160/180. **V6 used 90.9% fewer output tokens** per answer on average (22,225 to 2,021). The separate repeat gave 118 to 160 passes and 140 to 161 walks on the same manuals.
 
 Both models shared one H200, 15 manuals per layout, seeds 0–2, low effort, temperature 1 and 32,000 tokens. The [mean joint score](TRANSFER.md#measurement) must exceed 0.999. Missing answers failed. We resampled whole manuals.
 
